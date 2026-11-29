@@ -38,7 +38,7 @@ const locationOptions = [
 
 const profileOptions = [
   { value: 'google', label: 'Google Business Profile' },
-  { value: 'apple', label: 'Apple Business Connect' },
+  { value: 'apple', label: 'Apple Business (Maps)' },
   { value: 'bing', label: 'Bing Places' },
   { value: 'not_sure', label: 'Not sure' },
 ];

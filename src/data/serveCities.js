@@ -159,7 +159,7 @@ export const serveCities = [
       {
         heading: 'Where Boulder Profiles Usually Fall Short',
         paragraphs: [
-          [{ text: "The Boulder businesses we audit tend to have the same gaps. Their Google profile is solid, but Apple Business Connect was never claimed, so iPhone users and Siri get outdated or missing details. Their Bing Places listing doesn't exist, which matters more now that AI tools draw on Bing. Their website has no structured data, so search engines have to guess at their hours and service area." }],
+          [{ text: "The Boulder businesses we audit tend to have the same gaps. Their Google profile is solid, but their Apple Maps listing was never claimed through Apple Business (formerly Apple Business Connect), so iPhone users and Siri get outdated or missing details. Their Bing Places listing doesn't exist, which matters more now that AI tools draw on Bing. Their website has no structured data, so search engines have to guess at their hours and service area." }],
           [{ text: "The other common gap is reviews. Boulder customers read them closely, on Google and on Yelp, and they notice when the last one is a year old or when the owner never responds. A steady stream of recent reviews, with thoughtful replies, does more for a Boulder business than almost any technical fix. None of this is complicated, but it has to be done everywhere and kept up, which is exactly the work we take off your plate." }],
         ],
       },
@@ -171,7 +171,7 @@ export const serveCities = [
       },
       {
         q: 'Does Apple Maps matter for Boulder businesses?',
-        a: "Yes. Apple Maps powers Siri and the default maps app on every iPhone, which many students, visitors, and tech workers use without ever opening Google. An unclaimed or incomplete Apple Business Connect listing means those customers can't find accurate details about you.",
+        a: "Yes. Apple Maps powers Siri and the default maps app on every iPhone, which many students, visitors, and tech workers use without ever opening Google. An unclaimed or incomplete Apple Business listing means those customers can't find accurate details about you.",
       },
       {
         q: 'How do I get my Boulder business recommended by ChatGPT?',
@@ -232,7 +232,7 @@ export const serveCities = [
         heading: 'Visitors Search on the Move',
         paragraphs: [
           [{ text: 'Visitors heading to Pikes Peak, Garden of the Gods, Manitou Springs, or the U.S. Olympic & Paralympic Museum search from their phones and cars, often on Apple Maps through CarPlay or Siri. They filter for places that are open now and close by, and they decide in seconds.' }],
-          [{ text: "For restaurants, outfitters, and shops near those attractions, accurate hours (including seasonal changes), current photos, and a claimed Apple Business Connect listing matter as much as Google. If Apple Maps shows the wrong hours, that visitor goes to the next pin." }],
+          [{ text: "For restaurants, outfitters, and shops near those attractions, accurate hours (including seasonal changes), current photos, and a listing claimed through Apple Business (formerly Apple Business Connect) matter as much as Google. If Apple Maps shows the wrong hours, that visitor goes to the next pin." }],
         ],
       },
       {
@@ -269,7 +269,7 @@ export const serveCities = [
       },
       {
         q: 'Do visitors really use Apple Maps instead of Google?',
-        a: 'Many do. Apple Maps is the default on every iPhone and in CarPlay, and Siri answers "near me" questions from it. Visitors driving between attractions often never open Google at all, so a claimed, accurate Apple Business Connect listing is how a Colorado Springs business reaches them.',
+        a: 'Many do. Apple Maps is the default on every iPhone and in CarPlay, and Siri answers "near me" questions from it. Visitors driving between attractions often never open Google at all, so a claimed, accurate Apple Business listing is how a Colorado Springs business reaches them.',
       },
       {
         q: 'Is local SEO easier in Colorado Springs than in Denver?',

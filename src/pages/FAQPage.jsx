@@ -34,7 +34,7 @@ const faqs = [
   {
     id: 'apple-maps',
     q: 'Why does Apple Maps matter?',
-    a: 'Apple Maps powers directions, Siri recommendations, and local search on every iPhone. If your Apple Business Connect profile is incomplete or unclaimed, you\'re invisible to a large share of mobile users who never open Google.',
+    a: 'Apple Maps powers directions, Siri recommendations, and local search on every iPhone. If your listing in Apple Business (formerly Apple Business Connect) is incomplete or unclaimed, you\'re invisible to a large share of mobile users who never open Google.',
   },
   {
     id: 'why-bing',
@@ -54,7 +54,7 @@ const faqs = [
   {
     id: 'report-card',
     q: 'What is the free report card?',
-    a: 'It\'s a visibility check of your business across seven areas: Google Business Profile, Apple Business Connect, Bing Places, website structured data, trust directories, reviews, and social profiles. You get an overall rating, a status for each area, and a short list of what to fix first.',
+    a: 'It\'s a visibility check of your business across seven areas: Google Business Profile, Apple Business, Bing Places, website structured data, trust directories, reviews, and social profiles. You get an overall rating, a status for each area, and a short list of what to fix first.',
   },
   {
     id: 'profile-drift',
