@@ -173,7 +173,7 @@ const auditFormStyles = `
         }
         .audit-bullets { list-style: none; padding: 0; margin: 0 auto 26px; max-width: 430px; text-align: left; display: flex; flex-direction: column; gap: 10px; }
         .audit-bullets li { display: flex; gap: 12px; align-items: flex-start; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; color: var(--ink); line-height: 1.45; }
-        .audit-check { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: rgba(58,173,100,0.12); border: 1.5px solid var(--green-hi); color: var(--green); display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; margin-top: 1px; }
+        .audit-tick { flex-shrink: 0; font-family: 'DM Sans', sans-serif; width: 22px; height: 22px; border-radius: 50%; background: rgba(58,173,100,0.12); border: 1.5px solid var(--green-hi); color: var(--green); display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; margin-top: 1px; }
         .audit-jump-btn { display: inline-block; background: var(--green); color: #fff; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.95rem; padding: 13px 28px; border-radius: 8px; text-decoration: none; }
         .audit-jump-btn:hover { filter: brightness(1.08); }
         #audit-form { scroll-margin-top: 88px; }
@@ -315,7 +315,7 @@ export default function AuditForm({ headingLevel = 'h2' }) {
                 'No obligation, no sales pressure',
               ].map((text) => (
                 <li key={text}>
-                  <span className="audit-check" aria-hidden="true">&#10003;</span>
+                  <span className="audit-tick" aria-hidden="true">&#10003;</span>
                   {text}
                 </li>
               ))}
