@@ -44,7 +44,7 @@ const faqs = [
   {
     id: 'why-reviews',
     q: 'Why are reviews important?',
-    a: 'Reviews signal trust to both customers and platforms. Volume, recency, and owner responses all factor into how platforms rank and recommend your business. One strong, recent review can move the needle more than most technical fixes.',
+    a: "Reviews signal trust to both customers and platforms. Google says more reviews and positive ratings can help your local ranking. Replying shows customers you're paying attention, and many local search practitioners also consider recent reviews important.",
   },
   {
     id: 'review-gating-policy',

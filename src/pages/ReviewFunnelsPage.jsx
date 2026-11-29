@@ -672,8 +672,8 @@ export default function ReviewFunnelsPage() {
                 },
                 {
                   n: '03',
-                  title: 'Recency beats volume',
-                  body: 'Platforms weight recent reviews more heavily than an old burst. A consistent stream of feedback, even at low volume, outperforms a one-time push that goes quiet. The funnel keeps the ask easy over time.',
+                  title: 'Keep reviews current',
+                  body: 'Customers can see how old your reviews are. Asking as each job finishes keeps new feedback coming in, instead of a one-time push that goes quiet. The funnel keeps the ask easy over time.',
                 },
                 {
                   n: '04',
