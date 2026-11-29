@@ -76,7 +76,17 @@ function resolveHref(uri) {
   return uri;
 }
 
+// Older posts carry the report's previous name in their footer text. Showing the
+// current name here fixes every post without re-publishing them, which would
+// reset each post's sitemap lastmod date.
+const RENAMED_TERMS = [['Digital Identity Report Card', 'Digital Visibility Report Card']];
+
+function currentWording(text) {
+  return RENAMED_TERMS.reduce((out, [oldName, newName]) => out.split(oldName).join(newName), text);
+}
+
 const richTextOptions = {
+  renderText: currentWording,
   renderNode: {
     [BLOCKS.PARAGRAPH]: (node, children) => <p className="blog-post-paragraph">{children}</p>,
     // Contentful's "Heading 2"/"Heading 3" styles are never actually picked by
