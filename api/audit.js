@@ -14,7 +14,7 @@ const LOCATIONS = {
 };
 const PROFILES = {
   google: 'Google Business Profile',
-  apple: 'Apple Business Connect',
+  apple: 'Apple Business (Maps)',
   bing: 'Bing Places',
   not_sure: 'Not sure',
 };

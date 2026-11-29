@@ -2,7 +2,7 @@
 
 > PeaksLocal builds and maintains the verified digital identity that search engines, Apple Maps, Bing, and AI assistants rely on to recommend local businesses. Based in Denver, Colorado, serving Denver, Boulder, and Colorado Springs, plus service-area businesses nationwide.
 
-PeaksLocal manages a business's presence across Google Business Profile, Apple Business Connect, Bing Places, website structured data, and trust directories, so the business shows up accurately in local search, map results, and AI-generated answers.
+PeaksLocal manages a business's presence across Google Business Profile, Apple Business (formerly Apple Business Connect), Bing Places, website structured data, and trust directories, so the business shows up accurately in local search, map results, and AI-generated answers.
 
 ## Key pages
 

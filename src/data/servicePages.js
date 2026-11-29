@@ -51,7 +51,7 @@ export const servicePages = [
           [{ text: 'Our work runs in two phases. Identity Build sets everything up correctly once. Identity Management keeps it that way, because listings drift: data aggregators push old details back out, anyone can suggest edits to your Google listing, and platforms change their rules.' }],
         ],
         bullets: [
-          'Google Business Profile, Apple Business Connect, and Bing Places setup and full optimization',
+          'Google Business Profile, Apple Business (formerly Apple Business Connect), and Bing Places setup and full optimization',
           'Primary and secondary category research against the businesses outranking you',
           'LocalBusiness schema (JSON-LD) on your website so search engines and AI read your details correctly',
           'BBB and trust directory claims, with your name, address, and phone matching everywhere',
@@ -67,7 +67,7 @@ export const servicePages = [
           [
             { text: 'It starts with a ' },
             { text: 'free Visibility Score', to: '/audit' },
-            { text: ': we check your business across seven areas (Google Business Profile, Apple Business Connect, Bing Places, website structured data, trust directories, reviews, and social profiles) and tell you what to fix first. No commitment.' },
+            { text: ': we check your business across seven areas (Google Business Profile, Apple Business, Bing Places, website structured data, trust directories, reviews, and social profiles) and tell you what to fix first. No commitment.' },
           ],
           [
             { text: 'If you want us to handle it, Identity Build fixes what the score found. Identity Management then runs monthly. Want to see exactly where you rank across Denver before deciding? The ' },
@@ -220,7 +220,7 @@ export const servicePages = [
         heading: 'Google Is Only One Listing',
         paragraphs: [
           [
-            { text: "Apple Maps powers Siri and directions on every iPhone. Bing Places feeds Bing search and AI tools that draw on it. If those listings say something different from Google, platforms trust all of them less. So we manage your Apple Business Connect and Bing Places profiles alongside Google and keep the details identical everywhere. It's also your backup if Google ever has a problem, which we cover in " },
+            { text: "Apple Maps powers Siri and directions on every iPhone. Bing Places feeds Bing search and AI tools that draw on it. If those listings say something different from Google, platforms trust all of them less. So we manage your Apple Maps listing in Apple Business (formerly Apple Business Connect) and your Bing Places profile alongside Google and keep the details identical everywhere. It's also your backup if Google ever has a problem, which we cover in " },
             { text: "What's Your Backup Plan If Google Business Profile Goes Down?", to: '/blog/google-business-profile-backup-plan' },
           ],
         ],
@@ -303,7 +303,7 @@ export const servicePages = [
         bullets: [
           'Google Business Profile: complete, accurate, and active, since Google\'s AI answers draw on it directly',
           'Bing Places: often overlooked, and it feeds Bing search and the AI tools that draw on Bing',
-          'Apple Business Connect: what Siri and Apple Maps use to answer "near me" questions',
+          'Apple Business (formerly Apple Business Connect): what Siri and Apple Maps use to answer "near me" questions',
           'LocalBusiness schema (JSON-LD) on your site, linking your official profiles together so AI sees one business, not several',
           'Matching name, address, and phone across directories and trust sites like BBB and Yelp',
           'Reviews on more than one platform, with responses',

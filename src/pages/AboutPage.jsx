@@ -31,7 +31,7 @@ const h2Style = {
 const steps = [
   {
     title: 'Free Visibility Score',
-    text: 'A check of your business across seven areas: Google Business Profile, Apple Business Connect, Bing Places, website structured data, trust directories, reviews, and social profiles. You get an overall rating and a short list of what to fix first.',
+    text: 'A check of your business across seven areas: Google Business Profile, Apple Business, Bing Places, website structured data, trust directories, reviews, and social profiles. You get an overall rating and a short list of what to fix first.',
   },
   {
     title: 'Identity Build',
@@ -120,7 +120,7 @@ export default function AboutPage() {
 
         <Section bg="var(--white)" heading="Your Accounts Stay Yours">
           <p style={bodyTextStyle}>
-            I never ask for passwords. On Google Business Profile, Apple Business Connect, and Bing Places, you add PeaksLocal as a manager through each platform's own access controls. You stay the owner, you can see every change, and you can remove access at any time. If a former employee or a past agency controls your profile, I'll help you{' '}
+            I never ask for passwords. On Google Business Profile, Apple Business (formerly Apple Business Connect), and Bing Places, you add PeaksLocal as a manager through each platform's own access controls. You stay the owner, you can see every change, and you can remove access at any time. If a former employee or a past agency controls your profile, I'll help you{' '}
             <Link to="/blog/move-google-business-profile-into-organization-account" style={linkStyle}>bring it back under your own account</Link>.
           </p>
         </Section>
