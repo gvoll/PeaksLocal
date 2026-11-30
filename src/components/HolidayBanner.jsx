@@ -15,7 +15,7 @@ const ENDS_AT = new Date(2027, 0, 1).getTime();
 const STORAGE_KEY = 'pl-holiday-banner-hidden-until';
 const HIDE_FOR_MS = 7 * 24 * 60 * 60 * 1000;
 // Appears after whichever comes first.
-const DELAY_MS = 6000;
+const DELAY_MS = 3000;
 const SCROLL_PX = 500;
 
 function isSnoozed() {
@@ -133,7 +133,7 @@ export default function HolidayBanner() {
             </span>
           ))}
         </span>
-        <span className="pl-hb-cta">Get the Free Holiday Hours Checklist</span>
+        <span className="pl-hb-cta">FREE Holiday Checklist</span>
       </Link>
       <button type="button" className="pl-hb-close" onClick={close} aria-label="Close holiday banner">
         &times;

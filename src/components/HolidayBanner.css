@@ -124,12 +124,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 46px;
+  min-height: 50px;
   margin-top: 12px;
   padding: 6px;
   border-radius: 10px;
   background: #2e7346;
-  font-size: 1.18rem;
+  font-size: 1.5rem;
   font-weight: 700;
   text-wrap: balance;
   line-height: 1.25;
@@ -226,8 +226,7 @@
 
   .pl-hb-cta {
     margin-top: 10px;
-    /* Scales with the screen so the label stays on one line. */
-    font-size: clamp(0.84rem, calc(5.2vw - 2.75px), 1.18rem);
+    font-size: clamp(1.2rem, 6vw, 1.4rem);
   }
 }
 
