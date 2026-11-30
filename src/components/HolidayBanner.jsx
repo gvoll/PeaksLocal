@@ -13,7 +13,7 @@ const HIDDEN_PATHS = [ARTICLE_PATH, '/audit'];
 // Midnight at the start of January 1, 2027, in the visitor's own time zone.
 const ENDS_AT = new Date(2027, 0, 1).getTime();
 const STORAGE_KEY = 'pl-holiday-banner-hidden-until';
-const HIDE_FOR_MS = 14 * 24 * 60 * 60 * 1000;
+const HIDE_FOR_MS = 7 * 24 * 60 * 60 * 1000;
 // Appears after whichever comes first.
 const DELAY_MS = 6000;
 const SCROLL_PX = 500;
