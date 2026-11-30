@@ -1,0 +1,236 @@
+/* Seasonal holiday banner. Below the nav (z-index 100) so the open mobile menu
+   covers it. */
+.pl-hb {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  width: 400px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #0f2440, #0a192f);
+  box-shadow: 0 12px 40px rgba(4, 12, 28, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.22);
+  color: #fff;
+  animation: pl-hb-in 0.35s ease both;
+}
+
+@keyframes pl-hb-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-hb { animation: none; }
+}
+
+.pl-hb-link {
+  display: block;
+  padding: 12px 16px 16px;
+  border-radius: 16px;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+
+.pl-hb-link:focus-visible,
+.pl-hb-close:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.pl-hb-logo {
+  display: block;
+  width: auto;
+  height: 34px;
+}
+
+.pl-hb-body,
+.pl-hb-text {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The device's own serif: New York where Safari offers it, otherwise Georgia
+   or the system serif. No extra font file to download. */
+.pl-hb-title,
+.pl-hb-line {
+  font-family: ui-serif, Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+}
+
+.pl-hb-title {
+  margin-top: 10px;
+  color: #ff806c;
+  font-size: 2.6rem;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.pl-hb-sub {
+  color: #3aad64;
+  font-family: var(--font-dm);
+  font-size: 1.4rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.pl-hb-line {
+  margin-top: 2px;
+  font-size: 1.12rem;
+  line-height: 1.35;
+}
+
+.pl-hb-art {
+  display: block;
+  margin-top: 12px;
+}
+
+.pl-hb-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pl-hb-tiles {
+  display: grid;
+  grid-template-columns: 31fr 40fr 29fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.pl-hb-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 36px;
+  border: 1px solid rgb(88, 122, 166);
+  border-radius: 8px;
+  background: rgb(22, 46, 80);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.pl-hb-box {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid #fff;
+  border-radius: 3px;
+}
+
+.pl-hb-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  margin-top: 12px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #2e7346;
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: background 0.15s ease;
+}
+
+.pl-hb-link:hover .pl-hb-cta {
+  background: #2a8a4e;
+}
+
+.pl-hb-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #becde1;
+  font-size: 1.9rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pl-hb-close:hover {
+  color: #fff;
+}
+
+/* Shorter version for phones, and for any window too short for the full one:
+   the door sits beside the headline and the checkboxes are left off. */
+@media (max-width: 600px), (max-height: 640px) {
+  .pl-hb {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    left: 12px;
+    width: auto;
+    max-width: 440px;
+    margin-left: auto;
+  }
+
+  .pl-hb-link {
+    padding: 10px 14px 14px;
+  }
+
+  .pl-hb-logo {
+    height: 28px;
+  }
+
+  .pl-hb-body {
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .pl-hb-text {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+  }
+
+  .pl-hb-art {
+    flex: 0 0 41%;
+    max-width: 154px;
+    margin-top: 0;
+  }
+
+  .pl-hb-title {
+    margin-top: 0;
+    font-size: clamp(1.15rem, 6.4vw, 1.65rem);
+  }
+
+  .pl-hb-sub {
+    font-size: clamp(0.85rem, 4.2vw, 1.05rem);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .pl-hb-sub span,
+  .pl-hb-line span {
+    display: block;
+  }
+
+  .pl-hb-line {
+    margin-top: 4px;
+    font-size: clamp(0.85rem, 4.2vw, 1.05rem);
+    line-height: 1.25;
+  }
+
+  .pl-hb-tiles {
+    display: none;
+  }
+
+  .pl-hb-cta {
+    margin-top: 10px;
+    font-size: clamp(0.88rem, 4.2vw, 1.02rem);
+  }
+}
+
+/* Short but wide windows (a phone held sideways): keep it in the corner. */
+@media (max-height: 640px) and (min-width: 601px) {
+  .pl-hb {
+    left: auto;
+    width: 400px;
+  }
+}

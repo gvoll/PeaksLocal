@@ -21,6 +21,7 @@ import ServiceLandingPage from './pages/ServiceLandingPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import { trackPageView } from './lib/analytics.js';
 import { servicePages } from './data/servicePages.js';
+import HolidayBanner from './components/HolidayBanner.jsx';
 
 // Scroll positions are saved per history entry (location.key) so Back/Forward
 // returns to where the visitor left off. New navigations (links) still start
@@ -145,6 +146,7 @@ export default function App() {
         <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      <HolidayBanner />
       <Analytics />
     </>
   );
