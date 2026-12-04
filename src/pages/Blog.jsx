@@ -35,6 +35,9 @@ export default function Blog() {
   // Starts at 'all' on both server and client so hydration matches the
   // prerendered HTML; a ?category= link is applied after mount.
   const [activeSlug, setActiveSlug] = React.useState('all');
+  // Search narrows the list in the browser only. The prerendered page still
+  // lists every post, so crawlers see the full archive.
+  const [query, setQuery] = React.useState('');
 
   React.useEffect(() => {
     const fromUrl = new URLSearchParams(window.location.search).get('category');
@@ -50,8 +53,17 @@ export default function Blog() {
   const showCategories = presentCategories.length > 1;
   const effectiveSlug =
     showCategories && presentCategories.some((c) => c.slug === activeSlug) ? activeSlug : 'all';
-  const visiblePosts =
+  const inCategory =
     effectiveSlug === 'all' ? posts : posts.filter((p) => getCategory(p.category).slug === effectiveSlug);
+  // Every word typed must appear somewhere in the title or excerpt, in any
+  // order, so "apple maps" finds "How to Add Your Business to Apple Maps".
+  const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const visiblePosts = terms.length
+    ? inCategory.filter((p) => {
+        const text = `${p.title || ''} ${p.excerpt || ''}`.toLowerCase();
+        return terms.every((t) => text.includes(t));
+      })
+    : inCategory;
   const activeCategory = getCategoryBySlug(effectiveSlug);
 
   // The cue points at articles further down, so it follows the filtered list:
@@ -142,6 +154,31 @@ export default function Blog() {
               </button>
             )}
 
+            {posts.length > 0 && (
+              <div className="blog-search">
+                <label htmlFor="blog-search-input" className="visually-hidden">
+                  Search posts
+                </label>
+                <input
+                  id="blog-search-input"
+                  type="search"
+                  className="blog-search-input"
+                  placeholder="Search posts, e.g. reviews, Apple Maps, AI"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Escape') setQuery('');
+                  }}
+                  autoComplete="off"
+                />
+                {terms.length > 0 && (
+                  <p className="blog-search-count" aria-live="polite">
+                    {visiblePosts.length === 1 ? '1 post matches' : `${visiblePosts.length} posts match`}
+                  </p>
+                )}
+              </div>
+            )}
+
             {showCategories && (
               <div className="category-filter">
                 <div className="category-chips" role="group" aria-label="Filter posts by category">
@@ -184,6 +221,18 @@ export default function Blog() {
                 </article>
               ))}
             </div>
+
+            {terms.length > 0 && visiblePosts.length === 0 && (
+              <div className="blog-search-empty">
+                <p>
+                  No posts match "{query.trim()}"
+                  {effectiveSlug !== 'all' && activeCategory ? ` in ${activeCategory.name}` : ''}.
+                </p>
+                <button type="button" className="category-chip" onClick={() => setQuery('')}>
+                  Clear search
+                </button>
+              </div>
+            )}
           </div>
         </section>
 
