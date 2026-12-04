@@ -156,6 +156,9 @@ export default function Blog() {
 
             {showCategories && (
               <div className="category-filter">
+                <p className="category-desc" aria-live="polite">
+                  {activeCategory ? activeCategory.description : 'Everything we publish, newest first.'}
+                </p>
                 <div className="category-chips" role="group" aria-label="Filter posts by category">
                   {[{ name: 'All', slug: 'all' }, ...presentCategories].map((c) => (
                     <button
@@ -169,9 +172,6 @@ export default function Blog() {
                     </button>
                   ))}
                 </div>
-                <p className="category-desc" aria-live="polite">
-                  {activeCategory ? activeCategory.description : 'Everything we publish, newest first.'}
-                </p>
               </div>
             )}
 

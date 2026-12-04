@@ -455,7 +455,7 @@ input, textarea {
 .blog-page-intro {
   color: var(--mid);
   max-width: 700px;
-  margin-bottom: 36px;
+  margin-bottom: 32px;
 }
 
 .blog-state-message {
@@ -560,7 +560,6 @@ input, textarea {
 
 .blog-list {
   border-top: 1px solid var(--rule);
-  margin-top: 8px;
 }
 
 .blog-list-item {
@@ -865,11 +864,11 @@ input, textarea {
 }
 
 .category-filter {
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .blog-search {
-  margin-bottom: 20px;
+  margin-bottom: 24px;
   max-width: 380px;
 }
 
@@ -898,8 +897,9 @@ input, textarea {
 
 .blog-search-count {
   font-size: 0.85rem;
+  line-height: 1.5;
   color: var(--mid);
-  margin: 6px 0 0 4px;
+  margin: 6px 0 0 14px;
 }
 
 .blog-search-empty {
@@ -927,7 +927,6 @@ input, textarea {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 10px;
 }
 
 .category-chip {
@@ -954,8 +953,10 @@ input, textarea {
 
 .category-desc {
   font-size: 0.85rem;
+  line-height: 1.5;
   color: var(--mid);
-  min-height: 1.3em;
+  min-height: 1.5em;
+  margin: 0 0 10px;
 }
 
 @media (max-width: 960px) {
