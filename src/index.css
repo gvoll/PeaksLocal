@@ -455,7 +455,7 @@ input, textarea {
 .blog-page-intro {
   color: var(--mid);
   max-width: 700px;
-  margin-bottom: 36px;
+  margin-bottom: 12px;
 }
 
 .blog-state-message {
@@ -560,7 +560,6 @@ input, textarea {
 
 .blog-list {
   border-top: 1px solid var(--rule);
-  margin-top: 8px;
 }
 
 .blog-list-item {
@@ -865,14 +864,69 @@ input, textarea {
 }
 
 .category-filter {
-  margin-bottom: 18px;
+  margin-bottom: 14px;
+}
+
+.blog-search {
+  margin-bottom: 24px;
+  max-width: 380px;
+}
+
+.blog-search-input {
+  width: 100%;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  color: var(--navy);
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 7px 14px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.blog-search-input::placeholder {
+  color: var(--mid);
+  opacity: 0.8;
+}
+
+.blog-search-input:focus {
+  outline: none;
+  border-color: var(--navy-mid);
+  box-shadow: 0 0 0 3px rgba(58, 173, 100, 0.25);
+}
+
+.blog-search-count {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--mid);
+  margin: 6px 0 0 14px;
+}
+
+.blog-search-empty {
+  color: var(--mid);
+  margin: 8px 0 28px;
+}
+
+.blog-search-empty p {
+  margin-bottom: 12px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .category-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 10px;
 }
 
 .category-chip {
@@ -899,8 +953,10 @@ input, textarea {
 
 .category-desc {
   font-size: 0.85rem;
+  line-height: 1.5;
   color: var(--mid);
-  min-height: 1.3em;
+  min-height: 1.5em;
+  margin: 0 0 10px;
 }
 
 @media (max-width: 960px) {
