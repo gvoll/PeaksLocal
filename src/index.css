@@ -869,19 +869,19 @@ input, textarea {
 }
 
 .blog-search {
-  margin-bottom: 16px;
-  max-width: 520px;
+  margin-bottom: 20px;
+  max-width: 380px;
 }
 
 .blog-search-input {
   width: 100%;
   font-family: 'DM Sans', sans-serif;
-  font-size: 1rem;
+  font-size: 0.88rem;
   color: var(--navy);
   background: var(--white);
   border: 1px solid var(--rule);
   border-radius: 999px;
-  padding: 11px 18px;
+  padding: 7px 14px;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -899,7 +899,7 @@ input, textarea {
 .blog-search-count {
   font-size: 0.85rem;
   color: var(--mid);
-  margin: 8px 0 0 4px;
+  margin: 6px 0 0 4px;
 }
 
 .blog-search-empty {

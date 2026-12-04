@@ -154,6 +154,27 @@ export default function Blog() {
               </button>
             )}
 
+            {showCategories && (
+              <div className="category-filter">
+                <div className="category-chips" role="group" aria-label="Filter posts by category">
+                  {[{ name: 'All', slug: 'all' }, ...presentCategories].map((c) => (
+                    <button
+                      type="button"
+                      key={c.slug}
+                      className="category-chip"
+                      aria-pressed={effectiveSlug === c.slug}
+                      onClick={() => selectCategory(c.slug)}
+                    >
+                      {c.name}
+                    </button>
+                  ))}
+                </div>
+                <p className="category-desc" aria-live="polite">
+                  {activeCategory ? activeCategory.description : 'Everything we publish, newest first.'}
+                </p>
+              </div>
+            )}
+
             {posts.length > 0 && (
               <div className="blog-search">
                 <label htmlFor="blog-search-input" className="visually-hidden">
@@ -176,27 +197,6 @@ export default function Blog() {
                     {visiblePosts.length === 1 ? '1 post matches' : `${visiblePosts.length} posts match`}
                   </p>
                 )}
-              </div>
-            )}
-
-            {showCategories && (
-              <div className="category-filter">
-                <div className="category-chips" role="group" aria-label="Filter posts by category">
-                  {[{ name: 'All', slug: 'all' }, ...presentCategories].map((c) => (
-                    <button
-                      type="button"
-                      key={c.slug}
-                      className="category-chip"
-                      aria-pressed={effectiveSlug === c.slug}
-                      onClick={() => selectCategory(c.slug)}
-                    >
-                      {c.name}
-                    </button>
-                  ))}
-                </div>
-                <p className="category-desc" aria-live="polite">
-                  {activeCategory ? activeCategory.description : 'Everything we publish, newest first.'}
-                </p>
               </div>
             )}
 
