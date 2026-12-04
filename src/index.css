@@ -455,7 +455,7 @@ input, textarea {
 .blog-page-intro {
   color: var(--mid);
   max-width: 700px;
-  margin-bottom: 32px;
+  margin-bottom: 12px;
 }
 
 .blog-state-message {
