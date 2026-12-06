@@ -11,7 +11,7 @@ export const founder = {
   image: '/greg-voll.jpg',
   imageWebp: '/greg-voll.webp',
   linkedin: 'https://www.linkedin.com/in/greg-voll/',
-  bio: 'Greg founded PeaksLocal after 20+ years in operational systems, product lifecycle management, and complex program delivery, working with everyone from early-stage startups to Fortune 500 enterprises. He helps local businesses get found on Google, Apple Maps, Bing, and AI search from Denver, Colorado.',
+  bio: 'Greg spent 20+ years in operational systems, product lifecycle management, and complex program delivery, working with organizations from early-stage startups to Fortune 500 enterprises. That background shapes how PeaksLocal works: every engagement is run like a well-managed program, with clear objectives, documented work, and plain-language updates along the way.',
   sameAs: ['https://www.linkedin.com/in/greg-voll/'],
 };
 

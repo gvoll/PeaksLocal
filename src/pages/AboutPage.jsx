@@ -5,7 +5,7 @@ import About from '../components/About.jsx';
 import Footer from '../components/Footer.jsx';
 import SEO from '../components/SEO.jsx';
 import { jsonLdProps } from '../lib/jsonLd.js';
-import { founder, founderSchema } from '../data/founder.js';
+import { founderSchema } from '../data/founder.js';
 
 const linkStyle = { color: 'var(--green)', textDecoration: 'none', fontWeight: 600 };
 
@@ -35,7 +35,7 @@ const steps = [
   },
   {
     title: 'Identity Build',
-    text: 'I set up and correct your profiles on every major platform, add structured data to your website, and bring your directory listings into line, with defined milestones and documented deliverables.',
+    text: 'We set up and correct your profiles on every major platform, add structured data to your website, and bring your directory listings into line, with defined milestones and documented deliverables.',
   },
   {
     title: 'Identity Management',
@@ -59,7 +59,7 @@ export default function AboutPage() {
     <>
       <SEO
         title="About PeaksLocal & Founder Greg Voll"
-        description="Meet Greg Voll, founder of PeaksLocal, a Denver local SEO and digital identity firm built on 20+ years of systems and program management experience."
+        description="Meet Greg Voll, founder of PeaksLocal, a Denver local search visibility firm built on 20+ years of systems and program management experience."
         canonical="/about"
         breadcrumbs={[{ name: 'About', path: '/about' }]}
       />
@@ -73,12 +73,12 @@ export default function AboutPage() {
       <main style={{ paddingTop: '68px' }}>
         <About />
 
-        <Section bg="var(--white)" heading="How I Approach Local Visibility">
+        <Section bg="var(--white)" heading="How We Approach Local Visibility">
           <p style={bodyTextStyle}>
             Most local visibility problems aren't marketing problems. They're data problems. A business moves, changes its hours, or adds a service, and the update reaches Google but not Apple Maps, Bing, Yelp, or the directories that feed them. Over time those small differences add up, and search engines and AI tools trust the business a little less each time they find a mismatch.
           </p>
           <p style={bodyTextStyle}>
-            I treat that as a systems problem: map every place your business information lives, get it right once, then monitor it so it stays right. It's the same discipline I used for years on large operational systems and programs, applied to the platforms that decide whether local customers find you. You can read more about why that matters in{' '}
+            We treat that as a systems problem: map every place your business information lives, get it right once, then monitor it so it stays right. It's the same discipline our founder applied for years on large operational systems and programs, applied to the platforms that decide whether local customers find you. You can read more about why that matters in{' '}
             <Link to="/blog/why-nap-consistency-matters" style={linkStyle}>why NAP consistency matters</Link>.
           </p>
         </Section>
@@ -120,38 +120,35 @@ export default function AboutPage() {
 
         <Section bg="var(--white)" heading="Your Accounts Stay Yours">
           <p style={bodyTextStyle}>
-            I never ask for passwords. On Google Business Profile, Apple Business (formerly Apple Business Connect), and Bing Places, you add PeaksLocal as a manager through each platform's own access controls. You stay the owner, you can see every change, and you can remove access at any time. If a former employee or a past agency controls your profile, I'll help you{' '}
+            We never ask for passwords. On Google Business Profile, Apple Business (formerly Apple Business Connect), and Bing Places, you add PeaksLocal as a manager through each platform's own access controls. You stay the owner, you can see every change, and you can remove access at any time. If a former employee or a past agency controls your profile, we'll help you{' '}
             <Link to="/blog/move-google-business-profile-into-organization-account" style={linkStyle}>bring it back under your own account</Link>.
           </p>
         </Section>
 
-        <Section bg="var(--ash)" heading="Who I Work With">
+        <Section bg="var(--ash)" heading="Who We Work With">
           <p style={bodyTextStyle}>
-            Law firms, medical and dental practices, real estate professionals, financial advisors and CPAs, contractors and home services, restaurants, and wellness and fitness studios. Some have a storefront, some serve customers at their location with no public address, and some run several locations. Each needs a different setup, and I build for the one you are.
+            Law firms, medical and dental practices, real estate professionals, financial advisors and CPAs, contractors and home services, restaurants, and wellness and fitness studios. Some have a storefront, some serve customers at their location with no public address, and some run several locations. Each needs a different setup, and we build for the one you are.
           </p>
           <p style={bodyTextStyle}>
-            I also work with web designers, branding studios, PR firms, and marketing consultants who want a specialist to handle local digital identity for their clients. See{' '}
+            We also work with web designers, branding studios, PR firms, and marketing consultants who want a specialist to handle local digital identity for their clients. See{' '}
             <Link to="/partners" style={linkStyle}>agency and referral partners</Link>.
           </p>
         </Section>
 
         <Section bg="var(--white)" heading="Based in Denver, Working Nationwide">
           <p style={bodyTextStyle}>
-            PeaksLocal is based in Denver, Colorado. I meet local clients in person across the Front Range, including{' '}
+            PeaksLocal is based in Denver, Colorado. We meet local clients in person across the Front Range, including{' '}
             <Link to="/serve/denver" style={linkStyle}>Denver</Link>,{' '}
             <Link to="/serve/boulder" style={linkStyle}>Boulder</Link>, and{' '}
             <Link to="/serve/colorado-springs" style={linkStyle}>Colorado Springs</Link>, and work with local businesses anywhere in the country through virtual consultations.
           </p>
           <p style={bodyTextStyle}>
-            I also write the <Link to="/blog" style={linkStyle}>PeaksLocal blog</Link>, which explains changes to Google, Apple Maps, Bing, and AI search in plain language and what they mean for a local business.
+            We also publish the <Link to="/blog" style={linkStyle}>PeaksLocal blog</Link>, which explains changes to Google, Apple Maps, Bing, and AI search in plain language and what they mean for a local business.
           </p>
           <p style={{ ...bodyTextStyle, marginBottom: 0 }}>
             Office hours are Monday to Friday, 7am to 6pm. Call <a href="tel:+17204413167" style={linkStyle}>720.441.3167</a>,{' '}
             <Link to="/contact" style={linkStyle}>send a message</Link>, or start with a{' '}
             <Link to="/audit" style={linkStyle}>free Visibility Score</Link>.
-          </p>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.9rem', color: 'var(--navy)', fontWeight: 600, marginTop: '24px', marginBottom: 0 }}>
-            {founder.name}, {founder.jobTitle}
           </p>
         </Section>
       </main>
