@@ -66,23 +66,19 @@ export default function About() {
           </h1>
 
           <p className="about-mindset-body reveal reveal-delay-1">
-            PeaksLocal was founded by a Denver-based consultant with 20+ years of experience across operational systems, product lifecycle management, and complex program delivery. That experience spans early-stage startups to Fortune 500 enterprises.
+            PeaksLocal is a Denver local search visibility firm that brings program management discipline to how your business shows up across search, maps, and AI.
           </p>
 
           <p className="about-mindset-body reveal reveal-delay-2">
-            Most local marketing agencies focus on tactics and one-off campaigns, while I treat your digital identity holistically. My focus is building consistency across every platform as the foundation for local visibility in search, maps, and AI. My background brings the same program management discipline to that work: clear objectives, defined milestones, and open communication from day one.
+            Many local marketing agencies focus on paid campaigns and one-off tactics. We treat your digital identity as a whole: accurate, consistent business information across every platform, the foundation of your local visibility. We run that work like a program, with clear objectives, defined milestones, and open communication from day one.
           </p>
 
           <blockquote className="about-pull-quote reveal reveal-delay-3">
-            The result is a service that treats your <Link to="/faq#what-is-digital-identity" style={faqLink}>digital identity</Link> the way a good IT partner treats your infrastructure: built right, optimized through ongoing monitoring, and documented throughout.
+            The result: a service that treats your <Link to="/faq#what-is-digital-identity" style={faqLink}>digital identity</Link> the way a good IT partner treats your infrastructure. Built right, monitored and optimized over time, and documented throughout.
           </blockquote>
 
-          <p className="about-mindset-body reveal reveal-delay-4" style={{ marginTop: '24px', marginBottom: 0 }}>
-            I'd appreciate the chance to be your local visibility partner, so please <Link to="/contact" style={faqLink}>reach out</Link> anytime, no obligation. Want to understand your current status? Take my <Link to="/audit" style={faqLink}>free audit</Link> first.
-          </p>
-
-          <div className="reveal reveal-delay-5" style={{ display: 'flex', alignItems: 'center', gap: '18px', marginTop: '24px' }}>
-            <picture>
+          <div className="reveal reveal-delay-4" style={{ display: 'flex', alignItems: 'flex-start', gap: '20px', marginTop: '32px', maxWidth: '760px' }}>
+            <picture style={{ flexShrink: 0 }}>
               <source type="image/webp" srcSet={founder.imageWebp} />
               <img
                 src={founder.image}
@@ -99,9 +95,13 @@ export default function About() {
                   fontSize: '2rem',
                   color: 'rgba(255,255,255,0.9)',
                   margin: 0,
+                  lineHeight: 1.2,
                 }}
               >
-                Greg Voll, Founder
+                {founder.name}, {founder.jobTitle}
+              </p>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.92rem', color: 'rgba(255,255,255,0.78)', lineHeight: 1.7, margin: '8px 0 10px' }}>
+                {founder.bio}
               </p>
               <a
                 href={founder.linkedin}
@@ -113,6 +113,18 @@ export default function About() {
               </a>
             </div>
           </div>
+
+          <p className="about-mindset-body reveal reveal-delay-5" style={{ marginTop: '32px', marginBottom: '8px' }}>
+            We'd welcome the chance to be your local visibility partner:
+          </p>
+          <ul className="about-mindset-body reveal reveal-delay-5" style={{ margin: 0, paddingLeft: '20px', listStyle: 'disc' }}>
+            <li style={{ marginBottom: '6px' }}>
+              <strong style={{ fontWeight: 700, color: '#fff' }}>Want to see where you stand?</strong> Start with our <Link to="/audit" style={faqLink}>free audit</Link>. No obligation.
+            </li>
+            <li>
+              <strong style={{ fontWeight: 700, color: '#fff' }}>Ready to improve your local search visibility?</strong> <Link to="/contact" style={faqLink}>Reach out</Link> anytime.
+            </li>
+          </ul>
         </div>
       </div>
 
