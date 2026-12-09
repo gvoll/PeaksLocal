@@ -130,7 +130,7 @@ export default function AboutPage() {
             Law firms, medical and dental practices, real estate professionals, financial advisors and CPAs, contractors and home services, restaurants, and wellness and fitness studios. Some have a storefront, some serve customers at their location with no public address, and some run several locations. Each needs a different setup, and we build for the one you are.
           </p>
           <p style={bodyTextStyle}>
-            We also work with web designers, branding studios, PR firms, and marketing consultants who want a specialist to handle local digital identity for their clients. See{' '}
+            We also work with web designers, branding studios, PR firms, and marketing consultants who want a specialist to handle local SEO for their clients. See{' '}
             <Link to="/partners" style={linkStyle}>agency and referral partners</Link>.
           </p>
         </Section>

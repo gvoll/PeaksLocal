@@ -122,7 +122,7 @@ export default function ServeCityPage() {
               lineHeight: 1.6,
               marginBottom: '20px',
             }}>
-              Local digital identity management for Google Maps, Apple Maps, Bing, and AI search
+              Local SEO for Google Maps, Apple Maps, Bing, and AI search
             </p>
             <RichText
               parts={city.intro}

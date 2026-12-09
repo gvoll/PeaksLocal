@@ -157,7 +157,7 @@ export default function Footer() {
               © 2026 PeaksLocal · Denver, Colorado
             </p>
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.72rem', color: 'var(--slate)', margin: 0, fontStyle: 'italic', lineHeight: 1.6 }}>
-              PeaksLocal is an independent online identity firm. Google, Apple, Bing, and all platform names are trademarks of their respective owners.
+              PeaksLocal is an independent local SEO firm. Google, Apple, Bing, and all platform names are trademarks of their respective owners.
             </p>
           </div>
 

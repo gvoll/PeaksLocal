@@ -7,9 +7,14 @@ import { jsonLdProps } from '../lib/jsonLd.js';
 
 const faqs = [
   {
-    id: 'what-is-digital-identity',
-    q: 'What is a digital identity?',
-    a: 'Your digital identity is the collection of business information (name, address, phone, categories, hours, descriptions) that platforms use to understand who you are, where you are, and what you offer. It lives across Google, Apple Maps, Bing, directories, and your website simultaneously.',
+    id: 'what-does-local-seo-include',
+    q: 'What does local SEO actually include?',
+    a: 'Local SEO is the work that gets your business shown in Google Maps, Apple Maps, Bing, and AI answers when nearby customers search. It starts with your business information (name, address, phone, categories, hours, services, descriptions), which platforms use to understand who you are, where you are, and what you offer. That information lives across Google, Apple Maps, Bing, directories, and your website at the same time. When it is complete and matches everywhere, platforms trust it and show you more often. Reviews, website structured data, and ongoing upkeep build on that foundation.',
+  },
+  {
+    id: 'local-seo-vs-paid-ads',
+    q: 'How is local SEO different from paid ads?',
+    a: "Paid ads, like Google Ads or Local Services Ads, put you at the top of results for as long as you pay, usually per click or per lead, and they stop when the budget does. Local SEO earns your place in the regular map and search results, and in AI answers, by making your business information complete, consistent, and trusted. It takes longer to build, but it keeps working without a per-click cost. Many businesses use both. PeaksLocal focuses on local SEO.",
   },
   {
     id: 'is-this-seo',
@@ -53,23 +58,23 @@ const faqs = [
   },
   {
     id: 'report-card',
-    q: 'What is the free report card?',
-    a: 'It\'s a visibility check of your business across seven areas: Google Business Profile, Apple Business, Bing Places, website structured data, trust directories, reviews, and social profiles. You get an overall rating, a status for each area, and a short list of what to fix first.',
+    q: 'What is the free Local SEO Report Card?',
+    a: 'It\'s a free local SEO audit of your business across seven areas: Google Business Profile, Apple Business, Bing Places, website structured data, trust directories, reviews, and social profiles. You get an overall rating, a status for each area, and a short list of what to fix first.',
   },
   {
     id: 'profile-drift',
     q: 'Why do profiles drift over time?',
-    a: 'Businesses change addresses, update hours, or add services, but not every platform gets updated automatically. Data aggregators also push old information back into directories. Without active maintenance, your identity drifts and your visibility quietly erodes.',
+    a: 'Businesses change addresses, update hours, or add services, but not every platform gets updated automatically. Data aggregators also push old information back into directories. Without active maintenance, your listings drift and your visibility quietly erodes.',
   },
   {
-    id: 'identity-build-vs-management',
+    id: 'setup-vs-management',
     q: "What's the difference between Local SEO Setup and Local SEO Management?",
-    a: 'Local SEO Setup is a complete setup and correction of your digital identity layer, establishing your verified presence across every major platform from scratch. Local SEO Management is ongoing monitoring and maintenance to keep everything current and consistent as platforms and your business details change over time.',
+    a: 'Local SEO Setup is a complete setup and correction of your business information, establishing your verified presence across every major platform from scratch. Local SEO Management is ongoing monitoring and maintenance to keep everything current and consistent as platforms and your business details change over time.',
   },
   {
     id: 'where-do-you-serve',
     q: 'What areas do you serve?',
-    a: "We are based in Denver and work with businesses across Colorado's Front Range, from Fort Collins to Colorado Springs. Our service is not limited by geography: any local business looking to strengthen its digital identity can work with us, whether you are in Denver, Dallas, or anywhere in between.",
+    a: "We are based in Denver and work with businesses across Colorado's Front Range, from Fort Collins to Colorado Springs. Our service is not limited by geography: any local business looking to strengthen its local SEO can work with us, whether you are in Denver, Dallas, or anywhere in between.",
   },
 ];
 

@@ -506,7 +506,7 @@ export default function AudienceNav() {
             ) : (
               <div className="ep-view">
                 <p className="ep-view-intro">
-                  Local digital identity falls outside your core offering. We handle it so you stay
+                  Local SEO falls outside your core offering. We handle it so you stay
                   focused, and your client gets a dedicated expert.
                 </p>
                 <div className="ep-rank-stack">{renderQuestions(PARTNER_QUESTIONS)}</div>

@@ -11,7 +11,7 @@ const rows = [
   { cat: 'Google Business Profile', platform: 'Maps · Search · Gemini AI', status: 'Optimization Gap', tone: 'o' },
   { cat: 'Apple Business', platform: 'Apple Maps · Siri', status: 'Needs Attention', tone: 'n' },
   { cat: 'Bing Places', platform: 'Bing Maps · ChatGPT results', status: 'Passed', tone: 'p' },
-  { cat: 'Website Identity Schema', platform: 'JSON-LD structured data', status: 'Critical Gap', tone: 'c' },
+  { cat: 'Website Schema', platform: 'JSON-LD structured data', status: 'Critical Gap', tone: 'c' },
   { cat: 'Trust Directories', platform: 'BBB · Yelp · Industry listings', status: 'Needs Attention', tone: 'n' },
   { cat: 'Review Profile', platform: 'Recency · Volume · Response rate', status: 'Optimization Gap', tone: 'o' },
   { cat: 'Social Profile Sync', platform: 'NAP consistency across platforms', status: 'Passed', tone: 'p' },

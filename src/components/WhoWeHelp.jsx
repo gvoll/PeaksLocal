@@ -168,7 +168,7 @@ export function PartnerSection() {
             </div>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px' }}>
               {[
-                'Local digital identity falls outside your core offering. We handle it so you stay focused.',
+                'Local SEO falls outside your core offering. We handle it so you stay focused.',
                 'Your clients get a dedicated expert; you stay in your lane without losing the relationship.',
                 'No formal program or revenue share required, just a conversation about what works for both of us.',
                 'Flexible arrangements: warm referrals, white-label support, or project handoffs.',
@@ -395,7 +395,7 @@ export default function WhoWeHelp() {
                 fontWeight: 600,
                 color: 'var(--navy)',
               }}>
-                Local SEO and digital identity management for every setup above
+                Local SEO setup and management for every setup above
               </span>
               <span style={{
                 fontFamily: "'DM Sans', sans-serif",

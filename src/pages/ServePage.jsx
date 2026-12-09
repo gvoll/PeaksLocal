@@ -69,7 +69,7 @@ export default function ServePage() {
               lineHeight: 1.75,
               maxWidth: '620px',
             }}>
-              PeaksLocal is a Denver-based local SEO and digital identity firm serving small businesses across Colorado's Front Range. We manage your verified presence across Google, Apple Maps, Bing, and AI search so customers find you when it matters, whether you run a physical location or a service area business.
+              PeaksLocal is a Denver-based local SEO firm serving small businesses across Colorado's Front Range. We manage your verified presence across Google, Apple Maps, Bing, and AI search so customers find you when it matters, whether you run a physical location or a service area business.
             </p>
           </div>
         </section>
@@ -85,7 +85,7 @@ export default function ServePage() {
               maxWidth: '680px',
               marginBottom: '48px',
             }}>
-              We focus on three primary markets where local search competition is highest and the stakes for getting your digital identity right are clearest.
+              We focus on three primary markets where local search competition is highest and the stakes for getting your local SEO right are clearest.
             </p>
             <div style={{
               display: 'grid',
@@ -149,7 +149,7 @@ export default function ServePage() {
               Local search on the Front Range isn't one market. Google weighs how close a business is to the person searching, so a search in <Link to="/serve/boulder" style={linkStyle}>Boulder</Link>, Lakewood, or <Link to="/serve/colorado-springs" style={linkStyle}>Colorado Springs</Link> returns its own map pack, and a business that leads in one town can be missing in the next. AI assistants like ChatGPT and Gemini work the same way: they recommend a few nearby businesses they can verify, not the biggest name in the state.
             </p>
             <p style={bodyTextStyle}>
-              That's why we start every client with the details that apply everywhere (an accurate, consistent identity across Google, Apple Maps, Bing, and the directories AI tools read) and then tune profiles, service areas, and website content to the specific places you want customers from.
+              That's why we start every client with the details that apply everywhere (accurate, consistent business information across Google, Apple Maps, Bing, and the directories AI tools read) and then tune profiles, service areas, and website content to the specific places you want customers from.
             </p>
           </div>
         </section>

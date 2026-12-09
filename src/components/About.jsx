@@ -70,11 +70,11 @@ export default function About() {
           </p>
 
           <p className="about-mindset-body reveal reveal-delay-2">
-            Many local marketing agencies focus on paid campaigns and one-off tactics. We treat your digital identity as a whole: accurate, consistent business information across every platform, the foundation of your local visibility. We run that work like a program, with clear objectives, defined milestones, and open communication from day one.
+            Many local marketing agencies focus on paid campaigns and one-off tactics. We treat your local SEO as one system: accurate, consistent business information across every platform, the foundation of your local visibility. We run that work like a program, with clear objectives, defined milestones, and open communication from day one.
           </p>
 
           <blockquote className="about-pull-quote reveal reveal-delay-3">
-            The result: a service that treats your <Link to="/faq#what-is-digital-identity" style={faqLink}>digital identity</Link> the way a good IT partner treats your infrastructure. Built right, monitored and optimized over time, and documented throughout.
+            The result: a service that treats your <Link to="/faq#what-does-local-seo-include" style={faqLink}>local SEO</Link> the way a good IT partner treats your infrastructure. Built right, monitored and optimized over time, and documented throughout.
           </blockquote>
 
           <div className="reveal reveal-delay-4" style={{ display: 'flex', alignItems: 'flex-start', gap: '20px', marginTop: '32px', maxWidth: '760px' }}>
