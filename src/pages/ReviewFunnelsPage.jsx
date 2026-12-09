@@ -1076,7 +1076,7 @@ export default function ReviewFunnelsPage() {
               maxWidth: '520px',
               margin: '0 auto 32px',
             }}>
-              · Start with a free Visibility Score to see where you stand, your review funnel comes standard once you're a client.
+              · Start with a free local SEO audit to see where you stand, your review funnel comes standard once you're a client.
             </p>
             <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
               <Link to="/audit" className="btn-primary" style={{ textDecoration: 'none' }}>

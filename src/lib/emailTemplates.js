@@ -66,7 +66,7 @@ const signature = `
 
 // Template 1: Audit Request
 export const auditRequestEmail = {
-  subject: "Your PeaksLocal Visibility Audit Request",
+  subject: "Your Free Local SEO Audit Request | PeaksLocal",
 
   html: ({ firstName = '' } = {}) => `
 <!DOCTYPE html>
@@ -74,7 +74,7 @@ export const auditRequestEmail = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your PeaksLocal Visibility Audit Request</title>
+  <title>Your Free Local SEO Audit Request | PeaksLocal</title>
   ${styles}
 </head>
 <body>
@@ -83,7 +83,7 @@ export const auditRequestEmail = {
   <div class="body">
     <p class="greeting">${firstName ? `Hi ${firstName},` : 'Hi there,'}</p>
     <p class="body-text">
-      Thank you for submitting your PeaksLocal Visibility Audit Request. We'll be
+      Thank you for requesting your free local SEO audit. We'll be
       in touch within one business day, once we've had a chance to review your online presence.
     </p>
     <div class="callout-navy">
@@ -105,7 +105,7 @@ export const auditRequestEmail = {
     ${signature}
   </div>
   <div class="footer">
-    <p>You're receiving this because you submitted a visibility audit request at
+    <p>You're receiving this because you requested a free local SEO audit at
     <a href="https://www.peakslocal.com">peakslocal.com</a>. &nbsp;&middot;&nbsp;
     <a href="https://www.peakslocal.com/privacy">Privacy Policy</a></p>
   </div>
@@ -153,10 +153,10 @@ export const deepDiveInquiryEmail = {
       credited toward it. No obligation either way.
     </p>
     <p class="body-text">
-      Haven't had your free Visibility Audit yet? It's the best starting point.
+      Haven't had your free local SEO audit yet? It's the best starting point.
     </p>
     <div class="cta-wrap">
-      <a href="${AUDIT_FORM_URL}" class="cta-btn">Request Your Free Visibility Audit</a>
+      <a href="${AUDIT_FORM_URL}" class="cta-btn">Request Your Free Local SEO Audit</a>
     </div>
     ${signature}
   </div>
@@ -205,7 +205,7 @@ export const contactFormEmail = {
       Not sure where your business stands? See exactly where you're showing up &mdash; and where you're not.
     </p>
     <div class="cta-wrap">
-      <a href="${AUDIT_FORM_URL}" class="cta-btn">Request Your Free Visibility Audit</a>
+      <a href="${AUDIT_FORM_URL}" class="cta-btn">Request Your Free Local SEO Audit</a>
     </div>
     ${signature}
   </div>

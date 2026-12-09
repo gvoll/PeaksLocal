@@ -7,7 +7,7 @@ const sections = [
   {
     title: 'Information We Collect',
     content: [
-      'When you submit the free visibility audit form on our website, we collect the following information:',
+      'When you submit the free local SEO audit form on our website, we collect the following information:',
       '• Your name, email address, and business name',
       '• Business website URL',
       '• City and state where your business is located',
@@ -19,11 +19,11 @@ const sections = [
     title: 'How We Use Your Information',
     content: [
       'We use the information you provide to:',
-      '• Prepare and deliver your Visibility Score and audit report',
+      '• Prepare and deliver your Local SEO Score and audit report',
       '• Communicate with you about your audit results and recommendations',
       '• Respond to inquiries or follow-up questions about our services',
       '• Understand how to improve our website and services',
-      'We do not use your information for automated decision-making or profiling. Your information is reviewed by a real person, Greg Voll, founder of PeaksLocal, who prepares your visibility audit.',
+      'We do not use your information for automated decision-making or profiling. Your information is reviewed by a real person, Greg Voll, founder of PeaksLocal, who prepares your local SEO audit.',
     ],
   },
   {

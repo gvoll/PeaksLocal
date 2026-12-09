@@ -212,7 +212,7 @@ export default async function handler(req, res) {
         <tr>
           <td style="background:#0f2440;padding:32px 40px;">
             <p style="margin:0;color:#ffffff;font-size:20px;font-weight:700;letter-spacing:-0.3px;">Peaks Local</p>
-            <p style="margin:6px 0 0;color:#8aa0b8;font-size:13px;">New Visibility Audit Request</p>
+            <p style="margin:6px 0 0;color:#8aa0b8;font-size:13px;">New Local SEO Audit Request</p>
           </td>
         </tr>
 

@@ -9,7 +9,7 @@ export const oneTimeItems = [
   'BBB liaison and trust directory claims',
   'Data aggregator submission: 300+ endpoints',
   'Social profile NAP synchronization',
-  'Completion report with before/after Visibility Rating',
+  'Completion report with before/after Local SEO Score',
 ];
 
 export const ongoingItems = [
@@ -192,7 +192,7 @@ export default function Services({ variant = 'full', headingLevel = 'h2' }) {
                 }}>
                   {teaser
                     ? 'We establish your complete verified presence across every platform that powers modern search.'
-                    : 'We establish your complete verified presence across every platform that powers modern search. You receive a completion report with a before-and-after Visibility Rating.'}
+                    : 'We establish your complete verified presence across every platform that powers modern search. You receive a completion report with a before-and-after Local SEO Score.'}
                 </p>
               </div>
               {!teaser && (
