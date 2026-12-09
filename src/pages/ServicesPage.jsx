@@ -23,7 +23,7 @@ const servicesJsonLd = {
       "@id": "https://www.peakslocal.com/services#identity-build",
       "name": "Local SEO Setup",
       "serviceType": "Local SEO setup",
-      "description": "We establish your complete verified presence across every platform that powers modern search. You receive a completion report with a before-and-after Visibility Rating.",
+      "description": "We establish your complete verified presence across every platform that powers modern search. You receive a completion report with a before-and-after Local SEO Score.",
       "provider": provider,
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
