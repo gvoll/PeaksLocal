@@ -274,7 +274,7 @@ export default function AuditForm({ headingLevel = 'h2' }) {
                 justifyContent: 'center',
               }}
             >
-              FREE VISIBILITY AUDIT
+              FREE LOCAL SEO AUDIT
             </div>
             <MainHeading
               className="reveal reveal-delay-1"
@@ -289,7 +289,7 @@ export default function AuditForm({ headingLevel = 'h2' }) {
                 letterSpacing: '-0.01em',
               }}
             >
-              Check Your Current Visibility
+              Check Your Local SEO Score
             </MainHeading>
           </div>
 
@@ -638,7 +638,7 @@ export default function AuditForm({ headingLevel = 'h2' }) {
                   }}
                   disabled={loading}
                 >
-                  {loading ? 'Submitting…' : 'Get My Free Visibility Score'}
+                  {loading ? 'Submitting…' : 'Get My Free Local SEO Audit'}
                 </button>
 
                 {/* Trust line */}

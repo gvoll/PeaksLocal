@@ -360,7 +360,7 @@ export default function ServeCityPage() {
         <section style={{ background: 'var(--navy)', padding: '64px 0' }}>
           <div className="container" style={{ maxWidth: '800px', textAlign: 'center' }}>
             <Link to="/audit" className="btn-primary" style={{ textDecoration: 'none' }}>
-              Get My Free Visibility Score
+              Get My Free Local SEO Audit
             </Link>
           </div>
         </section>

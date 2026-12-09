@@ -69,7 +69,7 @@ export default function DeepDivePage() {
               </p>
               <p style={bodyStyle}>
                 Not sure whether you need it yet? The{' '}
-                <Link to="/audit" style={linkStyle}>free visibility audit</Link>
+                <Link to="/audit" style={linkStyle}>free local SEO audit</Link>
                 {' '}comes first, and it shows you where you stand.
               </p>
             </div>

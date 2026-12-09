@@ -272,7 +272,7 @@ const MENUS = [
     label: 'Our Services',
     to: '/services',
     items: [
-      { label: 'Identity Build and Management', to: '/services' },
+      { label: 'Local SEO Setup and Management', to: '/services' },
       { label: 'Review Funnels', to: '/review-funnels' },
       { label: 'Visibility Deep-Dive', to: '/deep-dive' },
     ],

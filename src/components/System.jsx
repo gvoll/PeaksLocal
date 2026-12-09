@@ -297,7 +297,7 @@ export default function System({ headingLevel = 'h2', variant = 'full', children
               {/* Note below card */}
 
               <button className="btn-primary" style={{ flexShrink: 0, marginTop: '24px' }} onClick={goToAudit}>
-                Get My Free Visibility Score
+                Get My Free Local SEO Audit
               </button>
             </div>
           </div>

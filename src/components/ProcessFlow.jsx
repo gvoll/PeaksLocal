@@ -41,11 +41,11 @@ export default function ProcessFlow({ className = '' }) {
         <span className="about-process-label-gap" aria-hidden="true" />
         <div className="about-process-label-slot about-process-label-slot--group">
           <div className="about-process-bracket" aria-hidden="true" />
-          <span className="about-service-label">Identity Build</span>
+          <span className="about-service-label">Local SEO Setup</span>
         </div>
         <span className="about-process-label-gap" aria-hidden="true" />
         <div className="about-process-label-slot">
-          <span className="about-service-label">Identity Management</span>
+          <span className="about-service-label">Local SEO Management</span>
         </div>
       </div>
     </div>

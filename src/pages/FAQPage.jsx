@@ -63,8 +63,8 @@ const faqs = [
   },
   {
     id: 'identity-build-vs-management',
-    q: "What's the difference between Identity Build and Identity Management?",
-    a: 'Identity Build is a complete setup and correction of your digital identity layer, establishing your verified presence across every major platform from scratch. Identity Management is ongoing monitoring and maintenance to keep everything current and consistent as platforms and your business details change over time.',
+    q: "What's the difference between Local SEO Setup and Local SEO Management?",
+    a: 'Local SEO Setup is a complete setup and correction of your digital identity layer, establishing your verified presence across every major platform from scratch. Local SEO Management is ongoing monitoring and maintenance to keep everything current and consistent as platforms and your business details change over time.',
   },
   {
     id: 'where-do-you-serve',
@@ -179,8 +179,8 @@ export default function FAQPage() {
   return (
     <>
       <SEO
-        title="FAQ: Local Search, Digital Identity & AI"
-        description="Answers on boosting your digital identity and local visibility across Google Business Profile, Apple Maps, Bing, Yelp, directories, reviews, and AI search."
+        title="FAQ: Local SEO, AI Search + Listings"
+        description="Answers on local SEO and boosting your visibility across Google Business Profile, Apple Maps, Bing, Yelp, directories, reviews, and AI search."
         canonical="/faq"
         breadcrumbs={[{ name: 'FAQ', path: '/faq' }]}
       />
@@ -222,7 +222,7 @@ export default function FAQPage() {
               letterSpacing: '-0.01em',
               marginBottom: '20px',
             }}>
-              What Is Digital Identity,<br />
+              What Is Local SEO,<br />
               <span style={{ color: 'var(--green-hi)' }}>And Why Does It Matter?</span>
             </h1>
             <p style={{
@@ -355,7 +355,7 @@ export default function FAQPage() {
                 Contact Us
               </Link>
               <Link to="/audit" className="btn-ghost" style={{ textDecoration: 'none' }}>
-                Get My Free Visibility Score
+                Get My Free Local SEO Audit
               </Link>
             </div>
           </div>

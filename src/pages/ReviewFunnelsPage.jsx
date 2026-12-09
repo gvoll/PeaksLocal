@@ -678,7 +678,7 @@ export default function ReviewFunnelsPage() {
                 {
                   n: '04',
                   title: 'Responding is part of the signal',
-                  body: 'Owner responses to reviews are a ranking signal, not just a courtesy. The review page is the start of the loop: collect, respond, repeat. PeaksLocal tracks and supports this as part of Identity Management.',
+                  body: 'Owner responses to reviews are a ranking signal, not just a courtesy. The review page is the start of the loop: collect, respond, repeat. PeaksLocal tracks and supports this as part of Local SEO Management.',
                 },
               ].map((card) => (
                 <div key={card.n} className="rf-why-card">
@@ -1080,7 +1080,7 @@ export default function ReviewFunnelsPage() {
             </p>
             <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
               <Link to="/audit" className="btn-primary" style={{ textDecoration: 'none' }}>
-                Get My Free Visibility Score
+                Get My Free Local SEO Audit
               </Link>
               <Link to="/contact" className="btn-ghost" style={{ textDecoration: 'none' }}>
                 Talk to Us →

@@ -23,7 +23,7 @@ export default function SampleReportSection() {
       <div className="container">
         <div style={{ textAlign: 'center', maxWidth: '620px', margin: '0 auto 48px' }}>
           <div className="section-eyebrow reveal" style={{ color: 'var(--green)', justifyContent: 'center' }}>
-            FREE VISIBILITY AUDIT
+            FREE LOCAL SEO AUDIT
           </div>
           <h2
             className="reveal reveal-delay-1"

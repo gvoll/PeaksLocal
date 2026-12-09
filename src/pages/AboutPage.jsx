@@ -30,15 +30,15 @@ const h2Style = {
 
 const steps = [
   {
-    title: 'Free Visibility Score',
+    title: 'Free Local SEO Audit',
     text: 'A check of your business across seven areas: Google Business Profile, Apple Business, Bing Places, website structured data, trust directories, reviews, and social profiles. You get an overall rating and a short list of what to fix first.',
   },
   {
-    title: 'Identity Build',
+    title: 'Local SEO Setup',
     text: 'We set up and correct your profiles on every major platform, add structured data to your website, and bring your directory listings into line, with defined milestones and documented deliverables.',
   },
   {
-    title: 'Identity Management',
+    title: 'Local SEO Management',
     text: 'Monthly profile updates, review monitoring and responses, and correction of any details that drift, with a monthly visibility report so you can see what changed.',
   },
 ];
@@ -148,7 +148,7 @@ export default function AboutPage() {
           <p style={{ ...bodyTextStyle, marginBottom: 0 }}>
             Office hours are Monday to Friday, 7am to 6pm. Call <a href="tel:+17204413167" style={linkStyle}>720.441.3167</a>,{' '}
             <Link to="/contact" style={linkStyle}>send a message</Link>, or start with a{' '}
-            <Link to="/audit" style={linkStyle}>free Visibility Score</Link>.
+            <Link to="/audit" style={linkStyle}>free local SEO audit</Link>.
           </p>
         </Section>
       </main>

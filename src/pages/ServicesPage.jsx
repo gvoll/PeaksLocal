@@ -13,7 +13,7 @@ const provider = {
   "url": "https://www.peakslocal.com",
 };
 
-// Mirrors the Identity Build / Identity Management cards rendered by
+// Mirrors the Local SEO Setup / Local SEO Management cards rendered by
 // Services.jsx on this page (items are imported, so the two cannot drift).
 const servicesJsonLd = {
   "@context": "https://schema.org",
@@ -21,26 +21,26 @@ const servicesJsonLd = {
     {
       "@type": "Service",
       "@id": "https://www.peakslocal.com/services#identity-build",
-      "name": "Identity Build",
+      "name": "Local SEO Setup",
       "serviceType": "Local business digital identity build",
       "description": "We establish your complete verified presence across every platform that powers modern search. You receive a completion report with a before-and-after Visibility Rating.",
       "provider": provider,
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Identity Build: Includes",
+        "name": "Local SEO Setup: Includes",
         "itemListElement": oneTimeItems.map((name) => ({ "@type": "Offer", "itemOffered": { "@type": "Service", "name": name } })),
       },
     },
     {
       "@type": "Service",
       "@id": "https://www.peakslocal.com/services#identity-management",
-      "name": "Identity Management",
+      "name": "Local SEO Management",
       "serviceType": "Local business presence and reputation management",
       "description": "Presence and reputation management that keeps your digital identity active. We monitor, strengthen, and protect your presence so you stay visible as platforms and AI systems evolve.",
       "provider": provider,
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Identity Management: Includes",
+        "name": "Local SEO Management: Includes",
         "itemListElement": ongoingItems.map((name) => ({ "@type": "Offer", "itemOffered": { "@type": "Service", "name": name } })),
       },
     },

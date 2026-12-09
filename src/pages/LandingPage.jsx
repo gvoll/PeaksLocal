@@ -30,8 +30,8 @@ export default function LandingPage() {
     <>
       <SEO
         canonical="/"
-        title="Denver Local Search, AI + SEO"
-        description="PeaksLocal boosts your local SEO across Google, Apple Maps, Bing + AI search so Denver customers find you first. Get your free visibility score today."
+        title="Denver Local SEO + AI Search"
+        description="PeaksLocal boosts your local SEO across Google, Apple Maps, Bing + AI search so Denver customers find you first. Get your free local SEO audit today."
       />
       <Nav />
       <main>

@@ -210,7 +210,7 @@ export default function ServePage() {
               Not sure where your business fits? Get a free, no-commitment look at your current visibility.
             </p>
             <Link to="/audit" className="btn-primary" style={{ textDecoration: 'none' }}>
-              Get My Free Visibility Score
+              Get My Free Local SEO Audit
             </Link>
           </div>
         </section>
