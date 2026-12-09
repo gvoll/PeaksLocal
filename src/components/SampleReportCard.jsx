@@ -52,15 +52,15 @@ export default function SampleReportCard({ caption = 'Sample report. Yours is bu
   return (
     <figure style={{ margin: 0 }}>
       <style dangerouslySetInnerHTML={{ __html: styles }} />
-      <div className="src-card" role="img" aria-label="Sample Visibility Report Card for a fictional business, showing a status for each of seven areas">
+      <div className="src-card" role="img" aria-label="Sample Local SEO Report Card for a fictional business, showing a status for each of seven areas">
         <div className="src-head">
           <span className="src-brand">PeaksLocal</span>
-          <span className="src-title">Digital Visibility Report Card</span>
+          <span className="src-title">Local SEO Report Card</span>
         </div>
         <div className="src-biz">
           <div className="src-biz-name">Summit Plumbing Co.</div>
           <div className="src-score">
-            <span className="src-score-label">VISIBILITY SCORE</span>
+            <span className="src-score-label">LOCAL SEO SCORE</span>
             <span className="src-bar"><span className="src-bar-fill" /></span>
             <span className="src-score-status">Needs Attention</span>
           </div>

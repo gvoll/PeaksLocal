@@ -90,7 +90,7 @@ export default function DeepDivePanel({ flush = false, headingLevel = 'h3' }) {
           Visibility Deep-Dive
         </Heading>
         <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.9rem', color: 'var(--mid)', lineHeight: 1.65, margin: 0 }}>
-          Your free audit gives you a Visibility Score and shows where you stand. The Deep-Dive shows why, and how you compare with the businesses customers choose instead of you.
+          Your free audit gives you a Local SEO Score and shows where you stand. The Deep-Dive shows why, and how you compare with the businesses customers choose instead of you.
         </p>
         <div>
           <div

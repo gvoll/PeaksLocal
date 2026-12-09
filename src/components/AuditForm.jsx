@@ -309,7 +309,7 @@ export default function AuditForm({ headingLevel = 'h2' }) {
             </p>
             <ul className="audit-bullets reveal reveal-delay-3">
               {[
-                'Your Visibility Score, plus a map of where customers can find you',
+                'Your Local SEO Score, plus a map of where customers can find you',
                 'A prioritized list of what to fix first',
                 'Report by email within one business day',
                 'No obligation, no sales pressure',
@@ -697,7 +697,7 @@ export default function AuditForm({ headingLevel = 'h2' }) {
                   maxWidth: '380px',
                   margin: '0 auto 24px',
                 }}>
-                  Your request has been received and a confirmation is on its way to your email. You'll hear from a PeaksLocal rep within one business day with your Visibility Score.
+                  Your request has been received and a confirmation is on its way to your email. You'll hear from a PeaksLocal rep within one business day with your Local SEO Score.
                 </p>
                 <button
                   style={{
@@ -732,7 +732,7 @@ export default function AuditForm({ headingLevel = 'h2' }) {
               <div className="audit-steps">
                 {[
                   { title: 'We review your presence.', body: 'Google, Apple Maps, Bing, and AI search.' },
-                  { title: 'You get your Visibility Score.', body: 'Strengths, gaps, and what to fix first.' },
+                  { title: 'You get your Local SEO Score.', body: 'Your visibility on each platform: strengths, gaps, and what to fix first.' },
                   { title: 'We walk you through it.', body: 'A quick call or email. No contracts, no pitch.' },
                 ].map((item, i) => (
                   <div key={item.title} className="audit-step">
