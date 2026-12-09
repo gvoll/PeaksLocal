@@ -7,7 +7,7 @@ import { trackEvent } from '../lib/analytics.js';
 // The CTA opens /contact with the Deep-Dive inquiry type preselected.
 
 const points = [
-  "A Google Maps ranking report (a local rank check across your area) for the search terms and areas that matter most, shown as local visibility maps of where customers can and can't find you",
+  "A Google Maps ranking report (a local rank check across your area) for the search terms and areas that matter most, shown as Local SEO Visibility Maps of where customers can and can't find you",
   'A local SEO competitor analysis: how the top businesses in your market show up next to you',
   "Review sentiment analysis of your reviews and your competitors', so you know what customers praise and where the gaps are",
   'A walkthrough of the findings with a prioritized plan',
