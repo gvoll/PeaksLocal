@@ -76,10 +76,15 @@ function resolveHref(uri) {
   return uri;
 }
 
-// Older posts carry the report's previous name in their footer text. Showing the
-// current name here fixes every post without re-publishing them, which would
-// reset each post's sitemap lastmod date.
-const RENAMED_TERMS = [['Digital Identity Report Card', 'Digital Visibility Report Card']];
+// Older posts carry previous names in their footer text. Showing the current
+// wording here fixes every post without re-publishing them, which would reset
+// each post's sitemap lastmod date. Footer CTA: "FREE Local SEO Audit";
+// footer blurb: "a specialized local SEO firm" (12-2026 rename).
+const RENAMED_TERMS = [
+  ['Digital Identity Report Card', 'Local SEO Audit'],
+  ['Digital Visibility Report Card', 'Local SEO Audit'],
+  [' is a specialized online identity firm ', ' is a specialized local SEO firm '],
+];
 
 function currentWording(text) {
   return RENAMED_TERMS.reduce((out, [oldName, newName]) => out.split(oldName).join(newName), text);
