@@ -17,7 +17,7 @@ export const servicePages = [
     seoDescription: 'Denver local SEO built on verified data: Google Business Profile, Apple Maps, Bing, reviews, and schema, so you show up in the map pack and AI answers.',
     serviceType: 'Local SEO',
     h1: { before: 'Denver Local SEO, ', highlight: 'Built on Verified Data' },
-    subline: 'Local digital identity management for Google, Apple Maps, Bing, and AI search.',
+    subline: 'Local SEO for Google, Apple Maps, Bing, and AI search, built on accurate, consistent business info.',
     intro: [
       [{ text: "When someone in Denver searches for a plumber, a dentist, or a lawyer, Google shows three businesses on a map before it shows a single website. ChatGPT and Google's AI answers narrow it down even further. Local SEO is the work of getting your business into those few spots, and keeping it there." }],
       [{ text: 'PeaksLocal is a Denver local SEO firm that starts where most agencies skip: the business data every platform reads before it decides who to show. Get that right everywhere, and rankings, map visibility, and AI recommendations have something solid to stand on.' }],
@@ -138,7 +138,7 @@ export const servicePages = [
     seoDescription: 'Denver Google Business Profile management: categories, photos, posts, reviews, and edit monitoring, so your listing stays accurate and keeps ranking.',
     serviceType: 'Google Business Profile management',
     h1: { before: 'Google Business Profile Management ', highlight: 'for Denver Businesses' },
-    subline: 'Your Google listing is one piece of your local digital identity. We manage all of it.',
+    subline: 'Your Google listing is one piece of your local SEO. We manage all of it.',
     intro: [
       [{ text: 'For most local businesses, the Google Business Profile is the first thing a customer sees, and often the only thing. They read your reviews, check your hours, tap to call, and never visit your website.' }],
       [{ text: "PeaksLocal manages Google Business Profiles for Denver businesses so that listing is complete, accurate, and working for you every month, not just the week it was set up." }],
@@ -263,7 +263,7 @@ export const servicePages = [
     seoDescription: 'Help your Denver business get recommended by ChatGPT, Gemini, and Google AI Overviews by fixing the data AI tools check: profiles, reviews, schema, citations.',
     serviceType: 'AI search optimization',
     h1: { before: 'AI Search Optimization ', highlight: 'for Denver Businesses' },
-    subline: 'Getting found in ChatGPT, Gemini, and Google AI starts with one consistent digital identity.',
+    subline: 'Getting found in ChatGPT, Gemini, and Google AI starts with consistent business info everywhere.',
     intro: [
       [{ text: 'Ask ChatGPT for "the best family dentist in Denver" and you won\'t get ten blue links. You\'ll get a few names, with reasons. If your business isn\'t one of them, that customer never sees you.' }],
       [{ text: "PeaksLocal helps Denver businesses show up in those answers. Not with a secret prompt trick, but by fixing the information AI tools check before they recommend anyone." }],

@@ -269,8 +269,8 @@ export default function Services({ variant = 'full', headingLevel = 'h2' }) {
                   lineHeight: 1.65,
                 }}>
                   {teaser
-                    ? 'We strengthen, protect, and monitor your online identity and digital presence.'
-                    : 'Presence and reputation management that keeps your digital identity active. We monitor, strengthen, and protect your presence so you stay visible as platforms and AI systems evolve.'}
+                    ? 'We strengthen, protect, and monitor your listings and online presence.'
+                    : 'Presence and reputation management that keeps your business information accurate and active. We monitor, strengthen, and protect your presence so you stay visible as platforms and AI systems evolve.'}
                 </p>
               </div>
               {!teaser && (

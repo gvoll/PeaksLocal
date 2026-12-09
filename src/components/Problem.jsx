@@ -25,7 +25,7 @@ const problems = [
     body: null,
     renderBody: () => (
       <>
-        If competitors proactively verify and manage their <Link to="/faq#what-is-digital-identity" style={faqLink}>digital identity</Link>, they can surpass your visibility in search results, on maps, and within AI recommendations.
+        If competitors actively manage their <Link to="/faq#what-does-local-seo-include" style={faqLink}>local SEO</Link>, keeping their business information verified and consistent, they can surpass your visibility in search results, on maps, and within AI recommendations.
       </>
     ),
   },

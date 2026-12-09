@@ -14,7 +14,7 @@ export const serveCities = [
     seoTitle: 'Denver Local SEO by Neighborhood: Maps + AI',
     seoDescription: 'How local search works across Denver, from LoDo to the Tech Center, and how we help Denver businesses show up on Google Maps, Apple Maps, and AI search.',
     intro: [
-      { text: "Denver's rapid growth has intensified local search competition. Businesses that secure their digital identity early gain a significant advantage in a crowded market." },
+      { text: "Denver's rapid growth has intensified local search competition. Businesses that get their local SEO right early gain a significant advantage in a crowded market." },
     ],
     snapshot: [
       [
@@ -32,7 +32,7 @@ export const serveCities = [
     ],
     landscapeHeading: 'The Denver Local Search Landscape',
     landscape: [
-      [{ text: 'Denver searchers are early adopters of AI tools like ChatGPT and Google AI Overviews. To remain visible, businesses must ensure their digital identity is structured for machine-readability. Accurate data is the difference between being featured in an AI response or being overlooked entirely.' }],
+      [{ text: 'Denver searchers are early adopters of AI tools like ChatGPT and Google AI Overviews. To remain visible, businesses must make sure their business information is structured for machine-readability. Accurate data is the difference between being featured in an AI response or being overlooked entirely.' }],
       [{ text: 'Building organic and AI-driven visibility is essential in a market where local service keywords can cost over $50 per click. PeaksLocal secures this high-value reach without the ongoing ad spend.' }],
       [{ text: "Denver's small business density varies block by block: hospitality clusters in LoDo and RiNo, boutique retail runs through the Highlands, Washington Park, and City Park, and professional and office firms concentrate downtown, in Cherry Creek, and along the Denver Tech Center corridor to the south. The University neighborhood near DU adds its own mix of local service businesses. That kind of hyperlocal variation is exactly why a one-size-fits-all profile fails, and why we help businesses across every sector stand out in map packs and AI results where even a small inconsistency can lead to invisibility." }],
     ],
@@ -115,7 +115,7 @@ export const serveCities = [
       [{ text: 'This intensity is driven by a tech-forward community and a constant influx of visitors who rely heavily on AI-assisted search and cross-platform reviews before choosing local providers.' }],
       [
         { text: 'With record enrollment growth at CU Boulder, exceeding 40,500 students in 2024', citation: 2 },
-        { text: ", a rolling cycle of new residents creates a high-stakes local search landscape. For Boulder businesses, accurate digital identity isn't just about being found; it's about standing up to the scrutiny of a savvy, brand-agnostic audience." },
+        { text: ", a rolling cycle of new residents creates a high-stakes local search landscape. For Boulder businesses, accurate business information isn't just about being found; it's about standing up to the scrutiny of a savvy, brand-agnostic audience." },
       ],
       [{ text: "That intensity plays out differently by district: Pearl Street's boutiques and restaurants draw a tourist and downtown crowd, University Hill runs on student foot traffic along Broadway, and North Boulder's NoBo Art District has built a genuine cluster of galleries and independent retail. Each audience searches differently, and each needs a profile built for it." }],
     ],
@@ -216,7 +216,7 @@ export const serveCities = [
         { text: ') increasingly use structured data to find breakfast spots or gear shops on the fly.' },
       ],
       [{ text: 'Locally, that plays out district by district: the historic boutiques and galleries of Old Colorado City, a downtown core with the highest restaurant and nightlife density in the city, the luxury market surrounding the Broadmoor, and a newer retail corridor along Powers Boulevard and Briargate to the north. A business in one district competes on entirely different terms than one in another.' }],
-      [{ text: 'By securing your digital identity, you capture this high-value audience of newcomers and travelers who prioritize accurate search results over traditional word-of-mouth. PeaksLocal ensures your business is visible in the map packs and AI responses that drive the Springs’ unique economy.' }],
+      [{ text: 'By getting your local SEO right, you capture this high-value audience of newcomers and travelers who prioritize accurate search results over traditional word-of-mouth. PeaksLocal ensures your business is visible in the map packs and AI responses that drive the Springs’ unique economy.' }],
     ],
     sabHeading: null,
     sab: null,
@@ -273,7 +273,7 @@ export const serveCities = [
       },
       {
         q: 'Is local SEO easier in Colorado Springs than in Denver?',
-        a: 'Often, yes. Many categories have fewer well-maintained profiles competing than in Denver, so a complete, consistent identity can stand out faster. Tourist areas and popular categories like restaurants and home services are still crowded, and they need the same attention.',
+        a: 'Often, yes. Many categories have fewer well-maintained profiles competing than in Denver, so complete, consistent listings can stand out faster. Tourist areas and popular categories like restaurants and home services are still crowded, and they need the same attention.',
       },
     ],
     areas: ['Manitou Springs', 'Fountain', 'Monument', 'Castle Rock'],

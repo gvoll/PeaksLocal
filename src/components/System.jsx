@@ -166,7 +166,7 @@ export default function System({ headingLevel = 'h2', variant = 'full', children
               }}
             >
               <span className="system-heading-line" style={{ display: 'block' }}>A STRUCTURED PROCESS.</span>
-              <span className="system-heading-line" style={{ display: 'block' }}>A VERIFIED IDENTITY.</span>
+              <span className="system-heading-line" style={{ display: 'block' }}>A VERIFIED PRESENCE.</span>
               <span className="system-heading-line" style={{ display: 'block' }}>
                 A <span className="system-heading-accent">COMPETITIVE</span> ADVANTAGE.
               </span>
@@ -279,7 +279,7 @@ export default function System({ headingLevel = 'h2', variant = 'full', children
               className="reveal reveal-delay-1"
               style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.95rem', color: 'var(--mid)', lineHeight: 1.75, marginBottom: '36px', maxWidth: '640px' }}
             >
-              We begin with a comprehensive local SEO audit, assessing your business across the essential platforms and signals that influence recommendations from search engines and AI assistants. Whether you operate from a physical location or as a service area business, we provide this detailed audit as a current snapshot of your digital identity, highlighting targeted opportunities to boost your visibility.
+              We begin with a comprehensive local SEO audit, assessing your business across the essential platforms and signals that influence recommendations from search engines and AI assistants. Whether you operate from a physical location or as a service area business, we provide this detailed audit as a current snapshot of your local SEO, highlighting targeted opportunities to boost your visibility.
             </p>
 
             <div className="reveal reveal-delay-1" style={{ marginTop: '20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px', flexWrap: 'wrap' }}>
