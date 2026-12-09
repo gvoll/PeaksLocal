@@ -50,12 +50,12 @@ export default function DeepDivePage() {
   return (
     <>
       <SEO
-        title="Visibility Deep-Dive: Local Competitor Analysis"
-        description="Find out why you rank where you do. A Google Maps ranking report, local competitor analysis, and review sentiment analysis, credited toward your project."
+        title="Google Maps Ranking + SEO Competitor Analysis"
+        description="Local SEO Deep-Dive: see your Google Maps ranking across your area, an SEO competitor analysis, and review sentiment analysis. Credited toward your project."
         canonical="/deep-dive"
         breadcrumbs={[
           { name: 'Services', path: '/services' },
-          { name: 'Visibility Deep-Dive', path: '/deep-dive' },
+          { name: 'Local SEO Deep-Dive', path: '/deep-dive' },
         ]}
       />
       <Nav />

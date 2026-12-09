@@ -45,7 +45,7 @@ export default function SampleShowcase() {
             </table>
           </div>
           <div className="reveal reveal-delay-3">
-            <p className="srs-label">2 · YOUR VISIBILITY MAP</p>
+            <p className="srs-label">2 · YOUR LOCAL SEO VISIBILITY MAP</p>
             <SampleVisibilityMap />
             <table className="srs-table">
               <tbody>

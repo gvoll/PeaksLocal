@@ -1,6 +1,6 @@
 import React from 'react';
 
-// Sample of the Local Visibility Map (5x5 geogrid plus the AI snapshot), for a
+// Sample of the Local SEO Visibility Map (5x5 geogrid plus the AI snapshot), for a
 // fictional business. The dots are placeholder data; replace the background
 // with a real geogrid screenshot if one is ever added. Dot colors follow the
 // report legend: green 1-3, teal/blue 4-10, amber/orange/red 11+, gray = not
@@ -50,10 +50,10 @@ export default function SampleVisibilityMap() {
   return (
     <figure style={{ margin: 0 }}>
       <style dangerouslySetInnerHTML={{ __html: styles }} />
-      <div className="svm-card" role="img" aria-label="Sample Local Visibility Map for a fictional business: a five by five grid showing where it ranks in local search, and how often AI answers named it">
+      <div className="svm-card" role="img" aria-label="Sample Local SEO Visibility Map for a fictional business: a five by five grid showing where it ranks in local search, and how often AI answers named it">
         <div className="svm-head">
           <span className="svm-brand">PeaksLocal</span>
-          <span className="svm-title">Local Visibility Map</span>
+          <span className="svm-title">Local SEO Visibility Map</span>
         </div>
         <div className="svm-body">
           <div className="svm-map">

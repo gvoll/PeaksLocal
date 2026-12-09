@@ -115,11 +115,11 @@ export const auditRequestEmail = {
   `,
 };
 
-// Template: Visibility Deep-Dive inquiry (sent instead of the generic contact
+// Template: Local SEO Deep-Dive inquiry (sent instead of the generic contact
 // confirmation when the visitor chose the Deep-Dive inquiry type). No price
 // is stated on purpose: pricing is shared by reply.
 export const deepDiveInquiryEmail = {
-  subject: "Your PeaksLocal Visibility Deep-Dive request",
+  subject: "Your PeaksLocal Local SEO Deep-Dive request",
 
   html: ({ firstName = '' } = {}) => `
 <!DOCTYPE html>
@@ -127,7 +127,7 @@ export const deepDiveInquiryEmail = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your PeaksLocal Visibility Deep-Dive request</title>
+  <title>Your PeaksLocal Local SEO Deep-Dive request</title>
   ${styles}
 </head>
 <body>
@@ -136,7 +136,7 @@ export const deepDiveInquiryEmail = {
   <div class="body">
     <p class="greeting">${firstName ? `Hi ${firstName},` : 'Hi there,'}</p>
     <p class="body-text">
-      Thanks for asking about the Visibility Deep-Dive. We'll reply within one
+      Thanks for asking about the Local SEO Deep-Dive. We'll reply within one
       business day with what's included, pricing, and how scheduling works.
     </p>
     <div class="callout-navy">
@@ -161,7 +161,7 @@ export const deepDiveInquiryEmail = {
     ${signature}
   </div>
   <div class="footer">
-    <p>You're receiving this because you asked about the Visibility Deep-Dive at
+    <p>You're receiving this because you asked about the Local SEO Deep-Dive at
     <a href="https://www.peakslocal.com">peakslocal.com</a>. &nbsp;&middot;&nbsp;
     <a href="https://www.peakslocal.com/privacy">Privacy Policy</a></p>
   </div>

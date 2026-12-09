@@ -71,7 +71,7 @@ export const servicePages = [
           ],
           [
             { text: 'If you want us to handle it, Local SEO Setup fixes what the score found. Local SEO Management then runs monthly. Want to see exactly where you rank across Denver before deciding? The ' },
-            { text: 'Visibility Deep-Dive', to: '/deep-dive' },
+            { text: 'Local SEO Deep-Dive', to: '/deep-dive' },
             { text: ' adds a Google Maps ranking report, a competitor comparison, and a review analysis. The full process is on ' },
             { text: 'How It Works', to: '/how-it-works' },
             { text: '.' },
@@ -245,7 +245,7 @@ export const servicePages = [
       },
       {
         q: 'Can you show me where my profile ranks across Denver?',
-        a: 'Yes. The Visibility Deep-Dive includes a Google Maps ranking report showing where customers across the area can and can\'t find you, plus a comparison against your top local competitors.',
+        a: 'Yes. The Local SEO Deep-Dive includes a Google Maps ranking report showing where customers across the area can and can\'t find you, plus a comparison against your top local competitors.',
       },
     ],
     related: [

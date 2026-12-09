@@ -19,7 +19,7 @@ const BUSINESS_SETUP_OPTIONS = [
 const SEO_STATUS_OPTIONS = [
   { value: 'none', label: 'Nothing set up', target: 'audit', stop: { title: 'Free Local SEO Audit', note: 'Nothing is set up yet' } },
   { value: 'inconsistent', label: 'Inconsistent', target: 'audit', stop: { title: 'Free Local SEO Audit', note: 'Details do not match everywhere' } },
-  { value: 'managed', label: 'Managed, not working', target: 'audit', stop: { title: 'Free Local SEO Audit', note: 'Managed, but not producing results' }, secondary: { label: 'Not seeing results? Get a Visibility Deep-Dive', target: 'deep-dive', route: '/deep-dive' } },
+  { value: 'managed', label: 'Managed, not working', target: 'audit', stop: { title: 'Free Local SEO Audit', note: 'Managed, but not producing results' }, secondary: { label: 'Not seeing results? Get a Local SEO Deep-Dive', target: 'deep-dive', route: '/deep-dive' } },
   { value: 'not_sure', label: 'Not sure', target: 'audit', isOther: true, stop: { title: 'Free Local SEO Audit', note: 'Start with a free audit' } },
 ];
 

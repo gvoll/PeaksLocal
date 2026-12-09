@@ -2,9 +2,9 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { trackEvent } from '../lib/analytics.js';
 
-const INQUIRY_TYPES = ['Client inquiry', 'Partner inquiry', 'Visibility Deep-Dive', 'General question'];
-const DEEP_DIVE_TYPE = 'Visibility Deep-Dive';
-const DEEP_DIVE_MESSAGE = "I'd like details and pricing for the Visibility Deep-Dive. My business name and website: ";
+const INQUIRY_TYPES = ['Client inquiry', 'Partner inquiry', 'Local SEO Deep-Dive', 'General question'];
+const DEEP_DIVE_TYPE = 'Local SEO Deep-Dive';
+const DEEP_DIVE_MESSAGE = "I'd like details and pricing for the Local SEO Deep-Dive. My business name and website: ";
 const MANAGEMENT_MESSAGE = "I'd like to ask about Local SEO Management. My business name and website: ";
 
 const initialForm = {
