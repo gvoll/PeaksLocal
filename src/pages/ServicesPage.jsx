@@ -22,7 +22,7 @@ const servicesJsonLd = {
       "@type": "Service",
       "@id": "https://www.peakslocal.com/services#identity-build",
       "name": "Local SEO Setup",
-      "serviceType": "Local business digital identity build",
+      "serviceType": "Local SEO setup",
       "description": "We establish your complete verified presence across every platform that powers modern search. You receive a completion report with a before-and-after Visibility Rating.",
       "provider": provider,
       "hasOfferCatalog": {
@@ -36,7 +36,7 @@ const servicesJsonLd = {
       "@id": "https://www.peakslocal.com/services#identity-management",
       "name": "Local SEO Management",
       "serviceType": "Local business presence and reputation management",
-      "description": "Presence and reputation management that keeps your digital identity active. We monitor, strengthen, and protect your presence so you stay visible as platforms and AI systems evolve.",
+      "description": "Ongoing local SEO management that keeps your business info accurate and active. We monitor, strengthen, and protect your presence so you stay visible as platforms and AI systems evolve.",
       "provider": provider,
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
@@ -51,7 +51,7 @@ export default function ServicesPage() {
   return (
     <>
       <SEO
-        title="Local Digital Identity Services"
+        title="Local SEO Services"
         description="See how PeaksLocal builds and strengthens your local visibility across Google Business Profile, Apple Maps, Bing Places, Yelp, social, and directories."
         canonical="/services"
         breadcrumbs={[{ name: 'Services', path: '/services' }]}
@@ -74,10 +74,10 @@ export default function ServicesPage() {
                 marginBottom: '18px',
               }}
             >
-              Local Digital Identity Services
+              Local SEO Services
             </h1>
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '1.05rem', color: 'var(--mid)', lineHeight: 1.75, maxWidth: '720px' }}>
-              Local digital identity management in two phases. First we build your verified presence across Google, Apple Maps, Bing, and the major directories. Then we manage it, so it stays accurate and visible as platforms change.
+              Local SEO in two phases. First we build your verified presence across Google, Apple Maps, Bing, and the major directories. Then we manage it, so it stays accurate and visible as platforms change.
             </p>
           </div>
         </section>
