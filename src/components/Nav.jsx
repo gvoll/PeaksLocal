@@ -274,7 +274,7 @@ const MENUS = [
     items: [
       { label: 'Local SEO Setup and Management', to: '/services' },
       { label: 'Review Funnels', to: '/review-funnels' },
-      { label: 'Visibility Deep-Dive', to: '/deep-dive' },
+      { label: 'Local SEO Deep-Dive', to: '/deep-dive' },
     ],
   },
   {

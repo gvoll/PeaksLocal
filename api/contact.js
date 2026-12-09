@@ -2,8 +2,8 @@ import nodemailer from 'nodemailer';
 import { contactFormEmail, deepDiveInquiryEmail } from '../src/lib/emailTemplates.js';
 import { escapeHtml, isValidEmail, isWithinLength } from '../src/lib/emailSafety.js';
 
-const INQUIRY_TYPES = ['Client inquiry', 'Partner inquiry', 'Visibility Deep-Dive', 'General question'];
-const DEEP_DIVE_TYPE = 'Visibility Deep-Dive';
+const INQUIRY_TYPES = ['Client inquiry', 'Partner inquiry', 'Local SEO Deep-Dive', 'General question'];
+const DEEP_DIVE_TYPE = 'Local SEO Deep-Dive';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -12,7 +12,9 @@ export default async function handler(req, res) {
 
   const { name, email, phone, message, website } = req.body;
   // Only accept known inquiry types; anything else is treated as not provided.
-  const inquiryType = INQUIRY_TYPES.includes(req.body.inquiryType) ? req.body.inquiryType : '';
+  // 'Visibility Deep-Dive' was the name until 12-2026; accept it from pages cached before the rename.
+  const rawType = req.body.inquiryType === 'Visibility Deep-Dive' ? DEEP_DIVE_TYPE : req.body.inquiryType;
+  const inquiryType = INQUIRY_TYPES.includes(rawType) ? rawType : '';
   const isDeepDive = inquiryType === DEEP_DIVE_TYPE;
 
   // Honeypot: real users never see or fill this field in. A bot that

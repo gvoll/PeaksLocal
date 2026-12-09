@@ -113,7 +113,7 @@ export default function AboutPage() {
           </ol>
           <p style={bodyTextStyle}>
             You always know what's being worked on, what's done, and what's next. If you want a deeper look before deciding, the{' '}
-            <Link to="/deep-dive" style={linkStyle}>Visibility Deep-Dive</Link> adds a Google Maps ranking report, a competitor comparison, and a review analysis. The full process is on our{' '}
+            <Link to="/deep-dive" style={linkStyle}>Local SEO Deep-Dive</Link> adds a Google Maps ranking report, a competitor comparison, and a review analysis. The full process is on our{' '}
             <Link to="/services" style={linkStyle}>services page</Link>.
           </p>
         </Section>

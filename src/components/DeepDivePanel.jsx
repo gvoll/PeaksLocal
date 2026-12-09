@@ -2,13 +2,13 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { trackEvent } from '../lib/analytics.js';
 
-// Visibility Deep-Dive add-on. Shown on the homepage Services section and on
+// Local SEO Deep-Dive add-on. Shown on the homepage Services section and on
 // /services. Pricing is shared on request (no price on the page by design).
 // The CTA opens /contact with the Deep-Dive inquiry type preselected.
 
 const points = [
-  "A Google Maps ranking report for the search terms and areas that matter most, shown as local visibility maps of where customers can and can't find you",
-  'A local competitor analysis: how the top businesses in your market show up next to you',
+  "A Google Maps ranking report (a local rank check across your area) for the search terms and areas that matter most, shown as local visibility maps of where customers can and can't find you",
+  'A local SEO competitor analysis: how the top businesses in your market show up next to you',
   "Review sentiment analysis of your reviews and your competitors', so you know what customers praise and where the gaps are",
   'A walkthrough of the findings with a prioritized plan',
 ];
@@ -87,7 +87,7 @@ export default function DeepDivePanel({ flush = false, headingLevel = 'h3' }) {
             lineHeight: 1.1,
           }}
         >
-          Visibility Deep-Dive
+          Local SEO Deep-Dive
         </Heading>
         <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.9rem', color: 'var(--mid)', lineHeight: 1.65, margin: 0 }}>
           Your free audit gives you a Visibility Score and shows where you stand. The Deep-Dive shows why, and how you compare with the businesses customers choose instead of you.
@@ -189,7 +189,7 @@ export function DeepDiveTeaser() {
             lineHeight: 1.1,
           }}
         >
-          Visibility Deep-Dive
+          Local SEO Deep-Dive
         </h3>
         <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.9rem', color: 'var(--mid)', lineHeight: 1.65, margin: 0 }}>
           Your free audit shows where you stand. The Deep-Dive shows why, and how you compare with the businesses customers choose instead of you.
@@ -200,7 +200,7 @@ export function DeepDiveTeaser() {
             className="btn-primary"
             onClick={() => trackEvent('deep_dive_teaser_click', { source_page: typeof window !== 'undefined' ? window.location.pathname : '' })}
           >
-            See the Visibility Deep-Dive →
+            See the Local SEO Deep-Dive →
           </Link>
         </div>
       </div>
