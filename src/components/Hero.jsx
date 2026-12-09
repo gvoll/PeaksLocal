@@ -136,7 +136,7 @@ export default function Hero() {
                 marginBottom: '28px',
                 maxWidth: '520px',
               }}>
-                One trusted digital identity, everywhere customers search. PeaksLocal builds and maintains your verified business data across Google, Apple Maps, Bing, and AI...so customers find you, not your competitor.
+                Accurate, consistent business info everywhere customers search. PeaksLocal builds and maintains your verified business data across Google, Apple Maps, Bing, and AI...so customers find you, not your competitor.
               </p>
 
               {/* Alternate path for visitors who aren't ready to convert yet */}
@@ -170,7 +170,7 @@ export default function Hero() {
                   className="btn-primary"
                   style={{ fontSize: '1rem', padding: '15px 28px', textDecoration: 'none' }}
                 >
-                  Get My Free Visibility Score
+                  Get My Free Local SEO Audit
                 </Link>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   {[

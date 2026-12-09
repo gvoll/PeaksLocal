@@ -536,7 +536,7 @@ export default function WhoWeHelp() {
                 Our free audit gives you clarity on your current online presence.
               </p>
               <Link to="/audit" className="btn-primary" style={{ textDecoration: 'none', display: 'inline-block' }}>
-                Get My Free Visibility Score
+                Get My Free Local SEO Audit
               </Link>
             </div>
           </div>

@@ -119,8 +119,8 @@ export default function Blog() {
   return (
     <>
       <SEO
-        title="Blog: Local Search + Digital Identity Insights"
-        description="The PeaksLocal blog covers how to improve your digital identity and online visibility across Google Business Profile, Apple Maps, Bing, and AI search."
+        title="Blog: Local SEO + AI Search Insights"
+        description="The PeaksLocal blog covers how to improve your local SEO and visibility across Google Business Profile, Apple Maps, Bing, and AI search."
         canonical="/blog"
         breadcrumbs={[{ name: 'Blog', path: '/blog' }]}
       />
@@ -267,10 +267,10 @@ export default function Blog() {
               lineHeight: 1.75,
               marginBottom: '28px',
             }}>
-              Our free audit provides a personalized Digital Visibility Report Card showing exactly where you're strong, where you have gaps, and what to fix first.
+              Our free audit provides a personalized Local SEO Report Card showing exactly where you're strong, where you have gaps, and what to fix first.
             </p>
             <Link to="/audit" className="btn-primary" style={{ textDecoration: 'none' }}>
-              Get My Free Visibility Score
+              Get My Free Local SEO Audit
             </Link>
           </div>
         </section>

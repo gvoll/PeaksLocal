@@ -182,7 +182,7 @@ export default function Services({ variant = 'full', headingLevel = 'h2' }) {
                   marginBottom: '12px',
                 }}>
                   
-                  Identity Build
+                  Local SEO Setup
                 </h3>
                 <p style={{
                   fontFamily: "'DM Sans', sans-serif",
@@ -260,7 +260,7 @@ export default function Services({ variant = 'full', headingLevel = 'h2' }) {
                   letterSpacing: '0.03em',
                   marginBottom: '12px',
                 }}>
-                  Identity Management
+                  Local SEO Management
                 </h3>
                 <p style={{
                   fontFamily: "'DM Sans', sans-serif",

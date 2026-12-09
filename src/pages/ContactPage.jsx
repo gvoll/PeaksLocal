@@ -9,7 +9,7 @@ export default function ContactPage() {
     <>
       <SEO
         title="Contact PeaksLocal"
-        description="Contact PeaksLocal to boost your digital identity and online visibility across Google, Apple Maps, Bing, Yelp, social, directories, and reviews."
+        description="Contact PeaksLocal to boost your local SEO and visibility across Google, Apple Maps, Bing, Yelp, social, directories, and reviews."
         canonical="/contact"
         breadcrumbs={[{ name: 'Contact', path: '/contact' }]}
       />

@@ -48,7 +48,7 @@ export const servicePages = [
       {
         heading: 'What We Do for Denver Businesses',
         paragraphs: [
-          [{ text: 'Our work runs in two phases. Identity Build sets everything up correctly once. Identity Management keeps it that way, because listings drift: data aggregators push old details back out, anyone can suggest edits to your Google listing, and platforms change their rules.' }],
+          [{ text: 'Our work runs in two phases. Local SEO Setup sets everything up correctly once. Local SEO Management keeps it that way, because listings drift: data aggregators push old details back out, anyone can suggest edits to your Google listing, and platforms change their rules.' }],
         ],
         bullets: [
           'Google Business Profile, Apple Business (formerly Apple Business Connect), and Bing Places setup and full optimization',
@@ -66,11 +66,11 @@ export const servicePages = [
         paragraphs: [
           [
             { text: 'It starts with a ' },
-            { text: 'free Visibility Score', to: '/audit' },
+            { text: 'free local SEO audit', to: '/audit' },
             { text: ': we check your business across seven areas (Google Business Profile, Apple Business, Bing Places, website structured data, trust directories, reviews, and social profiles) and tell you what to fix first. No commitment.' },
           ],
           [
-            { text: 'If you want us to handle it, Identity Build fixes what the score found. Identity Management then runs monthly. Want to see exactly where you rank across Denver before deciding? The ' },
+            { text: 'If you want us to handle it, Local SEO Setup fixes what the score found. Local SEO Management then runs monthly. Want to see exactly where you rank across Denver before deciding? The ' },
             { text: 'Visibility Deep-Dive', to: '/deep-dive' },
             { text: ' adds a Google Maps ranking report, a competitor comparison, and a review analysis. The full process is on ' },
             { text: 'How It Works', to: '/how-it-works' },
@@ -241,7 +241,7 @@ export const servicePages = [
       },
       {
         q: 'How often should a Google Business Profile be updated?',
-        a: 'At minimum, whenever anything about your business changes, and before every holiday. We add photos and posts and check for unwanted edits every month as part of Identity Management.',
+        a: 'At minimum, whenever anything about your business changes, and before every holiday. We add photos and posts and check for unwanted edits every month as part of Local SEO Management.',
       },
       {
         q: 'Can you show me where my profile ranks across Denver?',
@@ -337,7 +337,7 @@ export const servicePages = [
             { text: "AI answers change from one run to the next, so a single screenshot doesn't tell you much. We look at the inputs that drive them, which you can measure and fix, and track AI referrals in your analytics. Google now tags some Gemini traffic so you can see it, which we explain in " },
             { text: 'how to start seeing AI visits to your website', to: '/blog/google-gemini-utm-parameters-ai-traffic-local-business' },
             { text: '. To see where you stand today, start with the ' },
-            { text: 'free Visibility Score', to: '/audit' },
+            { text: 'free local SEO audit', to: '/audit' },
             { text: ', which checks all seven areas AI tools draw on.' },
           ],
         ],

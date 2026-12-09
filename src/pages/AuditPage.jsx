@@ -8,8 +8,8 @@ export default function AuditPage() {
   return (
     <>
       <SEO
-        title="Free Local Visibility Audit"
-        description="Get a free Visibility Score for your business. See exactly how you show up across Google, Apple Maps, Bing, and AI search, and what to fix first."
+        title="Free Local SEO Audit"
+        description="Get a free local SEO audit and Local SEO Score for your business. See exactly how you show up across Google, Apple Maps, Bing, and AI search, and what to fix first."
         canonical="/audit"
         breadcrumbs={[{ name: 'Free Audit', path: '/audit' }]}
       />

@@ -132,7 +132,7 @@ export default function ServiceLandingPage({ slug }) {
               />
             ))}
             <Link to="/audit" className="btn-primary" style={{ textDecoration: 'none', display: 'inline-block', marginTop: '12px' }}>
-              Get My Free Visibility Score
+              Get My Free Local SEO Audit
             </Link>
           </div>
         </section>
@@ -230,7 +230,7 @@ export default function ServiceLandingPage({ slug }) {
               See how your business shows up across Google, Apple Maps, Bing, and AI search today. Free, no commitment.
             </p>
             <Link to="/audit" className="btn-primary" style={{ textDecoration: 'none' }}>
-              Get My Free Visibility Score
+              Get My Free Local SEO Audit
             </Link>
           </div>
         </section>

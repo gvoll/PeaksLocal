@@ -5,7 +5,7 @@ import { trackEvent } from '../lib/analytics.js';
 const INQUIRY_TYPES = ['Client inquiry', 'Partner inquiry', 'Visibility Deep-Dive', 'General question'];
 const DEEP_DIVE_TYPE = 'Visibility Deep-Dive';
 const DEEP_DIVE_MESSAGE = "I'd like details and pricing for the Visibility Deep-Dive. My business name and website: ";
-const MANAGEMENT_MESSAGE = "I'd like to ask about Identity Management. My business name and website: ";
+const MANAGEMENT_MESSAGE = "I'd like to ask about Local SEO Management. My business name and website: ";
 
 const initialForm = {
   name: '',
@@ -173,7 +173,7 @@ export default function ContactForm() {
 
   // /contact?interest=deep-dive (from the Services page) preselects the
   // Deep-Dive inquiry type and starts the message for the visitor.
-  // /contact?interest=management (Identity Management card) does the same
+  // /contact?interest=management (Local SEO Management card) does the same
   // with the client inquiry type.
   useEffect(() => {
     const interest = new URLSearchParams(search).get('interest');
@@ -531,7 +531,7 @@ export default function ContactForm() {
               <div className="audit-cta-strip reveal">
                 <div>
                   <div style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.62rem', color: 'rgba(138,160,184,0.7)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '10px' }}>
-                    Free Visibility Audit Request
+                    Free Local SEO Audit Request
                   </div>
                   <h2 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800, fontSize: '1.9rem', textTransform: 'uppercase', color: 'var(--white)', lineHeight: 1.1, marginBottom: '8px' }}>
                     Check Your Current Status
@@ -546,7 +546,7 @@ export default function ContactForm() {
                     className="btn-primary"
                     style={{ fontSize: '1rem', padding: '15px 28px', whiteSpace: 'nowrap' }}
                   >
-                    Get My Free Visibility Score
+                    Get My Free Local SEO Audit
                   </Link>
                 </div>
               </div>
