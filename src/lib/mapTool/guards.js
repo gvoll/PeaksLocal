@@ -1,0 +1,86 @@
+// Limits and bot checks for the map tool (server only).
+//   MAP_DAILY_BUDGET_USD    estimated DataForSEO spend per day (default 3)
+//   MAP_REPEAT_DAYS         one free map per business and per email (default 60)
+//   MAP_IP_SALT             salt for hashing visitor IPs (never store raw IPs)
+//   MAP_ALLOWLIST_EMAILS    comma list of emails that skip the repeat limit (testing)
+//   TURNSTILE_SECRET_KEY    Cloudflare Turnstile secret; when unset the check is skipped
+
+import { createHash } from 'node:crypto';
+import { listLeads, listLookups } from './store.js';
+
+export const COST = { lookup: 0.013, map: 0.05 };
+const IP_MAPS_PER_DAY = 3;
+const IP_LOOKUPS_PER_DAY = 15;
+
+export function clientIp(req) {
+  return String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '').split(',')[0].trim();
+}
+
+export function hashIp(ip) {
+  return createHash('sha256').update(`${process.env.MAP_IP_SALT || 'peakslocal-map'}|${ip}`).digest('hex').slice(0, 16);
+}
+
+// Calendar day in Denver, so the daily cap resets at local midnight.
+export function denverDay(date = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Denver' }).format(date);
+}
+
+function budget() {
+  const n = Number(process.env.MAP_DAILY_BUDGET_USD);
+  return Number.isFinite(n) && n > 0 ? n : 3;
+}
+
+function repeatDays() {
+  const n = Number(process.env.MAP_REPEAT_DAYS);
+  return Number.isFinite(n) && n > 0 ? n : 60;
+}
+
+async function spentToday() {
+  const today = denverDay();
+  const [leads, lookups] = await Promise.all([listLeads(), listLookups()]);
+  const scansToday = leads.filter((l) => l.Status === 'scanned' && l.Timestamp && denverDay(new Date(l.Timestamp)) === today).length;
+  const lookupsToday = lookups.filter((l) => l.ts && denverDay(new Date(l.ts)) === today);
+  return { leads, lookups: lookupsToday, usd: scansToday * COST.map + lookupsToday.length * COST.lookup };
+}
+
+export async function checkLookupAllowed(ipHash) {
+  const s = await spentToday();
+  if (s.usd + COST.lookup > budget()) return { ok: false, reason: 'busy' };
+  if (s.lookups.filter((l) => l.ipHash === ipHash).length >= IP_LOOKUPS_PER_DAY) return { ok: false, reason: 'ip' };
+  return { ok: true };
+}
+
+// Returns { ok } or { ok:false, reason } where reason is repeat_email,
+// repeat_business, ip, or over_budget (over_budget means: save and queue).
+export async function checkScanAllowed({ email, cid, ipHash }) {
+  const s = await spentToday();
+  const allow = (process.env.MAP_ALLOWLIST_EMAILS || '').toLowerCase().split(',').map((x) => x.trim()).filter(Boolean);
+  const since = Date.now() - repeatDays() * 86_400_000;
+  const recent = s.leads.filter((l) => l.Timestamp && Date.parse(l.Timestamp) >= since && l.Status !== 'scan failed');
+  if (!allow.includes(email.toLowerCase())) {
+    if (recent.some((l) => l.Email.toLowerCase() === email.toLowerCase())) return { ok: false, reason: 'repeat_email' };
+    if (recent.some((l) => l['Google CID'] === cid)) return { ok: false, reason: 'repeat_business' };
+  }
+  const today = denverDay();
+  const ipToday = s.leads.filter((l) => l['IP hash'] === ipHash && l.Timestamp && denverDay(new Date(l.Timestamp)) === today).length;
+  if (ipToday >= IP_MAPS_PER_DAY) return { ok: false, reason: 'ip' };
+  if (s.usd + COST.map > budget()) return { ok: false, reason: 'over_budget' };
+  return { ok: true };
+}
+
+export async function verifyTurnstile(token, ip) {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret) return true;
+  if (!token) return false;
+  try {
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      body: new URLSearchParams({ secret, response: String(token), remoteip: ip }),
+      signal: AbortSignal.timeout(8000),
+    });
+    const data = await res.json();
+    return data.success === true;
+  } catch {
+    return false;
+  }
+}

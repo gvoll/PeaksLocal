@@ -1,4 +1,6 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import { toneForRank, labelForRank } from '../lib/mapTool/tones.js';
 
 // Sample of the Local SEO Visibility Map (5x5 geogrid plus the AI snapshot), for a
 // fictional business. The dots are placeholder data; replace the background
@@ -38,6 +40,10 @@ const styles = `
   .svm-ai-m { font-size: 0.64rem; color: var(--mid); margin-top: 6px; }
   .svm-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 0 16px 12px; font-size: 0.7rem; color: var(--mid); }
   .svm-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+  .svm-ai.locked { background: #f0f2f5; border: 1px dashed var(--slate); }
+  .svm-lock { font-size: 1.4rem; margin: 6px 0 2px; }
+  .svm-ai-cta { display: inline-block; margin-top: 8px; font-size: 0.72rem; font-weight: 600; color: var(--white); background: var(--green); border-radius: 4px; padding: 6px 8px; text-decoration: none; }
+  .svm-ai-cta:hover { background: var(--green-mid); }
   .svm-foot { background: #f6f8f9; padding: 8px 16px; font-size: 0.68rem; color: var(--mid); text-align: center; border-top: 1px solid var(--rule); }
   @media (max-width: 400px) {
     .svm-body { padding: 12px; gap: 8px; }
@@ -46,11 +52,15 @@ const styles = `
   }
 `;
 
-export default function SampleVisibilityMap() {
+// With no props this renders the homepage sample. With ranks (25 numbers or
+// null, row by row) it renders a real map from the free map tool, and
+// aiPanel="locked" turns the AI snapshot into the full-audit hook.
+export default function SampleVisibilityMap({ ranks, aiPanel = 'sample', ariaLabel, footnote, onAuditClick }) {
+  const cells = ranks ? ranks.map((r) => [toneForRank(r), labelForRank(r)]) : dots;
   return (
     <figure style={{ margin: 0 }}>
       <style dangerouslySetInnerHTML={{ __html: styles }} />
-      <div className="svm-card" role="img" aria-label="Sample Local SEO Visibility Map for a fictional business: a five by five grid showing where it ranks in local search, and how often AI answers named it">
+      <div className="svm-card" role="img" aria-label={ariaLabel || 'Sample Local SEO Visibility Map for a fictional business: a five by five grid showing where it ranks in local search, and how often AI answers named it'}>
         <div className="svm-head">
           <span className="svm-brand">PeaksLocal</span>
           <span className="svm-title">Local SEO Visibility Map</span>
@@ -67,17 +77,27 @@ export default function SampleVisibilityMap() {
               <rect x="6" y="76" width="16" height="14" fill="#d6e6d0" />
             </svg>
             <div className="svm-grid">
-              {dots.map(([tone, label], i) => (
+              {cells.map(([tone, label], i) => (
                 <span key={i} className={`svm-dot ${tone}`}>{label}</span>
               ))}
             </div>
           </div>
-          <div className="svm-ai">
-            <span className="svm-ai-k">AI SNAPSHOT</span>
-            <div className="svm-ai-n">3<small> of 12</small></div>
-            <div className="svm-ai-t">AI answers that named your business</div>
-            <div className="svm-ai-m">ChatGPT · Gemini · Perplexity</div>
-          </div>
+          {aiPanel === 'locked' ? (
+            <div className="svm-ai locked">
+              <span className="svm-ai-k">AI SNAPSHOT</span>
+              <div className="svm-lock" aria-hidden="true">&#128274;</div>
+              <div className="svm-ai-t">Are you showing up in ChatGPT?</div>
+              <div className="svm-ai-m">Included in your free full audit</div>
+              <Link to="/audit" className="svm-ai-cta" onClick={onAuditClick}>Get the full audit</Link>
+            </div>
+          ) : (
+            <div className="svm-ai">
+              <span className="svm-ai-k">AI SNAPSHOT</span>
+              <div className="svm-ai-n">3<small> of 12</small></div>
+              <div className="svm-ai-t">AI answers that named your business</div>
+              <div className="svm-ai-m">ChatGPT · Gemini · Perplexity</div>
+            </div>
+          )}
         </div>
         <div className="svm-legend">
           <span><i style={{ background: '#2e9d57' }} />Positions 1 to 3</span>
@@ -85,7 +105,7 @@ export default function SampleVisibilityMap() {
           <span><i style={{ background: '#e8742a' }} />11 or lower</span>
           <span><i style={{ background: '#aab1bc' }} />Not found</span>
         </div>
-        <div className="svm-foot">A dated snapshot, not a score. AI answers vary from run to run.</div>
+        <div className="svm-foot">{footnote || 'A dated snapshot, not a score. AI answers vary from run to run.'}</div>
       </div>
     </figure>
   );

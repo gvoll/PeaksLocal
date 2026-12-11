@@ -117,3 +117,58 @@ export async function appendRow(values) {
   if (!res.ok) throw new Error(`Sheets append failed (${res.status})`);
   return { saved: true, skipped: false, missing: [] };
 }
+
+// ---- Generic helpers used by the map tool (src/lib/mapTool/store.js) ----
+// Same service account as appendRow, but any spreadsheet and any tab/range.
+
+export function sheetsCredentials() {
+  const email = cleanValue(process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL);
+  const rawKey = process.env.GOOGLE_PRIVATE_KEY_BASE64 || process.env.GOOGLE_PRIVATE_KEY;
+  if (!email || !cleanValue(rawKey)) return null;
+  return { email, key: normalizePrivateKey(rawKey) };
+}
+
+let cachedToken = null;
+async function tokenFor(creds) {
+  if (cachedToken && cachedToken.email === creds.email && cachedToken.expires > Date.now() + 60_000) {
+    return cachedToken.value;
+  }
+  const value = await getAccessToken(creds.email, creds.key);
+  cachedToken = { email: creds.email, value, expires: Date.now() + 3500_000 };
+  return value;
+}
+
+async function sheetsFetch(creds, path, init = {}) {
+  const token = await tokenFor(creds);
+  const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${path}`, {
+    ...init,
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+  if (!res.ok) throw new Error(`Sheets request failed (${res.status})`);
+  return res.json();
+}
+
+// Appends rows to a tab. Returns the A1 range that was written (for later updates).
+export async function sheetsAppend(creds, sheetId, tab, rows) {
+  const range = encodeURIComponent(`'${tab}'!A1`);
+  const data = await sheetsFetch(
+    creds,
+    `${encodeURIComponent(sheetId)}/values/${range}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
+    { method: 'POST', body: JSON.stringify({ values: rows }) }
+  );
+  return data.updates?.updatedRange || null;
+}
+
+export async function sheetsUpdate(creds, sheetId, a1Range, rows) {
+  await sheetsFetch(
+    creds,
+    `${encodeURIComponent(sheetId)}/values/${encodeURIComponent(a1Range)}?valueInputOption=RAW`,
+    { method: 'PUT', body: JSON.stringify({ values: rows }) }
+  );
+}
+
+export async function sheetsGet(creds, sheetId, a1Range) {
+  const data = await sheetsFetch(creds, `${encodeURIComponent(sheetId)}/values/${encodeURIComponent(a1Range)}`);
+  return data.values || [];
+}

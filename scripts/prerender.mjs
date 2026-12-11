@@ -55,6 +55,8 @@ const STATIC_ROUTES = [
   { routePath: '/deep-dive', priority: '0.7', changefreq: 'monthly' },
   { routePath: '/how-it-works', priority: '0.7', changefreq: 'monthly' },
   { routePath: '/audit', priority: '0.9', changefreq: 'monthly' },
+  // hidden: kept out of sitemap.xml until launch (page is also noindex).
+  { routePath: '/map', priority: '0.9', changefreq: 'monthly', hidden: true },
   { routePath: '/faq', priority: '0.7', changefreq: 'monthly' },
   { routePath: '/reviews', priority: '0.6', changefreq: 'monthly' },
   { routePath: '/review-funnels', priority: '0.8', changefreq: 'monthly' },
@@ -264,6 +266,7 @@ function writeRoute(routePath, html) {
 function buildSitemap(routes) {
   const today = new Date().toISOString().slice(0, 10);
   const urls = routes
+    .filter((r) => !r.hidden)
     .map((r) => {
       const loc = r.routePath === '/' ? `${SITE_URL}/` : `${SITE_URL}${r.routePath}`;
       const lastmod = r.lastmod || today;

@@ -1,0 +1,306 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import Nav from '../components/Nav.jsx';
+import Footer from '../components/Footer.jsx';
+import SEO from '../components/SEO.jsx';
+import SampleVisibilityMap from '../components/SampleVisibilityMap.jsx';
+import { trackEvent } from '../lib/analytics.js';
+
+const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || '';
+
+// Shared by MapPage and MapResultPage. Raw CSS for the same SSR reason as the
+// other components (React escapes quotes inside a <style> text child).
+export const mapStyles = `
+  .map-wrap { background: var(--ash); padding: 56px 0 90px; }
+  .map-head { text-align: center; max-width: 720px; margin: 0 auto 36px; }
+  .map-h1 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 2.8rem; text-transform: uppercase; color: var(--navy); line-height: 1.05; margin: 8px 0 14px; }
+  .map-lede { font-family: 'DM Sans', sans-serif; color: var(--mid); font-size: 1.05rem; line-height: 1.6; margin: 0; }
+  .map-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 36px; align-items: start; max-width: 1040px; margin: 0 auto; }
+  .map-card { background: var(--white); border: 1px solid var(--rule); border-radius: 16px; padding: 32px; box-shadow: 0 8px 40px rgba(15,36,64,0.1); }
+  .map-steps { display: flex; gap: 8px; margin-bottom: 22px; font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate); }
+  .map-steps span.on { color: var(--green); font-weight: 500; }
+  .map-label { font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500; color: var(--ink); margin-bottom: 6px; display: block; }
+  .map-label .opt { font-weight: 400; color: var(--slate); margin-left: 6px; font-size: 0.78rem; }
+  .map-input { padding: 12px 16px; border: 1.5px solid var(--rule); border-radius: 6px; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; color: var(--ink); background: var(--white); width: 100%; outline: none; box-sizing: border-box; }
+  .map-input:focus { border-color: var(--green-hi); box-shadow: 0 0 0 3px rgba(58,173,100,0.12); }
+  .map-hint { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; color: var(--mid); margin-top: 6px; line-height: 1.5; }
+  .map-form { display: flex; flex-direction: column; gap: 18px; }
+  .map-pick { display: flex; flex-direction: column; gap: 10px; }
+  .map-choice { display: block; text-align: left; border: 1.5px solid var(--rule); border-radius: 8px; padding: 12px 14px; background: var(--white); cursor: pointer; font-family: 'DM Sans', sans-serif; width: 100%; }
+  .map-choice:hover, .map-choice:focus { border-color: var(--green-hi); outline: none; }
+  .map-choice strong { display: block; color: var(--navy); font-size: 0.95rem; }
+  .map-choice span { display: block; color: var(--mid); font-size: 0.8rem; margin-top: 2px; }
+  .map-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .map-chip { border: 1px solid var(--rule); background: var(--ash); border-radius: 999px; padding: 5px 12px; font-size: 0.8rem; font-family: 'DM Sans', sans-serif; cursor: pointer; color: var(--ink); }
+  .map-chip.on { background: var(--green-pale); border-color: var(--green-hi); color: var(--green); }
+  .map-check { display: flex; gap: 10px; align-items: flex-start; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: var(--mid); line-height: 1.5; }
+  .map-check input { margin-top: 3px; }
+  .map-error { background: #fdecea; color: #8a1c1c; border-radius: 6px; padding: 10px 14px; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; line-height: 1.5; }
+  .map-error a { color: #8a1c1c; font-weight: 600; }
+  .map-link { background: none; border: none; padding: 0; color: var(--green); font-family: 'DM Sans', sans-serif; font-size: 0.85rem; cursor: pointer; text-decoration: underline; }
+  .map-wait { text-align: center; padding: 30px 10px; font-family: 'DM Sans', sans-serif; color: var(--mid); }
+  .map-wait strong { display: block; color: var(--navy); font-size: 1.1rem; margin-bottom: 6px; }
+  .map-spinner { width: 38px; height: 38px; border: 4px solid var(--ash-deep); border-top-color: var(--green-hi); border-radius: 50%; margin: 0 auto 16px; animation: map-spin 0.9s linear infinite; }
+  @keyframes map-spin { to { transform: rotate(360deg); } }
+  .map-side-note { font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: var(--mid); text-align: center; margin-top: 12px; line-height: 1.5; }
+  @media (max-width: 860px) {
+    .map-grid { grid-template-columns: 1fr; }
+    .map-h1 { font-size: 2.2rem; }
+    .map-card { padding: 24px 18px; }
+  }
+`;
+
+const SAMPLE_NOTE = 'Sample map. Yours shows your real rankings.';
+
+function Turnstile({ onToken }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!TURNSTILE_SITE_KEY || !ref.current) return undefined;
+    let widgetId;
+    const render = () => {
+      widgetId = window.turnstile.render(ref.current, {
+        sitekey: TURNSTILE_SITE_KEY,
+        callback: onToken,
+        'expired-callback': () => onToken(''),
+      });
+    };
+    if (window.turnstile) render();
+    else {
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+      s.async = true;
+      s.onload = render;
+      document.head.appendChild(s);
+    }
+    return () => {
+      if (widgetId !== undefined && window.turnstile) window.turnstile.remove(widgetId);
+    };
+  }, [onToken]);
+  return TURNSTILE_SITE_KEY ? <div ref={ref} /> : null;
+}
+
+async function postJson(url, body) {
+  const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const data = await res.json().catch(() => ({}));
+  return { ok: res.ok, status: res.status, data };
+}
+
+export default function MapPage() {
+  const navigate = useNavigate();
+  const [step, setStep] = useState(1);
+  const [lookup, setLookup] = useState({ name: '', cityState: '', fax: '' });
+  const [businesses, setBusinesses] = useState(null);
+  const [business, setBusiness] = useState(null);
+  const [keyword, setKeyword] = useState('');
+  const [contact, setContact] = useState({ name: '', email: '', phone: '', optIn: false });
+  const [token, setToken] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null);
+  const [queued, setQueued] = useState(false);
+  const startedRef = useRef(false);
+
+  const markStarted = () => {
+    if (!startedRef.current) {
+      startedRef.current = true;
+      trackEvent('map_start');
+    }
+  };
+
+  async function handleLookup(e) {
+    e.preventDefault();
+    setError(null);
+    setBusy(true);
+    const { ok, data } = await postJson('/api/map-lookup', lookup);
+    setBusy(false);
+    if (!ok) {
+      setError({ text: data.error || 'Something went wrong. Please try again.', audit: data.reason === 'busy' });
+      return;
+    }
+    setBusinesses(data.businesses || []);
+    trackEvent('map_lookup', { results: (data.businesses || []).length });
+  }
+
+  function pickBusiness(b) {
+    setBusiness(b);
+    setKeyword((b.category || '').toLowerCase());
+    setStep(2);
+    trackEvent('map_business_selected');
+  }
+
+  async function handleScan(e) {
+    e.preventDefault();
+    setError(null);
+    if (TURNSTILE_SITE_KEY && !token) {
+      setError({ text: 'Please complete the security check.' });
+      return;
+    }
+    setBusy(true);
+    trackEvent('map_submit');
+    const { ok, data } = await postJson('/api/map-scan', {
+      business, keyword, ...contact, fax: lookup.fax, turnstileToken: token, sourcePage: '/map',
+    });
+    setBusy(false);
+    if (ok && data.status === 'done' && data.id) {
+      trackEvent('map_scan_done');
+      navigate(`/map/r/${data.id}`);
+      return;
+    }
+    if (ok && data.status === 'queued') {
+      setQueued(true);
+      return;
+    }
+    setError({ text: data.error || 'Something went wrong. Please try again.', audit: ['repeat_email', 'repeat_business'].includes(data.reason) });
+  }
+
+  const suggestions = business ? [...new Set((business.categories || []).map((c) => c.toLowerCase()))] : [];
+
+  return (
+    <>
+      <SEO
+        title="Free Local SEO Visibility Map"
+        description="See where your business shows up on Google Maps across your area. Enter your business and get a free 5x5 Local SEO Visibility Map with your ranking at 25 spots, plus how you compare to the top competitors."
+        canonical="/map"
+        noindex
+        breadcrumbs={[{ name: 'Free Visibility Map', path: '/map' }]}
+      />
+      {/* PRE-LAUNCH HOLD: remove `noindex` above, and `hidden: true` on /map in
+          scripts/prerender.mjs, when the tool is ready to be found in search. */}
+      <style dangerouslySetInnerHTML={{ __html: mapStyles }} />
+      <Nav />
+      <main style={{ paddingTop: '68px' }}>
+        <section className="map-wrap">
+          <div className="container">
+            <div className="map-head">
+              <div className="section-eyebrow" style={{ color: 'var(--green)', justifyContent: 'center' }}>FREE TOOL</div>
+              <h1 className="map-h1">Free Local SEO Visibility Map</h1>
+              <p className="map-lede">
+                See where your business ranks on Google Maps from 25 spots around your area, and who shows up above you.
+                Takes about a minute. Free, one map per business every 60 days.
+              </p>
+            </div>
+
+            <div className="map-grid">
+              <div className="map-card">
+                {queued ? (
+                  <div className="map-wait">
+                    <strong>Thanks, your map request is in.</strong>
+                    Our free maps are busy today. We will email your map within 1 business day.
+                  </div>
+                ) : busy && step === 2 ? (
+                  <div className="map-wait" role="status">
+                    <div className="map-spinner" aria-hidden="true" />
+                    <strong>Checking 25 spots around {business?.title}...</strong>
+                    This usually takes 15 to 30 seconds. Please keep this page open.
+                  </div>
+                ) : step === 1 ? (
+                  <>
+                    <div className="map-steps"><span className="on">1. Find your business</span><span>· 2. Get your map</span></div>
+                    {!businesses ? (
+                      <form className="map-form" onSubmit={handleLookup}>
+                        <input type="text" name="fax" value={lookup.fax} onChange={(e) => setLookup({ ...lookup, fax: e.target.value })}
+                          tabIndex="-1" autoComplete="off" aria-hidden="true"
+                          style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }} />
+                        <div>
+                          <label className="map-label" htmlFor="map-name">Business name</label>
+                          <input id="map-name" className="map-input" required maxLength={120} value={lookup.name}
+                            onFocus={markStarted} onChange={(e) => setLookup({ ...lookup, name: e.target.value })}
+                            placeholder="As it appears on Google" />
+                        </div>
+                        <div>
+                          <label className="map-label" htmlFor="map-city">City and state</label>
+                          <input id="map-city" className="map-input" required maxLength={80} value={lookup.cityState}
+                            onChange={(e) => setLookup({ ...lookup, cityState: e.target.value })} placeholder="Denver, CO" />
+                        </div>
+                        {error && <div className="map-error">{error.text}{error.audit && <> <Link to="/audit">Request a free audit</Link>.</>}</div>}
+                        <button type="submit" className="btn-primary" disabled={busy} style={{ width: '100%', justifyContent: 'center' }}>
+                          {busy ? 'Searching...' : 'Find my business'}
+                        </button>
+                      </form>
+                    ) : (
+                      <div className="map-pick">
+                        {businesses.length ? (
+                          <>
+                            <p className="map-label" style={{ margin: 0 }}>Which one is yours?</p>
+                            {businesses.map((b) => (
+                              <button type="button" key={b.cid} className="map-choice" onClick={() => pickBusiness(b)}>
+                                <strong>{b.title}</strong>
+                                <span>{b.address || b.city}{b.category ? ` · ${b.category}` : ''}</span>
+                              </button>
+                            ))}
+                          </>
+                        ) : (
+                          <p className="map-hint" style={{ fontSize: '0.9rem' }}>We could not find that business on Google. Check the spelling and city, or try the name exactly as it appears on Google Maps.</p>
+                        )}
+                        <p className="map-hint">
+                          Not listed? <button type="button" className="map-link" onClick={() => setBusinesses(null)}>Search again</button>
+                          {' '}or <Link to="/audit" style={{ color: 'var(--green)' }}>request a free audit</Link> and we will look it up for you.
+                        </p>
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <div className="map-steps"><span>1. Find your business ·</span><span className="on">2. Get your map</span></div>
+                    <form className="map-form" onSubmit={handleScan}>
+                      <div className="map-choice" style={{ cursor: 'default' }}>
+                        <strong>{business.title}</strong>
+                        <span>{business.address} <button type="button" className="map-link" onClick={() => { setStep(1); setError(null); }}>Change</button></span>
+                      </div>
+                      <div>
+                        <label className="map-label" htmlFor="map-keyword">What would a customer search?</label>
+                        <input id="map-keyword" className="map-input" required minLength={2} maxLength={80} value={keyword}
+                          onChange={(e) => setKeyword(e.target.value)} placeholder="e.g. plumber, martial arts school" />
+                        {suggestions.length > 1 && (
+                          <div className="map-chips">
+                            {suggestions.map((s) => (
+                              <button type="button" key={s} className={`map-chip${keyword === s ? ' on' : ''}`} onClick={() => setKeyword(s)}>{s}</button>
+                            ))}
+                          </div>
+                        )}
+                        <p className="map-hint">One search term per map. Skip the city name; the map checks from each spot.</p>
+                      </div>
+                      <div>
+                        <label className="map-label" htmlFor="map-cname">Your name</label>
+                        <input id="map-cname" className="map-input" required maxLength={120} autoComplete="name"
+                          value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} />
+                      </div>
+                      <div>
+                        <label className="map-label" htmlFor="map-email">Email</label>
+                        <input id="map-email" type="email" className="map-input" required maxLength={254} autoComplete="email"
+                          value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} />
+                        <p className="map-hint">We email you a link to your map.</p>
+                      </div>
+                      <div>
+                        <label className="map-label" htmlFor="map-phone">Phone<span className="opt">optional</span></label>
+                        <input id="map-phone" type="tel" className="map-input" maxLength={40} autoComplete="tel"
+                          value={contact.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value })} />
+                      </div>
+                      <label className="map-check">
+                        <input type="checkbox" checked={contact.optIn} onChange={(e) => setContact({ ...contact, optIn: e.target.checked })} />
+                        <span>Send me occasional local SEO tips from PeaksLocal. Unsubscribe anytime.</span>
+                      </label>
+                      <Turnstile onToken={setToken} />
+                      {error && <div className="map-error">{error.text}{error.audit && <> <Link to="/audit">Request a free audit</Link>.</>}</div>}
+                      <button type="submit" className="btn-primary" disabled={busy} style={{ width: '100%', justifyContent: 'center' }}>
+                        Get my free map
+                      </button>
+                      <p className="map-hint" style={{ textAlign: 'center' }}>
+                        By requesting a map you agree to our <Link to="/privacy" style={{ color: 'var(--green)' }}>privacy policy</Link>.
+                      </p>
+                    </form>
+                  </>
+                )}
+              </div>
+
+              <div>
+                <SampleVisibilityMap aiPanel="locked" footnote={SAMPLE_NOTE} />
+                <p className="map-side-note">Each dot is a spot around your business. The number is where you rank there for your search (1 is best).</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
+}

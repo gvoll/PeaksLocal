@@ -19,6 +19,8 @@ import ServePage from './pages/ServePage.jsx';
 import ServeCityPage from './pages/ServeCityPage.jsx';
 import ServiceLandingPage from './pages/ServiceLandingPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
+import MapPage from './pages/MapPage.jsx';
+import MapResultPage from './pages/MapResultPage.jsx';
 import { trackPageView } from './lib/analytics.js';
 import { servicePages } from './data/servicePages.js';
 import HolidayBanner from './components/HolidayBanner.jsx';
@@ -142,6 +144,8 @@ export default function App() {
         {servicePages.map((p) => (
           <Route key={p.slug} path={`/${p.slug}`} element={<ServiceLandingPage slug={p.slug} />} />
         ))}
+        <Route path="/map" element={<MapPage />} />
+        <Route path="/map/r/:id" element={<MapResultPage />} />
         <Route path="/privacy" element={<PrivacyPolicy />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<NotFoundPage />} />
