@@ -26,6 +26,8 @@ function formatDate(dateString) {
   });
 }
 
+const PAGE_SIZE = 12;
+
 export default function Blog() {
   const preloaded = getPreload('posts:all');
   const [posts, setPosts] = React.useState(preloaded || []);
@@ -38,6 +40,10 @@ export default function Blog() {
   // Search narrows the list in the browser only. The prerendered page still
   // lists every post, so crawlers see the full archive.
   const [query, setQuery] = React.useState('');
+  // How many posts are revealed. Every post is still rendered into the HTML;
+  // the ones past this count carry the `hidden` attribute, so the prerendered
+  // page keeps linking to the whole archive while visitors see a short list.
+  const [shownCount, setShownCount] = React.useState(PAGE_SIZE);
 
   React.useEffect(() => {
     const fromUrl = new URLSearchParams(window.location.search).get('category');
@@ -65,15 +71,19 @@ export default function Blog() {
       })
     : inCategory;
   const activeCategory = getCategoryBySlug(effectiveSlug);
+  // A search shows every match, since the visitor asked for them.
+  const limit = terms.length ? visiblePosts.length : shownCount;
+  const hiddenCount = Math.max(0, visiblePosts.length - limit);
 
   // The cue points at articles further down, so it follows the filtered list:
   // a filter that leaves one or two posts has nothing below to scroll to.
   React.useEffect(() => {
-    setShowScrollCue(visiblePosts.length > 3);
-  }, [visiblePosts.length]);
+    setShowScrollCue(Math.min(visiblePosts.length, limit) > 3);
+  }, [visiblePosts.length, limit]);
 
   function selectCategory(slug) {
     setActiveSlug(slug);
+    setShownCount(PAGE_SIZE);
     const url = new URL(window.location.href);
     if (slug === 'all') url.searchParams.delete('category');
     else url.searchParams.set('category', slug);
@@ -145,7 +155,7 @@ export default function Blog() {
                 className="blog-scroll-cue"
                 onClick={() => {
                   setShowScrollCue(false);
-                  const items = document.querySelectorAll('.blog-list-item');
+                  const items = document.querySelectorAll('.blog-list-item:not([hidden])');
                   items[items.length - 1]?.scrollIntoView({ behavior: 'smooth', block: 'end' });
                 }}
                 aria-label="Scroll to articles"
@@ -201,8 +211,8 @@ export default function Blog() {
             )}
 
             <div className="blog-list">
-              {visiblePosts.map((post) => (
-                <article className="blog-list-item" key={post.id}>
+              {visiblePosts.map((post, i) => (
+                <article className="blog-list-item" key={post.id} hidden={i >= limit}>
                   <Link to={`/blog/${post.slug}`} className="blog-list-link">
                     {post.publishedDate && (
                       <p className="blog-list-date">{formatDate(post.publishedDate)}</p>
@@ -221,6 +231,21 @@ export default function Blog() {
                 </article>
               ))}
             </div>
+
+            {hiddenCount > 0 && (
+              <div className="blog-show-more">
+                <button
+                  type="button"
+                  className="category-chip"
+                  onClick={() => setShownCount((n) => n + PAGE_SIZE)}
+                >
+                  Show {Math.min(PAGE_SIZE, hiddenCount)} more
+                </button>
+                <p className="blog-show-more-count">
+                  Showing {limit} of {visiblePosts.length} posts
+                </p>
+              </div>
+            )}
 
             {terms.length > 0 && visiblePosts.length === 0 && (
               <div className="blog-search-empty">
