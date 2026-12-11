@@ -906,6 +906,21 @@ input, textarea {
   margin: 6px 0 0 14px;
 }
 
+.blog-list-item[hidden] {
+  display: none;
+}
+
+.blog-show-more {
+  text-align: center;
+  margin: 28px 0 8px;
+}
+
+.blog-show-more-count {
+  font-size: 0.85rem;
+  color: var(--mid);
+  margin: 10px 0 0;
+}
+
 .blog-search-empty {
   color: var(--mid);
   margin: 8px 0 28px;
