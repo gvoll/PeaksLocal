@@ -239,7 +239,7 @@ export default function MapPage() {
                             {businesses.map((b) => (
                               <button type="button" key={b.cid} className="map-choice" onClick={() => pickBusiness(b)}>
                                 <strong>{b.title}</strong>
-                                <span>{b.address || `${b.city} · Address not shown since Service-Area Business`}{b.category ? ` · ${b.category}` : ''}</span>
+                                <span>{b.address || <>{b.city} · <em>Address not shown since Service-Area Business</em></>}{b.category ? ` · ${b.category}` : ''}</span>
                               </button>
                             ))}
                           </>
@@ -250,7 +250,7 @@ export default function MapPage() {
                           Not listed? <button type="button" className="map-link" onClick={() => setBusinesses(null)}>Search again</button>
                         </p>
                         <div className="map-audit-box">
-                          <div className="map-audit-h">Or we can provide a comprehensive FREE Full Audit of your business</div>
+                          <div className="map-audit-h">Or we can provide a comprehensive FREE Full Audit of your business:</div>
                           <ul>
                             <li>We provide a current snapshot of the local visibility of your business</li>
                             <li>Local SEO Report Card: your status across 7 key areas (<Link to="/audit">see offering for more details</Link>)</li>
