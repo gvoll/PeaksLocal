@@ -239,7 +239,7 @@ export default function MapPage() {
                             {businesses.map((b) => (
                               <button type="button" key={b.cid} className="map-choice" onClick={() => pickBusiness(b)}>
                                 <strong>{b.title}</strong>
-                                <span>{b.address || `${b.city} · service-area business, address not shown`}{b.category ? ` · ${b.category}` : ''}</span>
+                                <span>{b.address || `${b.city} · Address not shown since service-area business`}{b.category ? ` · ${b.category}` : ''}</span>
                               </button>
                             ))}
                           </>
