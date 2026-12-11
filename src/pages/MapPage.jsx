@@ -23,6 +23,13 @@ export const mapStyles = `
   .map-label .opt { font-weight: 400; color: var(--slate); margin-left: 6px; font-size: 0.78rem; }
   .map-input { padding: 12px 16px; border: 1.5px solid var(--rule); border-radius: 6px; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; color: var(--ink); background: var(--white); width: 100%; outline: none; box-sizing: border-box; }
   .map-input:focus { border-color: var(--green-hi); box-shadow: 0 0 0 3px rgba(58,173,100,0.12); }
+  .map-audit-box { margin-top: 16px; padding: 16px 18px; border: 1px solid var(--rule); border-radius: 10px; background: #f6faf7; font-family: 'DM Sans', sans-serif; }
+  .map-audit-h { font-weight: 700; font-size: 0.95rem; color: var(--navy); margin-bottom: 8px; }
+  .map-audit-box ul { margin: 0 0 14px; padding-left: 18px; list-style: disc; font-size: 0.88rem; color: var(--mid); line-height: 1.5; }
+  .map-audit-box li { margin-bottom: 4px; }
+  .map-audit-box li a { color: var(--green); }
+  .map-audit-sub { font-weight: 700; font-size: 0.88rem; color: var(--navy); margin: 0 0 6px; }
+  .map-audit-box .btn-primary { display: inline-flex; text-decoration: none; }
   .map-hint { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; color: var(--mid); margin-top: 6px; line-height: 1.5; }
   .map-form { display: flex; flex-direction: column; gap: 18px; }
   .map-pick { display: flex; flex-direction: column; gap: 10px; }
@@ -232,7 +239,7 @@ export default function MapPage() {
                             {businesses.map((b) => (
                               <button type="button" key={b.cid} className="map-choice" onClick={() => pickBusiness(b)}>
                                 <strong>{b.title}</strong>
-                                <span>{b.address || `${b.city} · service-area business, address not shown`}{b.category ? ` · ${b.category}` : ''}</span>
+                                <span>{b.address || `${b.city} · Address not shown since Service-Area Business`}{b.category ? ` · ${b.category}` : ''}</span>
                               </button>
                             ))}
                           </>
@@ -241,8 +248,22 @@ export default function MapPage() {
                         )}
                         <p className="map-hint">
                           Not listed? <button type="button" className="map-link" onClick={() => setBusinesses(null)}>Search again</button>
-                          {' '}or <Link to="/audit" style={{ color: 'var(--green)' }}>request a free audit</Link> and we will look it up for you.
                         </p>
+                        <div className="map-audit-box">
+                          <div className="map-audit-h">Or we can provide a comprehensive FREE Full Audit of your business</div>
+                          <ul>
+                            <li>We provide a current snapshot of the local visibility of your business</li>
+                            <li>Local SEO Report Card: your status across 7 key areas (<Link to="/audit">see offering for more details</Link>)</li>
+                            <li>Visibility map plus an AI snapshot of how often AI names you</li>
+                          </ul>
+                          <div className="map-audit-sub">Expectations:</div>
+                          <ul>
+                            <li>Your report card will be emailed to you within one business day</li>
+                            <li>Includes a free 15-minute walkthrough of your results</li>
+                            <li>No obligation, no sales pressure</li>
+                          </ul>
+                          <Link to="/audit" className="btn-primary" onClick={() => trackEvent('map_audit_click', { where: 'not_listed' })}>Request your FREE Full Audit</Link>
+                        </div>
                       </div>
                     )}
                   </>
@@ -252,7 +273,7 @@ export default function MapPage() {
                     <form className="map-form" onSubmit={handleScan}>
                       <div className="map-choice" style={{ cursor: 'default' }}>
                         <strong>{business.title}</strong>
-                        <span>{business.address || 'Service-area business: your address is hidden on Google on purpose, so we map around your Google pin.'} <button type="button" className="map-link" onClick={() => { setStep(1); setError(null); }}>Change</button></span>
+                        <span>{business.address || 'Service-Area Business: your address is hidden on Google on purpose, so we map around your Google pin.'} <button type="button" className="map-link" onClick={() => { setStep(1); setError(null); }}>Change</button></span>
                       </div>
                       <div>
                         <label className="map-label" htmlFor="map-keyword">What would a customer search?</label>
