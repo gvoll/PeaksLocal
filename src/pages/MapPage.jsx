@@ -23,6 +23,11 @@ export const mapStyles = `
   .map-label .opt { font-weight: 400; color: var(--slate); margin-left: 6px; font-size: 0.78rem; }
   .map-input { padding: 12px 16px; border: 1.5px solid var(--rule); border-radius: 6px; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; color: var(--ink); background: var(--white); width: 100%; outline: none; box-sizing: border-box; }
   .map-input:focus { border-color: var(--green-hi); box-shadow: 0 0 0 3px rgba(58,173,100,0.12); }
+  .map-audit-box { margin-top: 16px; padding: 16px 18px; border: 1px solid var(--rule); border-radius: 10px; background: #f6faf7; font-family: 'DM Sans', sans-serif; }
+  .map-audit-h { font-weight: 700; font-size: 0.95rem; color: var(--navy); margin-bottom: 8px; }
+  .map-audit-box ul { margin: 0 0 14px; padding-left: 18px; list-style: disc; font-size: 0.88rem; color: var(--mid); line-height: 1.5; }
+  .map-audit-box li { margin-bottom: 4px; }
+  .map-audit-box .btn-primary { display: inline-flex; text-decoration: none; }
   .map-hint { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; color: var(--mid); margin-top: 6px; line-height: 1.5; }
   .map-form { display: flex; flex-direction: column; gap: 18px; }
   .map-pick { display: flex; flex-direction: column; gap: 10px; }
@@ -241,8 +246,18 @@ export default function MapPage() {
                         )}
                         <p className="map-hint">
                           Not listed? <button type="button" className="map-link" onClick={() => setBusinesses(null)}>Search again</button>
-                          {' '}or <Link to="/audit" style={{ color: 'var(--green)' }}>request a free audit</Link> and we will look it up for you.
                         </p>
+                        <div className="map-audit-box">
+                          <div className="map-audit-h">Or let us find it for you with a FREE Full Audit</div>
+                          <ul>
+                            <li>We look up your business for you</li>
+                            <li>Local SEO Report Card: your status across 7 key areas</li>
+                            <li>Visibility map plus an AI snapshot of how often AI names you</li>
+                            <li>A free 15-minute walkthrough of your results</li>
+                            <li>Report by email within one business day</li>
+                          </ul>
+                          <Link to="/audit" className="btn-primary" onClick={() => trackEvent('map_audit_click', { where: 'not_listed' })}>Request your FREE Full Audit</Link>
+                        </div>
                       </div>
                     )}
                   </>
