@@ -12,8 +12,8 @@ const sections = [
       '• Business website URL',
       '• City and state where your business is located',
       '• Optional details you choose to share, such as your business street address and phone number, whether customers visit you or you travel to them, how many locations you have, what your business does, the search term customers would use to find you, competitors you name, profiles or directories you have already set up, and anything you write in the visibility challenge field',
-      'When you request a free Local SEO Visibility Map, we also collect your name, email address, optional phone number, the business you select and the search term you choose, and whether you opted in to receive local SEO tips. We save your map results so your results link keeps working, and we keep a one-way scrambled (hashed) version of your IP address, not the address itself, to prevent abuse. We also keep a record of whether your map email was delivered or bounced.',
-      'We may also collect standard website analytics data (such as pages visited, time on site, and referring URLs) through analytics tools. This data is collected in aggregate and is not personally identifiable.',
+      'When you search for your business in our free Local SEO Visibility Map, we log the business name and city you searched and a one-way scrambled (hashed) version of your IP address. When you request a map, we also collect your name, email address, optional phone number, the business you select, the search term you choose, whether you opted in to receive local SEO tips and updates, and the page you came from. We save your map results so your results link keeps working. We also record the delivery status of your map email (for example delivered, bounced or marked as spam) so we can fix delivery problems. We never store your actual IP address for this tool, only the scrambled version, and we use it to prevent abuse and enforce daily limits.',
+      'We may also collect standard website analytics data (such as pages visited, time on site, and referring URLs) through analytics tools. This data is collected in aggregate and is not personally identifiable. We use Google Analytics and Microsoft Clarity; Clarity records how visitors use our pages (for example clicks, scrolling and page views) through session recordings and heatmaps, and processes that data under Microsoft\'s privacy statement.',
     ],
   },
   {
@@ -24,6 +24,7 @@ const sections = [
       '• Communicate with you about your audit results and recommendations',
       '• Respond to inquiries or follow-up questions about our services',
       '• Understand how to improve our website and services',
+      '• If you tick the box when requesting a map, send you occasional local SEO tips and updates (marketing emails). You can opt out at any time. The map email itself is sent because you requested a map, whether or not you tick the box, and it also links to our free audit.',
       'We do not use your information for automated decision-making or profiling. Your information is reviewed by a real person, Greg Voll, founder of PeaksLocal, who prepares your local SEO audit.',
     ],
   },
@@ -32,7 +33,7 @@ const sections = [
     content: [
       'PeaksLocal does not sell, rent, or trade your personal information to third parties.',
       'We may share limited information with trusted service providers who assist us in operating our website or conducting our business (such as email delivery services and the spreadsheet service we use to keep a log of audit requests). These providers are contractually obligated to keep your information confidential and may only use it to provide services to PeaksLocal.',
-      'To build a Visibility Map we send only the business name, city and search term (never your contact details) to our local ranking data provider, DataForSEO. We email your map through Resend, an email delivery service.',
+      'Our website is hosted by Vercel, and we keep lead and map records in a Google Sheets file in our Google Workspace account. To build a Visibility Map we send only the business name, city and search term (never your name, email address or phone number) to our local ranking data provider, DataForSEO. We email your map through Resend. We use Cloudflare Turnstile to tell people from automated bots; Cloudflare may process technical signals from your browser for that purpose.',
       'We may disclose your information if required by law, court order, or governmental authority.',
     ],
   },
@@ -42,6 +43,7 @@ const sections = [
       'We take reasonable precautions to protect your personal information from unauthorized access, disclosure, alteration, or destruction. Our website uses HTTPS encryption for all data transmission.',
       'However, no method of transmission over the internet or method of electronic storage is 100% secure. While we strive to use commercially acceptable means to protect your personal information, we cannot guarantee its absolute security.',
       'We retain your information only as long as necessary to provide our services and fulfill the purposes outlined in this policy, or as required by law.',
+      'We keep map requests, results and search logs for up to 24 months, after which we delete or anonymize them. You can ask us to delete your records sooner at any time (see Your Rights).',
     ],
   },
   {
@@ -50,7 +52,7 @@ const sections = [
       'Our website may use cookies and similar tracking technologies to improve your browsing experience and analyze website traffic.',
       'Types of cookies we may use:',
       '• Strictly necessary cookies: Required for the website to function properly.',
-      '• Analytics cookies: Help us understand how visitors interact with our website (e.g., Google Analytics).',
+      '• Analytics cookies: Help us understand how visitors interact with our website (e.g., Google Analytics and Microsoft Clarity).',
       'You can control cookies through your browser settings. Note that disabling certain cookies may affect the functionality of our website.',
     ],
   },
@@ -120,7 +122,7 @@ export default function PrivacyPolicy() {
               fontSize: '0.85rem',
               color: 'var(--slate)',
             }}>
-              Last updated: December 2026
+              Last updated: December 11, 2026
             </p>
           </div>
         </div>
@@ -176,6 +178,10 @@ export default function PrivacyPolicy() {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                     {section.title === 'Contact' ? (
                       <>
+                        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.9rem', color: 'var(--mid)', lineHeight: 1.75 }}>
+                          PeaksLocal is a trade name of Peaks Mobile, LLC, Denver, Colorado. You can email us at{' '}
+                          <a href="mailto:contact@peakslocal.com" style={{ color: 'var(--green)', textDecoration: 'none', fontWeight: 600 }}>contact@peakslocal.com</a>.
+                        </p>
                         <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.9rem', color: 'var(--mid)', lineHeight: 1.75 }}>
                           If you have questions, concerns, or requests regarding this Privacy Policy or the way we handle your personal information, please{' '}
                           <a href="/contact" style={{ color: 'var(--green)', textDecoration: 'none', fontWeight: 600 }}>
