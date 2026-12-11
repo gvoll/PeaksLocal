@@ -150,7 +150,14 @@ export default function MapResultPage() {
                       footnote={`PeaksLocal · peakslocal.com/map · Snapshot ${taken} MT · Spots about 1.2 miles apart`}
                       onAuditClick={() => trackEvent('map_audit_click', { from: 'ai_panel' })}
                     />
-                    <p className="map-side-note">Each dot is a spot around your business. The number is where you rank there (1 is best). Gray means not in the top 20.</p>
+                    <div className="map-explain">
+                      <p className="map-explain-h">How to read your map</p>
+                      <ul>
+                        <li>Each dot is a spot around your business.</li>
+                        <li>The number is where you rank there (1 is best).</li>
+                        <li>Gray means not in the top 20.</li>
+                      </ul>
+                    </div>
                   </div>
                 </div>
               </>

@@ -43,6 +43,10 @@ export const mapStyles = `
   .map-spinner { width: 38px; height: 38px; border: 4px solid var(--ash-deep); border-top-color: var(--green-hi); border-radius: 50%; margin: 0 auto 16px; animation: map-spin 0.9s linear infinite; }
   @keyframes map-spin { to { transform: rotate(360deg); } }
   .map-side-note { font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: var(--mid); text-align: center; margin-top: 12px; line-height: 1.5; }
+  .map-explain { margin-top: 14px; padding: 0 4px; font-family: 'DM Sans', sans-serif; }
+  .map-explain-h { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy); margin: 0 0 6px; }
+  .map-explain ul { margin: 0; padding-left: 18px; list-style: disc; font-size: 0.85rem; color: var(--mid); line-height: 1.5; }
+  .map-explain li { margin-bottom: 4px; }
   @media (max-width: 860px) {
     .map-grid { grid-template-columns: 1fr; }
     .map-h1 { font-size: 2.2rem; }
@@ -294,7 +298,14 @@ export default function MapPage() {
 
               <div>
                 <SampleVisibilityMap aiPanel="locked" footnote={SAMPLE_NOTE} />
-                <p className="map-side-note">Each dot is a spot around your business. The number is where you rank there for your search (1 is best).</p>
+                <div className="map-explain">
+                  <p className="map-explain-h">How to read your map</p>
+                  <ul>
+                    <li>Each dot is a spot around your business.</li>
+                    <li>The number is where you rank there for your search (1 is best).</li>
+                    <li>Gray means not in the top 20.</li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
