@@ -70,7 +70,7 @@ See your full map and competitors: ${resultUrl}
 
 Free full audit: https://www.peakslocal.com/audit
 
-Snapshot taken ${report.createdAt}. Rankings vary by location, device and time.`;
+Snapshot taken ${new Date(report.createdAt).toLocaleString('en-US', { timeZone: 'America/Denver', dateStyle: 'medium', timeStyle: 'short' })} MT. Rankings vary by location, device and time.`;
   return { subject, html, text };
 }
 
