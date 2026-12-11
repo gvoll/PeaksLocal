@@ -28,7 +28,7 @@ async function post(path, task, timeoutMs) {
   return { result: t.result?.[0] || {}, cost: t.cost || 0 };
 }
 
-// "denver" -> "Denver", "fort collins" -> "Fort Collins". The listings filter is case sensitive.
+// Cosmetic only: the city filter uses ilike, so capitalization never affects matching.
 function titleCase(s) {
   return s.toLowerCase().replace(/(^|[\s-])\p{L}/gu, (m) => m.toUpperCase());
 }
@@ -46,7 +46,7 @@ export async function findBusinesses(name, cityState) {
   const { city, state } = parseCityState(cityState);
   const { result, cost } = await post(
     'business_data/business_listings/search/live',
-    { title: name, filters: [['address_info.city', 'like', `%${city}%`]], limit: 10 },
+    { title: name, filters: [['address_info.city', 'ilike', `%${city}%`]], limit: 10 },
     30_000
   );
   let items = (result.items || []).filter((it) => it.cid && it.latitude && it.longitude);
@@ -54,8 +54,16 @@ export async function findBusinesses(name, cityState) {
     const inState = items.filter((it) => (it.address_info?.region || it.address || '').toUpperCase().includes(state));
     if (inState.length) items = inState;
   }
+  let totalCost = cost;
+  // The listings database misses some real businesses (often service-area ones with no
+  // street address). Fall back to a Google Maps search so they can still be found.
+  if (!items.length) {
+    const fb = await mapsFallback(name, city, state);
+    totalCost += fb.cost;
+    items = fb.items;
+  }
   return {
-    cost,
+    cost: totalCost,
     businesses: items.slice(0, 5).map((it) => ({
       cid: String(it.cid),
       title: it.title,
@@ -71,6 +79,28 @@ export async function findBusinesses(name, cityState) {
       photos: it.total_photos ?? null,
     })),
   };
+}
+
+const norm = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+// Google Maps search ("name city state"), kept only where the result title and the typed
+// name contain one another, so a typo does not return unrelated businesses. About $0.002.
+async function mapsFallback(name, city, state) {
+  try {
+    const { result, cost } = await post(
+      'serp/google/maps/live/advanced',
+      { keyword: `${name} ${city} ${state}`.trim(), location_name: 'United States', language_code: 'en', depth: 10 },
+      30_000
+    );
+    const want = norm(name);
+    const items = (result.items || []).filter((it) => {
+      const t = norm(it.title);
+      return it.cid && it.latitude && it.longitude && want && t && (t.includes(want) || want.includes(t));
+    });
+    return { cost, items };
+  } catch {
+    return { cost: 0, items: [] };
+  }
 }
 
 export function gridCoords(lat, lng, size = GRID_SIZE, spacingKm = SPACING_KM) {
