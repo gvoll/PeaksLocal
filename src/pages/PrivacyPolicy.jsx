@@ -13,7 +13,7 @@ const sections = [
       '• City and state where your business is located',
       '• Optional details you choose to share, such as your business street address and phone number, whether customers visit you or you travel to them, how many locations you have, what your business does, the search term customers would use to find you, competitors you name, profiles or directories you have already set up, and anything you write in the visibility challenge field',
       'When you search for your business in our free Local SEO Visibility Map, we log the business name and city you searched and a one-way scrambled (hashed) version of your IP address. When you request a map, we also collect your name, email address, optional phone number, the business you select, the search term you choose, whether you opted in to receive local SEO tips and updates, and the page you came from. We save your map results so your results link keeps working. We also record the delivery status of your map email (for example delivered, bounced or marked as spam) so we can fix delivery problems. We never store your actual IP address for this tool, only the scrambled version, and we use it to prevent abuse and enforce daily limits.',
-      'We may also collect standard website analytics data (such as pages visited, time on site, and referring URLs) through analytics tools. This data is collected in aggregate and is not personally identifiable.',
+      'We may also collect standard website analytics data (such as pages visited, time on site, and referring URLs) through analytics tools. This data is collected in aggregate and is not personally identifiable. We use Google Analytics and Microsoft Clarity; Clarity records how visitors use our pages (for example clicks, scrolling and page views) through session recordings and heatmaps, and processes that data under Microsoft\'s privacy statement.',
     ],
   },
   {
@@ -52,7 +52,7 @@ const sections = [
       'Our website may use cookies and similar tracking technologies to improve your browsing experience and analyze website traffic.',
       'Types of cookies we may use:',
       '• Strictly necessary cookies: Required for the website to function properly.',
-      '• Analytics cookies: Help us understand how visitors interact with our website (e.g., Google Analytics).',
+      '• Analytics cookies: Help us understand how visitors interact with our website (e.g., Google Analytics and Microsoft Clarity).',
       'You can control cookies through your browser settings. Note that disabling certain cookies may affect the functionality of our website.',
     ],
   },
