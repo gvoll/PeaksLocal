@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto';
 import { listLeads, listLookups } from './store.js';
 
 export const COST = { lookup: 0.013, map: 0.05 };
-const IP_MAPS_PER_DAY = 3;
+const IP_MAPS_PER_DAY = 5;
 export const IP_LOOKUPS_PER_DAY = 30;
 // Warn the visitor once they have used this share of the day's lookups.
 export const LOOKUP_WARN_AT = Math.ceil(IP_LOOKUPS_PER_DAY * 0.75);

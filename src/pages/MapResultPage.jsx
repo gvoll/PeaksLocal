@@ -101,7 +101,7 @@ export default function MapResultPage() {
                 <div className="map-head">
                   <div className="section-eyebrow" style={{ color: 'var(--green)', justifyContent: 'center' }}>YOUR LOCAL SEO VISIBILITY MAP</div>
                   <h1 className="map-h1">{b.title}</h1>
-                  <p className="map-lede">Searching <strong>"{report.keyword}"</strong> from 25 spots around {b.address || 'your location'}</p>
+                  <p className="map-lede">Searching <strong>"{report.keyword}"</strong> from 25 spots around {b.address || 'your Google Maps pin (service-area business, so no public address)'}</p>
                   <div className="mr-print-row">
                     <button type="button" className="btn-ghost" onClick={() => { trackEvent('map_print'); window.print(); }}>
                       Save or print this map

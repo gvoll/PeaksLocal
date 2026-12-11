@@ -232,7 +232,7 @@ export default function MapPage() {
                             {businesses.map((b) => (
                               <button type="button" key={b.cid} className="map-choice" onClick={() => pickBusiness(b)}>
                                 <strong>{b.title}</strong>
-                                <span>{b.address || b.city}{b.category ? ` · ${b.category}` : ''}</span>
+                                <span>{b.address || `${b.city} · service-area business, address not shown`}{b.category ? ` · ${b.category}` : ''}</span>
                               </button>
                             ))}
                           </>
@@ -252,7 +252,7 @@ export default function MapPage() {
                     <form className="map-form" onSubmit={handleScan}>
                       <div className="map-choice" style={{ cursor: 'default' }}>
                         <strong>{business.title}</strong>
-                        <span>{business.address} <button type="button" className="map-link" onClick={() => { setStep(1); setError(null); }}>Change</button></span>
+                        <span>{business.address || 'Service-area business: your address is hidden on Google on purpose, so we map around your Google pin.'} <button type="button" className="map-link" onClick={() => { setStep(1); setError(null); }}>Change</button></span>
                       </div>
                       <div>
                         <label className="map-label" htmlFor="map-keyword">What would a customer search?</label>
