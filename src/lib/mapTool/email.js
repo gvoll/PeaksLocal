@@ -51,7 +51,7 @@ export function mapEmail({ report, firstName, resultUrl }) {
 <a href="${escapeHtml(resultUrl)}" style="display:inline-block;background:#1e6b3c;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:13px 26px;border-radius:6px;">See your full map and competitors</a>
 </td></tr>
 <tr><td style="padding:16px 32px 28px;color:#4a6080;font-size:13px;line-height:1.6;">
-<p style="margin:0 0 10px;">Want to know why, and what to fix first? Our free full audit covers Google, Apple Maps, Bing and AI answers like ChatGPT: <a href="https://www.peakslocal.com/audit" style="color:#1e6b3c;">request it here</a>.</p>
+<p style="margin:0 0 10px;">Want to know why, and what to fix first? Our free full audit covers Google, Apple Maps, Bing and the AI answers people now rely on: <a href="https://www.peakslocal.com/audit" style="color:#1e6b3c;">request it here</a>.</p>
 <p style="margin:0;">Questions? Just reply to this email.</p>
 </td></tr>
 <tr><td style="background:#f9fafb;border-top:1px solid #e5e7eb;padding:16px 32px;color:#8aa0b8;font-size:11px;line-height:1.5;text-align:center;">

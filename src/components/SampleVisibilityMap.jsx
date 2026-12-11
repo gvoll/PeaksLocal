@@ -86,7 +86,7 @@ export default function SampleVisibilityMap({ ranks, aiPanel = 'sample', ariaLab
             <div className="svm-ai locked">
               <span className="svm-ai-k">AI SNAPSHOT</span>
               <div className="svm-lock" aria-hidden="true">&#128274;</div>
-              <div className="svm-ai-t">Are you showing up in ChatGPT?</div>
+              <div className="svm-ai-t">Does AI search recommend you?</div>
               <div className="svm-ai-m">Included in your free full audit</div>
               <Link to="/audit" className="svm-ai-cta" onClick={onAuditClick}>Get the full audit</Link>
             </div>
