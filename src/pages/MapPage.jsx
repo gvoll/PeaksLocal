@@ -306,7 +306,7 @@ export default function MapPage() {
                       </div>
                       <label className="map-check">
                         <input type="checkbox" checked={contact.optIn} onChange={(e) => setContact({ ...contact, optIn: e.target.checked })} />
-                        <span>Send me occasional local SEO tips from PeaksLocal. Unsubscribe anytime.</span>
+                        <span>Send me occasional local SEO tips and updates from PeaksLocal. Unsubscribe anytime.</span>
                       </label>
                       <Turnstile onToken={setToken} />
                       {error && <div className="map-error">{error.text}{error.audit && <> <Link to="/audit">Request a free audit</Link>.</>}</div>}
