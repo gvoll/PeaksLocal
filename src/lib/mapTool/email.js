@@ -38,7 +38,8 @@ export function mapEmail({ report, firstName, resultUrl }) {
 <p style="margin:0 0 16px;">Here is where <strong>${escapeHtml(b.title)}</strong> shows up when people search <strong>"${escapeHtml(report.keyword)}"</strong> from 25 spots around your location.</p>
 </td></tr>
 <tr><td style="padding:0 32px;">${gridTable(report.ranks, new Date(report.createdAt).toLocaleDateString('en-US', { timeZone: 'America/Denver', dateStyle: 'medium' }))}
-<p style="margin:10px 0 0;text-align:center;color:#4a6080;font-size:12px;">Each dot is one spot. The number is your position there (1 is best). Gray means not in the top 20.</p></td></tr>
+<p style="margin:14px 0 4px;color:#1a2b4a;font:600 11px Helvetica,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;">How to read your map</p>
+<ul style="margin:0;padding-left:18px;color:#4a6080;font:13px/1.5 Helvetica,Arial,sans-serif;"><li>Each dot is one spot around your business.</li><li>The number is your position there (1 is best).</li><li>Gray means not in the top 20.</li></ul></td></tr>
 <tr><td style="padding:20px 32px 0;">
 <table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr>
 <td align="center" style="background:#f0f2f5;border-radius:8px;padding:12px;"><div style="font-size:22px;font-weight:700;color:#0f2440;">${s.found} of ${s.total}</div><div style="font-size:12px;color:#4a6080;">spots where you appear</div></td>
