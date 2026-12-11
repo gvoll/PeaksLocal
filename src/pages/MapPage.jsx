@@ -160,8 +160,11 @@ export default function MapPage() {
         title="Free Local SEO Visibility Map"
         description="See where your business shows up on Google Maps across your area. Enter your business and get a free 5x5 Local SEO Visibility Map with your ranking at 25 spots, plus how you compare to the top competitors."
         canonical="/map"
+        noindex
         breadcrumbs={[{ name: 'Free Visibility Map', path: '/map' }]}
       />
+      {/* PRE-LAUNCH HOLD: remove `noindex` above, and `hidden: true` on /map in
+          scripts/prerender.mjs, when the tool is ready to be found in search. */}
       <style dangerouslySetInnerHTML={{ __html: mapStyles }} />
       <Nav />
       <main style={{ paddingTop: '68px' }}>
