@@ -14,9 +14,10 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Please enter your business name and city.' });
   }
 
-  const ipHash = hashIp(clientIp(req));
+  const ip = clientIp(req);
+  const ipHash = hashIp(ip);
   try {
-    const allowed = await checkLookupAllowed(ipHash);
+    const allowed = await checkLookupAllowed(ipHash, ip);
     if (!allowed.ok) {
       return res.status(429).json({
         error: allowed.reason === 'busy'
