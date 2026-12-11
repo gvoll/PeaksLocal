@@ -24,6 +24,8 @@ const resultStyles = `
   .mr-more button { margin-top: 10px; }
   .mr-meta { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; color: var(--mid); margin-top: 18px; line-height: 1.5; }
   .mr-print-row { margin-top: 14px; }
+  .mr-print-btn { display: inline-flex; align-items: center; background: #ffffff; color: var(--green); font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.88rem; padding: 9px 16px; border: 1.5px solid var(--green); border-radius: 6px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
+  .mr-print-btn:hover { background: var(--green); color: #ffffff; }
   .mr-watermark, .mr-print-foot { display: none; }
   @media print {
     @page { margin: 14mm; }
@@ -103,7 +105,7 @@ export default function MapResultPage() {
                   <h1 className="map-h1">{b.title}</h1>
                   <p className="map-lede">Searching <strong>"{report.keyword}"</strong> from 25 spots around {b.address || 'your Google Maps pin (Service-Area Business, so no public address)'}</p>
                   <div className="mr-print-row">
-                    <button type="button" className="btn-ghost" onClick={() => { trackEvent('map_print'); window.print(); }}>
+                    <button type="button" className="mr-print-btn" onClick={() => { trackEvent('map_print'); window.print(); }}>
                       Save or print this map
                     </button>
                   </div>
