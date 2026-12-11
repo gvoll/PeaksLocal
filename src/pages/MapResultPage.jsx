@@ -147,7 +147,7 @@ export default function MapResultPage() {
                       ranks={report.ranks}
                       aiPanel="locked"
                       ariaLabel={`Local SEO Visibility Map for ${b.title}: found at ${s.found} of 25 spots, top 3 at ${s.top3}`}
-                      footnote={`Snapshot ${taken} MT. Spots about 1.2 miles apart.`}
+                      footnote={`PeaksLocal · peakslocal.com/map · Snapshot ${taken} MT · Spots about 1.2 miles apart`}
                       onAuditClick={() => trackEvent('map_audit_click', { from: 'ai_panel' })}
                     />
                     <p className="map-side-note">Each dot is a spot around your business. The number is where you rank there (1 is best). Gray means not in the top 20.</p>

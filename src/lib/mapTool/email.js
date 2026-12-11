@@ -9,7 +9,7 @@ import { TONE_COLORS, TONE_TEXT, toneForRank, labelForRank } from './tones.js';
 
 const REPLY_TO = 'contact@peakslocal.com';
 
-function gridTable(ranks) {
+function gridTable(ranks, stamp = '') {
   const rows = [];
   for (let r = 0; r < 5; r++) {
     const cells = ranks.slice(r * 5, r * 5 + 5).map((rank) => {
@@ -18,6 +18,8 @@ function gridTable(ranks) {
     });
     rows.push(`<tr>${cells.join('')}</tr>`);
   }
+  // Watermark row inside the grid card so a screenshot or crop of the map keeps it.
+  rows.push(`<tr><td colspan="5" align="center" style="padding:6px 4px 4px;font:600 10px Helvetica,Arial,sans-serif;color:#4a6080;letter-spacing:0.3px;">PeaksLocal · peakslocal.com/map${stamp ? ` · ${stamp}` : ''}</td></tr>`);
   return `<table cellpadding="0" cellspacing="0" role="presentation" style="background:#e8eee6;border-radius:8px;padding:6px;margin:0 auto;">${rows.join('')}</table>`;
 }
 
@@ -35,7 +37,7 @@ export function mapEmail({ report, firstName, resultUrl }) {
 <p style="margin:0 0 12px;">${hi}</p>
 <p style="margin:0 0 16px;">Here is where <strong>${escapeHtml(b.title)}</strong> shows up when people search <strong>"${escapeHtml(report.keyword)}"</strong> from 25 spots around your location.</p>
 </td></tr>
-<tr><td style="padding:0 32px;">${gridTable(report.ranks)}
+<tr><td style="padding:0 32px;">${gridTable(report.ranks, new Date(report.createdAt).toLocaleDateString('en-US', { timeZone: 'America/Denver', dateStyle: 'medium' }))}
 <p style="margin:10px 0 0;text-align:center;color:#4a6080;font-size:12px;">Each dot is one spot. The number is your position there (1 is best). Gray means not in the top 20.</p></td></tr>
 <tr><td style="padding:20px 32px 0;">
 <table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr>

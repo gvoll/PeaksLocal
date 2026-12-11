@@ -2,6 +2,7 @@
 // store the result, email the prospect.
 import { randomBytes } from 'node:crypto';
 import { isValidEmail } from '../src/lib/emailSafety.js';
+import { isDisposableEmail } from '../src/lib/mapTool/disposable.js';
 import { scanGrid } from '../src/lib/mapTool/dataforseo.js';
 import { appendLead, updateLead, saveResult } from '../src/lib/mapTool/store.js';
 import { checkScanAllowed, clientIp, hashIp, verifyTurnstile } from '../src/lib/mapTool/guards.js';
@@ -41,6 +42,9 @@ export default async function handler(req, res) {
 
   if (!name || !isValidEmail(email) || keyword.length < 2) {
     return res.status(400).json({ error: 'Please fill in your name, a valid email and a search term.' });
+  }
+  if (isDisposableEmail(email)) {
+    return res.status(400).json({ error: 'Please use your regular email address so we can send your map.' });
   }
   if (!/^\d{5,25}$/.test(business.cid) || !business.title || business.lat === null || business.lng === null ||
       Math.abs(business.lat) > 90 || Math.abs(business.lng) > 180) {
