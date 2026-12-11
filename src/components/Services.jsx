@@ -168,6 +168,7 @@ export default function Services({ variant = 'full', headingLevel = 'h2' }) {
               <div style={{
                 background: 'var(--navy)',
                 padding: '28px 28px 24px',
+                ...(teaser ? { flex: 1 } : {}),
               }}>
                 <span style={{ display: 'inline-block', background: 'rgba(255,255,255,0.15)', color: 'var(--white)', fontFamily: "'DM Mono', monospace", fontSize: '0.6rem', letterSpacing: '0.1em', textTransform: 'uppercase', padding: '4px 10px', borderRadius: '3px', marginBottom: '14px' }}>
                   ONE-TIME PROJECT
@@ -236,6 +237,7 @@ export default function Services({ variant = 'full', headingLevel = 'h2' }) {
               <div style={{
                 background: 'var(--green)',
                 padding: '28px 28px 24px',
+                ...(teaser ? { flex: 1 } : {}),
               }}>
                 <span style={{
                   display: 'inline-block',
