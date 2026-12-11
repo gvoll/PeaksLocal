@@ -26,7 +26,11 @@ function backend() {
   const creds = sheetsCredentials();
   const sheetId = (process.env.MAP_SHEET_ID || '').trim();
   if (creds && sheetId) return { kind: 'sheets', creds, sheetId };
-  if (process.env.VERCEL_ENV === 'production') throw new Error('Map storage is not configured');
+  // Never fall back to temp files on Vercel (production OR preview): they vanish
+  // between requests, so a missing env var would silently lose every lead.
+  if (process.env.VERCEL || process.env.VERCEL_ENV) {
+    throw new Error('Map storage is not configured (need MAP_SHEET_ID and GOOGLE_* env vars in this environment)');
+  }
   return { kind: 'file', dir: process.env.MAP_DEV_DATA_DIR || path.join(os.tmpdir(), 'peakslocal-map-dev') };
 }
 
