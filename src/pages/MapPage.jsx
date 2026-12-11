@@ -36,6 +36,7 @@ export const mapStyles = `
   .map-check { display: flex; gap: 10px; align-items: flex-start; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: var(--mid); line-height: 1.5; }
   .map-check input { margin-top: 3px; }
   .map-error { background: #fdecea; color: #8a1c1c; border-radius: 6px; padding: 10px 14px; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; line-height: 1.5; }
+  .map-note { background: #fff6e0; color: #6b4b00; border-radius: 6px; padding: 10px 14px; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; line-height: 1.5; }
   .map-error a { color: #8a1c1c; font-weight: 600; }
   .map-link { background: none; border: none; padding: 0; color: var(--green); font-family: 'DM Sans', sans-serif; font-size: 0.85rem; cursor: pointer; text-decoration: underline; }
   .map-wait { text-align: center; padding: 30px 10px; font-family: 'DM Sans', sans-serif; color: var(--mid); }
@@ -100,6 +101,7 @@ export default function MapPage() {
   const [token, setToken] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
+  const [note, setNote] = useState(null);
   const [queued, setQueued] = useState(false);
   const startedRef = useRef(false);
 
@@ -117,9 +119,10 @@ export default function MapPage() {
     const { ok, data } = await postJson('/api/map-lookup', lookup);
     setBusy(false);
     if (!ok) {
-      setError({ text: data.error || 'Something went wrong. Please try again.', audit: data.reason === 'busy' });
+      setError({ text: data.error || 'Something went wrong. Please try again.', audit: ['busy', 'ip'].includes(data.reason) });
       return;
     }
+    setNote(data.warning || null);
     setBusinesses(data.businesses || []);
     trackEvent('map_lookup', { results: (data.businesses || []).length });
   }
@@ -216,6 +219,7 @@ export default function MapPage() {
                             onChange={(e) => setLookup({ ...lookup, cityState: e.target.value })} placeholder="Denver, CO" />
                         </div>
                         {error && <div className="map-error">{error.text}{error.audit && <> <Link to="/audit">Request a free audit</Link>.</>}</div>}
+                        {!error && note && <div className="map-note">{note}</div>}
                         <button type="submit" className="btn-primary" disabled={busy} style={{ width: '100%', justifyContent: 'center' }}>
                           {busy ? 'Searching...' : 'Find my business'}
                         </button>
@@ -228,7 +232,7 @@ export default function MapPage() {
                             {businesses.map((b) => (
                               <button type="button" key={b.cid} className="map-choice" onClick={() => pickBusiness(b)}>
                                 <strong>{b.title}</strong>
-                                <span>{b.address || b.city}{b.category ? ` · ${b.category}` : ''}</span>
+                                <span>{b.address || `${b.city} · service-area business, address not shown`}{b.category ? ` · ${b.category}` : ''}</span>
                               </button>
                             ))}
                           </>
@@ -248,7 +252,7 @@ export default function MapPage() {
                     <form className="map-form" onSubmit={handleScan}>
                       <div className="map-choice" style={{ cursor: 'default' }}>
                         <strong>{business.title}</strong>
-                        <span>{business.address} <button type="button" className="map-link" onClick={() => { setStep(1); setError(null); }}>Change</button></span>
+                        <span>{business.address || 'Service-area business: your address is hidden on Google on purpose, so we map around your Google pin.'} <button type="button" className="map-link" onClick={() => { setStep(1); setError(null); }}>Change</button></span>
                       </div>
                       <div>
                         <label className="map-label" htmlFor="map-keyword">What would a customer search?</label>

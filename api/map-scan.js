@@ -59,7 +59,7 @@ export default async function handler(req, res) {
 
   let allowed;
   try {
-    allowed = await checkScanAllowed({ email, cid: business.cid, ipHash });
+    allowed = await checkScanAllowed({ email, cid: business.cid, ipHash, ip });
   } catch (err) {
     console.error('Map limit check error:', err.message);
     return res.status(500).json({ error: 'Something went wrong. Please try again.' });
