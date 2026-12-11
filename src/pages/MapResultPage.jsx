@@ -23,6 +23,22 @@ const resultStyles = `
   .mr-more { margin-top: 18px; border: 1px dashed var(--slate); border-radius: 10px; padding: 16px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--mid); text-align: center; }
   .mr-more button { margin-top: 10px; }
   .mr-meta { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; color: var(--mid); margin-top: 18px; line-height: 1.5; }
+  .mr-print-row { margin-top: 14px; }
+  .mr-watermark, .mr-print-foot { display: none; }
+  @media print {
+    @page { margin: 14mm; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    nav, footer, aside, .pl-hb, .mr-ctas, .mr-more, .mr-print-row, .svm-ai-cta { display: none !important; }
+    main { padding-top: 0 !important; padding-bottom: 40px; }
+    body { background: #ffffff !important; }
+    .map-wrap { padding: 0 !important; }
+    .map-grid { display: block; }
+    .map-card { box-shadow: none; border: none; padding: 0; margin-bottom: 18px; }
+    .svm-card { box-shadow: none; break-inside: avoid; }
+    .mr-table, .mr-stats { break-inside: avoid; }
+    .mr-watermark { display: block; position: fixed; top: 42%; left: 50%; transform: translate(-50%, -50%) rotate(-28deg); white-space: nowrap; pointer-events: none; z-index: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 38px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(15, 36, 64, 0.07); }
+    .mr-print-foot { display: block; position: fixed; bottom: 0; left: 0; right: 0; text-align: center; font-family: 'DM Sans', sans-serif; font-size: 11px; color: #4a6080; border-top: 1px solid #d5dde5; padding-top: 6px; background: #ffffff; }
+  }
 `;
 
 function stars(rating) {
@@ -86,7 +102,14 @@ export default function MapResultPage() {
                   <div className="section-eyebrow" style={{ color: 'var(--green)', justifyContent: 'center' }}>YOUR LOCAL SEO VISIBILITY MAP</div>
                   <h1 className="map-h1">{b.title}</h1>
                   <p className="map-lede">Searching <strong>"{report.keyword}"</strong> from 25 spots around {b.address || 'your location'}</p>
+                  <div className="mr-print-row">
+                    <button type="button" className="btn-ghost" onClick={() => { trackEvent('map_print'); window.print(); }}>
+                      Save or print this map
+                    </button>
+                  </div>
                 </div>
+                <div className="mr-watermark" aria-hidden="true">PeaksLocal · peakslocal.com/map</div>
+                <div className="mr-print-foot">Prepared by PeaksLocal · peakslocal.com/map · Snapshot {taken} MT · Rankings vary by location, device and time.</div>
                 <div className="map-grid">
                   <div className="map-card">
                     <div className="mr-stats">
