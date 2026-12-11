@@ -12,6 +12,7 @@ const sections = [
       '• Business website URL',
       '• City and state where your business is located',
       '• Optional details you choose to share, such as your business street address and phone number, whether customers visit you or you travel to them, how many locations you have, what your business does, the search term customers would use to find you, competitors you name, profiles or directories you have already set up, and anything you write in the visibility challenge field',
+      'When you request a free Local SEO Visibility Map, we also collect your name, email address, optional phone number, the business you select and the search term you choose, and whether you opted in to receive local SEO tips. We save your map results so your results link keeps working, and we keep a one-way scrambled (hashed) version of your IP address, not the address itself, to prevent abuse. We also keep a record of whether your map email was delivered or bounced.',
       'We may also collect standard website analytics data (such as pages visited, time on site, and referring URLs) through analytics tools. This data is collected in aggregate and is not personally identifiable.',
     ],
   },
@@ -19,7 +20,7 @@ const sections = [
     title: 'How We Use Your Information',
     content: [
       'We use the information you provide to:',
-      '• Prepare and deliver your Local SEO Score and audit report',
+      '• Prepare and deliver your Local SEO Score and audit report, or your Local SEO Visibility Map',
       '• Communicate with you about your audit results and recommendations',
       '• Respond to inquiries or follow-up questions about our services',
       '• Understand how to improve our website and services',
@@ -31,6 +32,7 @@ const sections = [
     content: [
       'PeaksLocal does not sell, rent, or trade your personal information to third parties.',
       'We may share limited information with trusted service providers who assist us in operating our website or conducting our business (such as email delivery services and the spreadsheet service we use to keep a log of audit requests). These providers are contractually obligated to keep your information confidential and may only use it to provide services to PeaksLocal.',
+      'To build a Visibility Map we send only the business name, city and search term (never your contact details) to our local ranking data provider, DataForSEO. We email your map through Resend, an email delivery service.',
       'We may disclose your information if required by law, court order, or governmental authority.',
     ],
   },
@@ -118,7 +120,7 @@ export default function PrivacyPolicy() {
               fontSize: '0.85rem',
               color: 'var(--slate)',
             }}>
-              Last updated: October 2026
+              Last updated: December 2026
             </p>
           </div>
         </div>

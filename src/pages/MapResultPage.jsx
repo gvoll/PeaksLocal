@@ -1,0 +1,164 @@
+import React, { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import Nav from '../components/Nav.jsx';
+import Footer from '../components/Footer.jsx';
+import SEO from '../components/SEO.jsx';
+import SampleVisibilityMap from '../components/SampleVisibilityMap.jsx';
+import { mapStyles } from './MapPage.jsx';
+import { trackEvent } from '../lib/analytics.js';
+
+const resultStyles = `
+  .mr-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 20px; }
+  .mr-stat { background: var(--ash); border-radius: 8px; padding: 12px; text-align: center; font-family: 'DM Sans', sans-serif; }
+  .mr-stat b { display: block; font-family: 'Barlow Condensed', sans-serif; font-size: 1.9rem; color: var(--navy); line-height: 1.1; }
+  .mr-stat span { font-size: 0.78rem; color: var(--mid); }
+  .mr-h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.35rem; text-transform: uppercase; color: var(--navy); margin: 22px 0 10px; }
+  .mr-list { margin: 0; padding-left: 20px; font-family: 'DM Sans', sans-serif; color: var(--ink); line-height: 1.6; font-size: 0.95rem; }
+  .mr-list li { margin-bottom: 8px; }
+  .mr-table { width: 100%; border-collapse: collapse; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; }
+  .mr-table th { text-align: left; font-weight: 500; color: var(--slate); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 6px 8px; border-bottom: 1px solid var(--rule); }
+  .mr-table td { padding: 9px 8px; border-bottom: 1px solid var(--rule); color: var(--ink); }
+  .mr-table tr.you td { background: var(--green-pale); font-weight: 600; }
+  .mr-ctas { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+  .mr-more { margin-top: 18px; border: 1px dashed var(--slate); border-radius: 10px; padding: 16px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--mid); text-align: center; }
+  .mr-more button { margin-top: 10px; }
+  .mr-meta { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; color: var(--mid); margin-top: 18px; line-height: 1.5; }
+`;
+
+function stars(rating) {
+  return rating ? `${rating.toFixed(1)} ★` : 'n/a';
+}
+
+export default function MapResultPage() {
+  const { id } = useParams();
+  const [report, setReport] = useState(null);
+  const [state, setState] = useState('loading');
+  const [moreSent, setMoreSent] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    fetch(`/api/map-result?id=${encodeURIComponent(id)}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((data) => {
+        if (!alive) return;
+        setReport(data);
+        setState('ready');
+        trackEvent('map_result_view');
+      })
+      .catch(() => alive && setState('missing'));
+    return () => {
+      alive = false;
+    };
+  }, [id]);
+
+  async function wantMore() {
+    trackEvent('map_more_maps_click');
+    setMoreSent(true);
+    await fetch('/api/map-interest', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id }),
+    }).catch(() => {});
+  }
+
+  const b = report?.business;
+  const s = report?.stats;
+  const taken = report ? new Date(report.createdAt).toLocaleString('en-US', { timeZone: 'America/Denver', dateStyle: 'medium', timeStyle: 'short' }) : '';
+
+  return (
+    <>
+      <SEO title="Your Local SEO Visibility Map" description="Your free Local SEO Visibility Map from PeaksLocal." canonical="/map" noindex />
+      <style dangerouslySetInnerHTML={{ __html: mapStyles + resultStyles }} />
+      <Nav />
+      <main style={{ paddingTop: '68px' }}>
+        <section className="map-wrap">
+          <div className="container">
+            {state === 'loading' && <div className="map-wait"><div className="map-spinner" aria-hidden="true" />Loading your map...</div>}
+            {state === 'missing' && (
+              <div className="map-card" style={{ maxWidth: 560, margin: '0 auto', textAlign: 'center' }}>
+                <h1 className="map-h1" style={{ fontSize: '2rem' }}>Map not found</h1>
+                <p className="map-lede">This link may be mistyped. Check the link in your email, or <Link to="/map" style={{ color: 'var(--green)' }}>get a free map</Link>.</p>
+              </div>
+            )}
+            {state === 'ready' && (
+              <>
+                <div className="map-head">
+                  <div className="section-eyebrow" style={{ color: 'var(--green)', justifyContent: 'center' }}>YOUR LOCAL SEO VISIBILITY MAP</div>
+                  <h1 className="map-h1">{b.title}</h1>
+                  <p className="map-lede">Searching <strong>"{report.keyword}"</strong> from 25 spots around {b.address || 'your location'}</p>
+                </div>
+                <div className="map-grid">
+                  <div className="map-card">
+                    <div className="mr-stats">
+                      <div className="mr-stat"><b>{s.found} of {s.total}</b><span>spots where you appear</span></div>
+                      <div className="mr-stat"><b>{s.top3}</b><span>top 3 spots</span></div>
+                      <div className="mr-stat"><b>{s.avg ?? 'n/a'}</b><span>average position</span></div>
+                    </div>
+
+                    {report.takeaways?.length > 0 && (
+                      <>
+                        <h2 className="mr-h2">What this means</h2>
+                        <ul className="mr-list">{report.takeaways.map((t) => <li key={t}>{t}</li>)}</ul>
+                      </>
+                    )}
+
+                    {report.competitors?.length > 0 && (
+                      <>
+                        <h2 className="mr-h2">You vs. the top 3 nearby</h2>
+                        <table className="mr-table">
+                          <thead><tr><th>Business</th><th>Rating</th><th>Reviews</th><th>Top 3 spots</th></tr></thead>
+                          <tbody>
+                            <tr className="you"><td>{b.title} (you)</td><td>{stars(b.rating)}</td><td>{b.reviews ?? 0}</td><td>{s.top3}</td></tr>
+                            {report.competitors.map((c) => (
+                              <tr key={c.title}><td>{c.title}</td><td>{stars(c.rating)}</td><td>{c.reviews ?? 0}</td><td>{c.top3}</td></tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </>
+                    )}
+
+                    <div className="mr-ctas">
+                      <Link to="/audit" className="btn-primary" style={{ justifyContent: 'center' }} onClick={() => trackEvent('map_audit_click')}>
+                        Get your free full audit
+                      </Link>
+                      <Link to="/contact" className="btn-ghost" style={{ justifyContent: 'center' }} onClick={() => trackEvent('map_call_click')}>
+                        Talk with us about these results
+                      </Link>
+                    </div>
+
+                    <div className="mr-more">
+                      {moreSent ? (
+                        <>Thanks! We are adding more maps soon and will let you know.</>
+                      ) : (
+                        <>
+                          Want maps for more search terms or locations, or to track this one monthly?
+                          <div><button type="button" className="btn-ghost" onClick={wantMore}>I want more maps</button></div>
+                        </>
+                      )}
+                    </div>
+
+                    <p className="mr-meta">
+                      Snapshot taken {taken} MT. Rankings vary by location, device and time, so treat this as a dated snapshot, not a guarantee.
+                      {s.failed > 0 && ` ${s.failed} of 25 spots could not be checked and show as gray.`}
+                    </p>
+                  </div>
+                  <div>
+                    <SampleVisibilityMap
+                      ranks={report.ranks}
+                      aiPanel="locked"
+                      ariaLabel={`Local SEO Visibility Map for ${b.title}: found at ${s.found} of 25 spots, top 3 at ${s.top3}`}
+                      footnote={`Snapshot ${taken} MT. Spots about 1.2 miles apart.`}
+                      onAuditClick={() => trackEvent('map_audit_click', { from: 'ai_panel' })}
+                    />
+                    <p className="map-side-note">Each dot is a spot around your business. The number is where you rank there (1 is best). Gray means not in the top 20.</p>
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
+}

@@ -55,6 +55,7 @@ const STATIC_ROUTES = [
   { routePath: '/deep-dive', priority: '0.7', changefreq: 'monthly' },
   { routePath: '/how-it-works', priority: '0.7', changefreq: 'monthly' },
   { routePath: '/audit', priority: '0.9', changefreq: 'monthly' },
+  { routePath: '/map', priority: '0.9', changefreq: 'monthly' },
   { routePath: '/faq', priority: '0.7', changefreq: 'monthly' },
   { routePath: '/reviews', priority: '0.6', changefreq: 'monthly' },
   { routePath: '/review-funnels', priority: '0.8', changefreq: 'monthly' },
