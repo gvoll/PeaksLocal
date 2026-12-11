@@ -10,7 +10,9 @@ import { listLeads, listLookups } from './store.js';
 
 export const COST = { lookup: 0.013, map: 0.05 };
 const IP_MAPS_PER_DAY = 3;
-const IP_LOOKUPS_PER_DAY = 15;
+export const IP_LOOKUPS_PER_DAY = 30;
+// Warn the visitor once they have used this share of the day's lookups.
+export const LOOKUP_WARN_AT = Math.ceil(IP_LOOKUPS_PER_DAY * 0.75);
 
 export function clientIp(req) {
   return String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '').split(',')[0].trim();
@@ -46,8 +48,9 @@ async function spentToday() {
 export async function checkLookupAllowed(ipHash) {
   const s = await spentToday();
   if (s.usd + COST.lookup > budget()) return { ok: false, reason: 'busy' };
-  if (s.lookups.filter((l) => l.ipHash === ipHash).length >= IP_LOOKUPS_PER_DAY) return { ok: false, reason: 'ip' };
-  return { ok: true };
+  const used = s.lookups.filter((l) => l.ipHash === ipHash).length;
+  if (used >= IP_LOOKUPS_PER_DAY) return { ok: false, reason: 'ip' };
+  return { ok: true, used };
 }
 
 // Returns { ok } or { ok:false, reason } where reason is repeat_email,
