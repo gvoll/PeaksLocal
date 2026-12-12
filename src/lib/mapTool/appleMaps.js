@@ -37,6 +37,34 @@ export function sameBusiness(a, b) {
   return short.length >= 8 && long.includes(short);
 }
 
+// Width of the area searched, in degrees. With 0.02 or 0.05 Apple ignored the
+// location at some spots, so these start wider and try wider again if needed.
+const SPANS = ['0.1,0.1', '0.2,0.2', '0.5,0.5'];
+
+// Within about 25 miles of the spot searched.
+export function isNear(place, spot) {
+  if (!place) return false;
+  const north = (place.latitude - spot.lat) * 69;
+  const east = (place.longitude - spot.lng) * 69 * Math.cos((spot.lat * Math.PI) / 180);
+  return Math.hypot(north, east) <= 25;
+}
+
+// Apple can ignore the location and answer for wherever the server is. That
+// must count as a failure, never as "not found".
+async function searchAround(query, spot) {
+  for (const span of SPANS) {
+    const data = await get('search.json', {
+      engine: 'apple_maps', query, span,
+      center: `${spot.lat.toFixed(6)},${spot.lng.toFixed(6)}`,
+    });
+    // A search with a single match comes back as one place, not a list.
+    const one = data.place_results;
+    const results = data.local_results || (one ? [{ ...one, position: 1 }] : []);
+    if (!results.length || results.some((r) => isNear(r.gps_coordinates, spot))) return results;
+  }
+  throw new Error('Apple returned results from the wrong area.');
+}
+
 // One search per grid location. Returns only this business's position at each,
 // so no Apple listing data is kept.
 export async function appleScan({ keyword, lat, lng, title }) {
@@ -49,11 +77,8 @@ export async function appleScan({ keyword, lat, lng, title }) {
     while (next < coords.length) {
       const i = next++;
       try {
-        const data = await get('search.json', {
-          engine: 'apple_maps', query: keyword, span: '0.02,0.02',
-          center: `${coords[i].lat.toFixed(6)},${coords[i].lng.toFixed(6)}`,
-        });
-        const mine = (data.local_results || []).find((r) => sameBusiness(r.title, title));
+        const results = await searchAround(keyword, coords[i]);
+        const mine = results.find((r) => sameBusiness(r.title, title));
         // Cut off at 20 so it reads the same way as the Google map.
         ranks[i] = mine && mine.position <= 20 ? mine.position : null;
       } catch (err) {
