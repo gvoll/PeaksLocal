@@ -58,7 +58,7 @@ const styles = `
 // With no props this renders the homepage sample. With ranks (25 numbers or
 // null, row by row) it renders a real map from the free map tool, and
 // aiPanel="locked" turns the AI snapshot into the full-audit hook.
-export default function SampleVisibilityMap({ ranks, aiPanel = 'sample', ariaLabel, footnote, onAuditClick, platform, stats, markSample = false }) {
+export default function SampleVisibilityMap({ ranks, aiPanel = 'sample', ariaLabel, footnote, onAuditClick, platform, stats, markSample = false, auditState }) {
   const cells = ranks ? ranks.map((r) => [toneForRank(r), labelForRank(r)]) : dots;
   return (
     <figure style={{ margin: 0 }}>
@@ -103,7 +103,7 @@ export default function SampleVisibilityMap({ ranks, aiPanel = 'sample', ariaLab
               <div className="svm-lock" aria-hidden="true">&#128274;</div>
               <div className="svm-ai-t">Does AI search recommend you?</div>
               <div className="svm-ai-m">Included in your free full audit</div>
-              <Link to="/audit" className="svm-ai-cta" onClick={onAuditClick}>Get Your<br />FREE Full Audit</Link>
+              <Link to="/audit" state={auditState} className="svm-ai-cta" onClick={onAuditClick}>Get Your<br />FREE Full Audit</Link>
             </div>
           ) : (
             <div className="svm-ai">

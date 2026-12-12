@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { trackEvent } from '../lib/analytics.js';
 import SampleShowcase from './SampleShowcase.jsx';
 
@@ -197,6 +197,19 @@ export default function AuditForm({ headingLevel = 'h2' }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const sectionRef = useRef(null);
+  const { state: passed } = useLocation();
+
+  // Filled after mount, so the prerendered page and the first render match.
+  useEffect(() => {
+    const prefill = passed?.prefill;
+    if (!prefill) return;
+    const known = Object.fromEntries(
+      ['businessName', 'address', 'cityState', 'searchTerm']
+        .filter((k) => typeof prefill[k] === 'string' && prefill[k])
+        .map((k) => [k, prefill[k]]),
+    );
+    setForm((prev) => ({ ...prev, ...known }));
+  }, [passed]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(

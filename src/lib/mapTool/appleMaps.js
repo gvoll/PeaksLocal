@@ -41,12 +41,12 @@ export function sameBusiness(a, b) {
 // location at some spots, so these start wider and try wider again if needed.
 const SPANS = ['0.1,0.1', '0.2,0.2', '0.5,0.5'];
 
-// Within about 25 miles of the spot searched.
-export function isNear(place, spot) {
+// Within about this many miles of the spot.
+export function isNear(place, spot, miles = 25) {
   if (!place) return false;
   const north = (place.latitude - spot.lat) * 69;
   const east = (place.longitude - spot.lng) * 69 * Math.cos((spot.lat * Math.PI) / 180);
-  return Math.hypot(north, east) <= 25;
+  return Math.hypot(north, east) <= miles;
 }
 
 // Apple can ignore the location and answer for wherever the server is. That
@@ -67,7 +67,13 @@ async function searchAround(query, spot) {
 
 // One search per grid location. Returns only this business's position at each,
 // so no Apple listing data is kept.
-export async function appleScan({ keyword, lat, lng, title }) {
+// With a street address, the Apple listing must also sit at the same place, so a
+// sister location with the same name is not counted. Service-area businesses
+// have no fixed pin, so they match on name alone.
+export async function appleScan({ keyword, lat, lng, title, address }) {
+  const pin = address ? { lat, lng } : null;
+  const isOurs = (r) => sameBusiness(r.title, title)
+    && (!pin || !r.gps_coordinates || isNear(r.gps_coordinates, pin, 0.5));
   const coords = gridCoords(lat, lng);
   const ranks = new Array(coords.length).fill(null);
   let failed = 0;
@@ -78,7 +84,7 @@ export async function appleScan({ keyword, lat, lng, title }) {
       const i = next++;
       try {
         const results = await searchAround(keyword, coords[i]);
-        const mine = results.find((r) => sameBusiness(r.title, title));
+        const mine = results.find(isOurs);
         // Cut off at 20 so it reads the same way as the Google map.
         ranks[i] = mine && mine.position <= 20 ? mine.position : null;
       } catch (err) {

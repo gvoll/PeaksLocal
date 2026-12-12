@@ -118,7 +118,7 @@ export default async function handler(req, res) {
 
   const resultUrl = `${siteOrigin(req)}/map/r/${id}`;
   try {
-    const emailId = await sendMapEmail({ to: email, report, firstName: name.split(/\s+/)[0], resultUrl });
+    const emailId = await sendMapEmail({ to: email, report, firstName: name.split(/\s+/)[0], resultUrl, wantsApple: body.wantsApple === true });
     lead['Email sent'] = emailId || 'yes';
   } catch (err) {
     console.error('Map email error:', err.message);

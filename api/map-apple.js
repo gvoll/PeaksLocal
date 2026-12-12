@@ -44,7 +44,7 @@ export default async function handler(req, res) {
     const ipHash = hashIp(ip);
     const deviceOk = await appleAllowedFor(ipHash, ip);
     await appendEvent({ type: 'apple_maps_request', mapId: id, detail: ipHash });
-    const { title, lat, lng } = report.business;
+    const { title, lat, lng, address } = report.business;
     let result = { status: 'noted', reason: 'unavailable' };
     let problem = '';
     try {
@@ -61,7 +61,7 @@ export default async function handler(req, res) {
         // Mark it first so a double click cannot spend the allowance twice.
         await saveResult(`${id}:apple`, { status: 'running', at: new Date().toISOString() });
         await appendEvent({ type: 'apple_maps_scan', mapId: id, detail: ipHash });
-        const { lastError, ...scan } = await appleScan({ keyword: report.keyword, lat, lng, title });
+        const { lastError, ...scan } = await appleScan({ keyword: report.keyword, lat, lng, title, address });
         if (scan.stats.failed <= 5) result = { status: 'done', createdAt: new Date().toISOString(), ...scan };
         else problem = `${scan.stats.failed} of 25 searches failed: ${lastError}`;
       }
