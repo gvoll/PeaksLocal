@@ -23,8 +23,8 @@ const resultStyles = `
   .mr-ctas { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
   .mr-more { margin-top: 18px; border: 1px dashed var(--slate); border-radius: 10px; padding: 16px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--mid); text-align: center; }
   .mr-more button { margin-top: 10px; }
-  .mr-blue-btn { background: #2f6fd0; color: #ffffff; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.92rem; padding: 11px 22px; border: none; border-radius: 6px; cursor: pointer; transition: background 0.15s ease; }
-  .mr-blue-btn:hover { background: #24599f; }
+  .mr-blue-btn { background: var(--navy-soft); color: #ffffff; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.92rem; padding: 11px 22px; border: none; border-radius: 6px; cursor: pointer; transition: background 0.15s ease; }
+  .mr-blue-btn:hover { background: var(--navy-mid); }
   .mr-meta { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; color: var(--mid); margin-top: 18px; line-height: 1.5; }
   .mr-print-row { margin-top: 14px; }
   .mr-print-btn { display: inline-flex; align-items: center; text-decoration: none; background: #ffffff; color: var(--green); font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.88rem; padding: 9px 16px; border: 1.5px solid var(--green); border-radius: 6px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
