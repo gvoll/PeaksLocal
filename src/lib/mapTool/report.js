@@ -56,11 +56,11 @@ function takeaways({ business, found, total, top3, competitors, innerHeavy }) {
   if (found === 0) {
     out.push(`You did not appear in the top 20 at any of the ${total} spots we checked. Customers nearby who search this term are not seeing you.`);
   } else if (top3 >= Math.ceil(total * 0.6)) {
-    out.push(`You hold a top 3 spot in ${top3} of ${total} areas. That is strong local visibility for this search.`);
+    out.push(`You hold a top 3 spot in ${top3} of ${total} locations. That is strong local visibility for this search.`);
   } else if (top3 === 0) {
-    out.push(`You show up in ${found} of ${total} areas, but never in the top 3, where most customers click.`);
+    out.push(`You show up in ${found} of ${total} locations, but never in the top 3, where most customers click.`);
   } else {
-    out.push(`You are in the top 3 in ${top3} of ${total} areas.${innerHeavy ? ' Those are mostly close to your location, and visibility drops off farther out.' : ''}`);
+    if (innerHeavy) out.push('Most of your top 3 locations are close to your business, and visibility drops off farther out.');
   }
 
   const rated = competitors.filter((c) => c.reviews);

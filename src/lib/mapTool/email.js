@@ -6,6 +6,7 @@
 import nodemailer from 'nodemailer';
 import { escapeHtml } from '../emailSafety.js';
 import { TONE_COLORS, TONE_TEXT, toneForRank, labelForRank } from './tones.js';
+import { TOP3_BANDS, GOOGLE_ONLY_NOTE, topThreeSummary } from './summary.js';
 
 const REPLY_TO = 'contact@peakslocal.com';
 // Tagged so GA4 can tell which audit requests started from the map email.
@@ -32,12 +33,27 @@ function gridTable(ranks, stamp = '') {
   return `<table cellpadding="0" cellspacing="0" role="presentation" style="background:#e8eee6;border-radius:8px;padding:6px;margin:0 auto;">${rows.join('')}</table>`;
 }
 
+// Table-based so it holds up in email clients.
+function scaleTable({ band, markerPct }) {
+  const font = 'font:12px/1.4 Helvetica,Arial,sans-serif;color:#1a2b4a;';
+  const marker = markerPct < 50
+    ? `<td width="${markerPct - 2}%"></td><td style="${font}font-weight:700;">&#9660; You</td>`
+    : `<td width="${markerPct + 2}%" align="right" style="${font}font-weight:700;">You &#9660;</td><td></td>`;
+  const widths = TOP3_BANDS.map((b) => Math.round(((b.max - b.min + 1) / 26) * 100));
+  const bars = TOP3_BANDS.map((b, i) => `<td width="${widths[i]}%" height="12" style="background:${b.color};font-size:1px;line-height:12px;border-right:2px solid #ffffff;">&nbsp;</td>`).join('');
+  const ranges = TOP3_BANDS.map((b) => `<td style="${font}color:#4a6080;font-size:11px;padding-top:2px;">${b.min} to ${b.max}</td>`).join('');
+  const legend = (b) => `<td width="50%" style="${font}padding:5px 8px;border:2px solid ${b === band ? b.color : '#ffffff'};border-radius:6px;"><span style="color:${b.color};">&#9632;</span> ${b === band ? `<strong>${b.label}</strong> (yours)` : b.label}</td>`;
+  const t = 'width="100%" cellpadding="0" cellspacing="0" role="presentation"';
+  return `<table ${t}><tr>${marker}</tr></table><table ${t}><tr>${bars}</tr><tr>${ranges}</tr></table><table ${t} style="margin-top:10px;"><tr>${legend(TOP3_BANDS[0])}${legend(TOP3_BANDS[1])}</tr><tr>${legend(TOP3_BANDS[2])}${legend(TOP3_BANDS[3])}</tr></table>`;
+}
+
 export function mapEmail({ report, firstName, resultUrl }) {
   const b = report.business;
   const s = report.stats;
   const subject = `Your Local SEO Visibility Map for ${b.title}`;
   const hi = firstName ? `Hi ${escapeHtml(firstName)},` : 'Hi,';
-  const takeaways = (report.takeaways || []).slice(0, 2);
+  const summary = topThreeSummary(report);
+  const takeaways = summary.takeaways.slice(0, 2);
   const preheader = `You appear at ${s.found} of ${s.total} spots, ${s.top3} in the top 3. See what that means.`;
   const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="margin:0;padding:0;background:#f4f6f8;font-family:Helvetica,Arial,sans-serif;">
@@ -51,7 +67,7 @@ export function mapEmail({ report, firstName, resultUrl }) {
 </td></tr>
 <tr><td style="padding:0 32px;">${gridTable(report.ranks, new Date(report.createdAt).toLocaleDateString('en-US', { timeZone: 'America/Denver', dateStyle: 'medium' }))}
 <p style="margin:14px 0 4px;color:#1a2b4a;font:600 11px Helvetica,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;">How to read your map</p>
-<ul style="margin:0;padding-left:18px;color:#4a6080;font:13px/1.5 Helvetica,Arial,sans-serif;"><li>Each dot is one spot around your business.</li><li>The number is your position there (1 is best).</li><li>Gray means not in the top 20.</li></ul></td></tr>
+<ul style="margin:0;padding-left:18px;color:#4a6080;font:13px/1.5 Helvetica,Arial,sans-serif;"><li>Each dot is one spot around your business.</li><li>The number is your position there (1 is best).</li><li>Gray means not in the top 20.</li></ul><p style="margin:10px 0 0;color:#4a6080;font:italic 12px/1.5 Helvetica,Arial,sans-serif;">${GOOGLE_ONLY_NOTE}</p></td></tr>
 <tr><td style="padding:20px 32px 0;">
 <table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr>
 <td align="center" style="background:#f0f2f5;border-radius:8px;padding:12px;"><div style="font-size:22px;font-weight:700;color:#0f2440;">${s.found} of ${s.total}</div><div style="font-size:12px;color:#4a6080;">spots where you appear</div></td>
@@ -60,7 +76,11 @@ export function mapEmail({ report, firstName, resultUrl }) {
 <td style="width:8px;"></td>
 <td align="center" style="background:#f0f2f5;border-radius:8px;padding:12px;"><div style="font-size:22px;font-weight:700;color:#0f2440;">${s.avg ?? 'n/a'}</div><div style="font-size:12px;color:#4a6080;">average position</div></td>
 </tr></table></td></tr>
-${takeaways.length ? `<tr><td style="padding:20px 32px 0;"><div style="border-left:4px solid #1e6b3c;background:#f0f7f2;padding:12px 16px;color:#0d1f35;font-size:14px;line-height:1.55;"><strong>What this means</strong>${takeaways.map((t) => `<p style="margin:6px 0 0;">${escapeHtml(t)}</p>`).join('')}</div></td></tr>` : ''}
+<tr><td style="padding:22px 32px 0;color:#0d1f35;font-size:15px;line-height:1.55;">
+<p style="margin:0 0 6px;font-weight:700;">${summary.sentence}</p>
+<p style="margin:0 0 12px;color:#4a6080;font-size:13px;">${summary.coverage}</p>
+${scaleTable(summary)}</td></tr>
+${takeaways.length ? `<tr><td style="padding:16px 32px 0;"><div style="border-left:4px solid #1e6b3c;background:#f0f7f2;padding:12px 16px;color:#0d1f35;font-size:14px;line-height:1.55;"><strong>What this means</strong>${takeaways.map((t) => `<p style="margin:6px 0 0;">${escapeHtml(t)}</p>`).join('')}</div></td></tr>` : ''}
 <tr><td style="padding:24px 32px 8px;" align="center">
 <a href="${escapeHtml(resultUrl)}" style="display:inline-block;background:#1e6b3c;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:13px 26px;border-radius:6px;">See your full map and competitors</a>
 </td></tr>
@@ -84,6 +104,10 @@ Your Local SEO Visibility Map for ${b.title} ("${report.keyword}"):
 - Top 3 spots: ${s.top3}
 - Average position: ${s.avg ?? 'n/a'}
 
+
+${summary.sentence} ${summary.coverage}
+Your status: ${summary.band.label}
+${GOOGLE_ONLY_NOTE}
 ${takeaways.length ? `\nWhat this means:\n${takeaways.map((t) => `- ${t}`).join('\n')}\n` : ''}
 See your full map and competitors: ${resultUrl}
 

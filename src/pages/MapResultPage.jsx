@@ -6,6 +6,7 @@ import SEO from '../components/SEO.jsx';
 import SampleVisibilityMap from '../components/SampleVisibilityMap.jsx';
 import { mapStyles } from './MapPage.jsx';
 import { trackEvent } from '../lib/analytics.js';
+import { TOP3_BANDS, GOOGLE_ONLY_NOTE, topThreeSummary } from '../lib/mapTool/summary.js';
 
 const resultStyles = `
   .mr-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 20px; }
@@ -27,6 +28,16 @@ const resultStyles = `
   .mr-print-btn { display: inline-flex; align-items: center; background: #ffffff; color: var(--green); font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.88rem; padding: 9px 16px; border: 1.5px solid var(--green); border-radius: 6px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
   .mr-print-btn:hover { background: var(--green); color: #ffffff; }
   .mr-watermark, .mr-print-foot { display: none; }
+  .mr-sum { font-family: 'DM Sans', sans-serif; color: var(--ink); margin: 0 0 20px; break-inside: avoid; }
+  .mr-sum-h { font-weight: 700; margin: 0 0 4px; line-height: 1.5; }
+  .mr-sum-sub { font-size: 0.85rem; color: var(--mid); margin: 0 0 12px; }
+  .mr-you { position: relative; height: 18px; font-size: 0.75rem; font-weight: 700; }
+  .mr-you span { position: absolute; transform: translateX(-6px); white-space: nowrap; }
+  .mr-bar { display: flex; gap: 2px; }
+  .mr-bar div { min-width: 0; font-size: 0.7rem; color: var(--mid); }
+  .mr-bar i { display: block; height: 12px; margin-bottom: 3px; }
+  .mr-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; font-size: 0.8rem; }
+  .mr-legend div { padding: 5px 8px; border: 1.5px solid transparent; border-radius: 6px; }
   @media print {
     @page { margin: 14mm; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -81,6 +92,7 @@ export default function MapResultPage() {
 
   const b = report?.business;
   const s = report?.stats;
+  const summary = report ? topThreeSummary(report) : null;
   const taken = report ? new Date(report.createdAt).toLocaleString('en-US', { timeZone: 'America/Denver', dateStyle: 'medium', timeStyle: 'short' }) : '';
 
   return (
@@ -120,10 +132,28 @@ export default function MapResultPage() {
                       <div className="mr-stat"><b>{s.avg ?? 'n/a'}</b><span>average position</span></div>
                     </div>
 
-                    {report.takeaways?.length > 0 && (
+                    <div className="mr-sum">
+                      <p className="mr-sum-h">{summary.sentence}</p>
+                      <p className="mr-sum-sub">{summary.coverage}</p>
+                      <div className="mr-you"><span style={{ left: `${summary.markerPct}%` }}>&#9660; You</span></div>
+                      <div className="mr-bar">
+                        {TOP3_BANDS.map((band) => (
+                          <div key={band.label} style={{ flex: `${band.max - band.min + 1} 1 0` }}><i style={{ background: band.color }} />{band.min} to {band.max}</div>
+                        ))}
+                      </div>
+                      <div className="mr-legend">
+                        {TOP3_BANDS.map((band) => (
+                          <div key={band.label} style={band === summary.band ? { borderColor: band.color, fontWeight: 700 } : undefined}>
+                            <span style={{ color: band.color }} aria-hidden="true">&#9632;</span> {band.label}{band === summary.band && ' (yours)'}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {summary.takeaways.length > 0 && (
                       <>
                         <h2 className="mr-h2">What this means</h2>
-                        <ul className="mr-list">{report.takeaways.map((t) => <li key={t}>{t}</li>)}</ul>
+                        <ul className="mr-list">{summary.takeaways.map((t) => <li key={t}>{t}</li>)}</ul>
                       </>
                     )}
 
@@ -182,6 +212,7 @@ export default function MapResultPage() {
                         <li>The number is where you rank there (1 is best).</li>
                         <li>Gray means not in the top 20.</li>
                       </ul>
+                      <p style={{ marginTop: 10, fontStyle: 'italic', fontSize: '0.8rem', lineHeight: 1.5 }}>{GOOGLE_ONLY_NOTE}</p>
                     </div>
                   </div>
                 </div>
