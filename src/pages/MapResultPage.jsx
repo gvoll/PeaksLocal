@@ -26,7 +26,7 @@ const resultStyles = `
   .mr-more button { margin-top: 10px; }
   .mr-meta { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; color: var(--mid); margin-top: 18px; line-height: 1.5; }
   .mr-print-row { margin-top: 14px; }
-  .mr-print-btn { display: inline-flex; align-items: center; background: #ffffff; color: var(--green); font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.88rem; padding: 9px 16px; border: 1.5px solid var(--green); border-radius: 6px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
+  .mr-print-btn { display: inline-flex; align-items: center; text-decoration: none; background: #ffffff; color: var(--green); font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.88rem; padding: 9px 16px; border: 1.5px solid var(--green); border-radius: 6px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
   .mr-print-btn:hover { background: var(--green); color: #ffffff; }
   .mr-watermark, .mr-print-foot { display: none; }
   .mr-apple { margin-top: 16px; font-family: 'DM Sans', sans-serif; text-align: center; }
@@ -203,7 +203,7 @@ export default function MapResultPage() {
                       <Link to="/audit" className="btn-primary" style={{ justifyContent: 'center' }} onClick={() => trackEvent('map_audit_click')}>
                         Get your free full audit
                       </Link>
-                      <Link to="/contact" className="btn-ghost" style={{ justifyContent: 'center' }} onClick={() => trackEvent('map_call_click')}>
+                      <Link to="/contact" className="mr-print-btn" style={{ justifyContent: 'center' }} onClick={() => trackEvent('map_call_click')}>
                         Talk with us about these results
                       </Link>
                     </div>
@@ -214,7 +214,7 @@ export default function MapResultPage() {
                       ) : (
                         <>
                           Want maps for more search terms or locations, or to track this one monthly?
-                          <div><button type="button" className="btn-ghost" onClick={wantMore}>I want more maps</button></div>
+                          <div><button type="button" className="mr-print-btn" onClick={wantMore}>I want more maps</button></div>
                         </>
                       )}
                     </div>

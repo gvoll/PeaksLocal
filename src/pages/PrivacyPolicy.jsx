@@ -33,7 +33,7 @@ const sections = [
     content: [
       'PeaksLocal does not sell, rent, or trade your personal information to third parties.',
       'We may share limited information with trusted service providers who assist us in operating our website or conducting our business (such as email delivery services and the spreadsheet service we use to keep a log of audit requests). These providers are contractually obligated to keep your information confidential and may only use it to provide services to PeaksLocal.',
-      'Our website is hosted by Vercel, and we keep lead and map records in a Google Sheets file in our Google Workspace account. To build a Visibility Map we send only the business name, city and search term (never your name, email address or phone number) to our local ranking data provider, DataForSEO. We email your map through Resend. We use Cloudflare Turnstile to tell people from automated bots; Cloudflare may process technical signals from your browser for that purpose.',
+      'Our website is hosted by Vercel, and we keep lead and map records in a Google Sheets file in our Google Workspace account. To build a Visibility Map we send only the business name, city and search term (never your name, email address or phone number) to our local ranking data provider, DataForSEO. If you ask for your Apple Maps view, we record that request and may send the search term and map locations around your business (never your name, email address or phone number) to SerpApi, a search data provider, to check Apple Maps. We email your map through Resend. We use Cloudflare Turnstile to tell people from automated bots; Cloudflare may process technical signals from your browser for that purpose.',
       'We may disclose your information if required by law, court order, or governmental authority.',
     ],
   },
@@ -122,7 +122,7 @@ export default function PrivacyPolicy() {
               fontSize: '0.85rem',
               color: 'var(--slate)',
             }}>
-              Last updated: December 11, 2026
+              Last updated: December 12, 2026
             </p>
           </div>
         </div>
