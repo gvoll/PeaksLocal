@@ -7,7 +7,6 @@ import SampleVisibilityMap from '../components/SampleVisibilityMap.jsx';
 import { mapStyles, Turnstile } from './MapPage.jsx';
 import { trackEvent } from '../lib/analytics.js';
 import { TOP3_BANDS, GOOGLE_ONLY_NOTE, topThreeSummary } from '../lib/mapTool/summary.js';
-import { TONE_COLORS, TONE_TEXT, toneForRank, labelForRank } from '../lib/mapTool/tones.js';
 
 const resultStyles = `
   .mr-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 20px; }
@@ -30,9 +29,7 @@ const resultStyles = `
   .mr-print-btn:hover { background: var(--green); color: #ffffff; }
   .mr-watermark, .mr-print-foot { display: none; }
   .mr-apple { margin-top: 16px; font-family: 'DM Sans', sans-serif; text-align: center; }
-  .mr-apple p { font-size: 0.85rem; color: var(--mid); line-height: 1.5; margin: 8px 0 0; }
-  .mr-apple-grid { display: grid; grid-template-columns: repeat(5, 38px); gap: 8px; justify-content: center; margin-top: 12px; }
-  .mr-apple-grid span { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.8rem; }
+  .mr-apple > p { font-size: 0.85rem; color: var(--mid); line-height: 1.5; margin: 8px 0 0; }
   .mr-sum { font-family: 'DM Sans', sans-serif; color: var(--ink); margin: 0 0 20px; break-inside: avoid; }
   .mr-sum-h { font-weight: 700; margin: 0 0 4px; line-height: 1.5; }
   .mr-sum-sub { font-size: 0.85rem; color: var(--mid); margin: 0 0 12px; }
@@ -238,9 +235,10 @@ export default function MapResultPage() {
                   <div>
                     <SampleVisibilityMap
                       ranks={report.ranks}
+                      platform="Google Maps"
                       aiPanel="locked"
-                      ariaLabel={`Local SEO Visibility Map for ${b.title}: found at ${s.found} of 25 spots, top 3 at ${s.top3}`}
-                      footnote={`PeaksLocal · peakslocal.com/map · Snapshot ${taken} MT · Spots about 1.2 miles apart`}
+                      ariaLabel={`Google Maps visibility map for ${b.title}: found at ${s.found} of 25 spots, top 3 at ${s.top3}`}
+                      footnote={`PeaksLocal · peakslocal.com/map · Google Maps snapshot ${taken} MT · Spots about 1.2 miles apart`}
                       onAuditClick={() => trackEvent('map_audit_click', { from: 'ai_panel' })}
                     />
                     <div className="map-explain">
@@ -250,20 +248,24 @@ export default function MapResultPage() {
                         <li>The number is where you rank there (1 is best).</li>
                         <li>Gray means not in the top 20.</li>
                       </ul>
-                      <p style={{ marginTop: 10, fontStyle: 'italic', fontSize: '0.8rem', lineHeight: 1.5 }}>{GOOGLE_ONLY_NOTE}</p>
+                      <p style={{ marginTop: 10, fontStyle: 'italic', fontSize: '0.8rem', lineHeight: 1.5 }}>
+                        {apple?.status === 'done'
+                          ? 'The first map is Google Maps and the second is Apple Maps. Bing ranks businesses its own way, and our FREE Full Audit reviews your listings there.'
+                          : GOOGLE_ONLY_NOTE}
+                      </p>
                     </div>
 
                     {apple?.status === 'done' ? (
-                      <div className="map-card mr-apple">
-                        <h2 className="mr-h2" style={{ marginTop: 0 }}>Your Apple Maps view</h2>
-                        <div className="mr-apple-grid" role="img" aria-label={`Apple Maps: found at ${apple.stats.found} of 25 locations, top 3 at ${apple.stats.top3}`}>
-                          {apple.ranks.map((rank, i) => {
-                            const tone = toneForRank(rank);
-                            return <span key={i} style={{ background: TONE_COLORS[tone], color: TONE_TEXT[tone] || '#fff' }}>{labelForRank(rank)}</span>;
-                          })}
-                        </div>
-                        <p>You appear at {apple.stats.found} of 25 locations, and in the top 3 at {apple.stats.top3 || 'none'}. Same search, same 25 locations as your Google map.</p>
-                        <p>PeaksLocal · peakslocal.com/map · Apple Maps snapshot {new Date(apple.createdAt).toLocaleDateString('en-US', { timeZone: 'America/Denver', dateStyle: 'medium' })}</p>
+                      <div className="mr-apple">
+                        <SampleVisibilityMap
+                          ranks={apple.ranks}
+                          platform="Apple Maps"
+                          aiPanel="stats"
+                          stats={{ found: apple.stats.found, total: 25, top3: apple.stats.top3 }}
+                          ariaLabel={`Apple Maps visibility map: found at ${apple.stats.found} of 25 locations, top 3 at ${apple.stats.top3}`}
+                          footnote={`PeaksLocal · peakslocal.com/map · Apple Maps snapshot ${new Date(apple.createdAt).toLocaleDateString('en-US', { timeZone: 'America/Denver', dateStyle: 'medium' })} · Spots about 1.2 miles apart`}
+                        />
+                        <p>Same search, same 25 locations as your Google Maps results.</p>
                       </div>
                     ) : (
                       <div className="mr-apple mr-apple-ask">

@@ -23,6 +23,7 @@ const styles = `
   .svm-head { background: var(--navy); color: var(--white); padding: 12px 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
   .svm-brand { font-weight: 500; font-size: 0.9rem; }
   .svm-title { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); text-align: right; }
+  .svm-platform { background: #eef6f0; border-bottom: 1px solid var(--rule); padding: 8px 16px; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.35rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--navy); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .svm-body { display: flex; gap: 12px; padding: 14px 16px 10px; align-items: stretch; }
   .svm-map { position: relative; flex: 0 0 58%; aspect-ratio: 1 / 1; border-radius: 6px; overflow: hidden; background: #e8eee6; }
   .svm-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -55,7 +56,7 @@ const styles = `
 // With no props this renders the homepage sample. With ranks (25 numbers or
 // null, row by row) it renders a real map from the free map tool, and
 // aiPanel="locked" turns the AI snapshot into the full-audit hook.
-export default function SampleVisibilityMap({ ranks, aiPanel = 'sample', ariaLabel, footnote, onAuditClick }) {
+export default function SampleVisibilityMap({ ranks, aiPanel = 'sample', ariaLabel, footnote, onAuditClick, platform, stats }) {
   const cells = ranks ? ranks.map((r) => [toneForRank(r), labelForRank(r)]) : dots;
   return (
     <figure style={{ margin: 0 }}>
@@ -65,6 +66,7 @@ export default function SampleVisibilityMap({ ranks, aiPanel = 'sample', ariaLab
           <span className="svm-brand">PeaksLocal</span>
           <span className="svm-title">Local SEO Visibility Map</span>
         </div>
+        {platform && <div className="svm-platform">{platform}</div>}
         <div className="svm-body">
           <div className="svm-map">
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -82,7 +84,15 @@ export default function SampleVisibilityMap({ ranks, aiPanel = 'sample', ariaLab
               ))}
             </div>
           </div>
-          {aiPanel === 'locked' ? (
+          {aiPanel === 'stats' ? (
+            <div className="svm-ai">
+              <span className="svm-ai-k">{platform}</span>
+              <div className="svm-ai-n">{stats.found}<small> of {stats.total}</small></div>
+              <div className="svm-ai-t">locations where you appear</div>
+              <div className="svm-ai-n">{stats.top3}</div>
+              <div className="svm-ai-t">in the top 3</div>
+            </div>
+          ) : aiPanel === 'locked' ? (
             <div className="svm-ai locked">
               <span className="svm-ai-k">AI SNAPSHOT</span>
               <div className="svm-lock" aria-hidden="true">&#128274;</div>
