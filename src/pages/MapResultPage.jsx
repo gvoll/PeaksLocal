@@ -201,7 +201,7 @@ export default function MapResultPage() {
                       <div className="mr-legend">
                         {TOP3_BANDS.map((band) => (
                           <div key={band.label} style={band === summary.band ? { borderColor: band.color, fontWeight: 700 } : undefined}>
-                            <span style={{ color: band.color }} aria-hidden="true">&#9632;</span> {band.label}{band === summary.band && ' (yours)'}
+                            <span style={{ color: band.color }} aria-hidden="true">&#9632;</span> {band.label}
                           </div>
                         ))}
                       </div>
