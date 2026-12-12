@@ -333,7 +333,7 @@ export default function MapPage() {
               </div>
 
               <div>
-                <SampleVisibilityMap aiPanel="locked" footnote={SAMPLE_NOTE} />
+                <SampleVisibilityMap aiPanel="locked" footnote={SAMPLE_NOTE} markSample ariaLabel="Sample map for a fictional business, not your results" />
                 <div className="map-explain">
                   <p className="map-explain-h">How to read your map</p>
                   <ul>

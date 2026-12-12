@@ -24,6 +24,8 @@ const styles = `
   .svm-brand { font-weight: 500; font-size: 0.9rem; }
   .svm-title { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); text-align: right; }
   .svm-platform { background: #eef6f0; border-bottom: 1px solid var(--rule); padding: 8px 16px; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.35rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--navy); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .svm-sample-tag { background: #ffd35c; color: var(--navy); border-radius: 4px; padding: 3px 10px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.15rem; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+  .svm-watermark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transform: rotate(-35deg); pointer-events: none; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(2.8rem, 15vw, 4.6rem); letter-spacing: 0.12em; color: rgba(15,36,64,0.34); text-shadow: 0 0 6px rgba(255,255,255,0.9); }
   .svm-body { display: flex; gap: 12px; padding: 14px 16px 10px; align-items: stretch; }
   .svm-map { position: relative; flex: 0 0 58%; aspect-ratio: 1 / 1; border-radius: 6px; overflow: hidden; background: #e8eee6; }
   .svm-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -56,7 +58,7 @@ const styles = `
 // With no props this renders the homepage sample. With ranks (25 numbers or
 // null, row by row) it renders a real map from the free map tool, and
 // aiPanel="locked" turns the AI snapshot into the full-audit hook.
-export default function SampleVisibilityMap({ ranks, aiPanel = 'sample', ariaLabel, footnote, onAuditClick, platform, stats }) {
+export default function SampleVisibilityMap({ ranks, aiPanel = 'sample', ariaLabel, footnote, onAuditClick, platform, stats, markSample = false }) {
   const cells = ranks ? ranks.map((r) => [toneForRank(r), labelForRank(r)]) : dots;
   return (
     <figure style={{ margin: 0 }}>
@@ -64,7 +66,9 @@ export default function SampleVisibilityMap({ ranks, aiPanel = 'sample', ariaLab
       <div className="svm-card" role="img" aria-label={ariaLabel || 'Sample Local SEO Visibility Map for a fictional business: a five by five grid showing where it ranks in local search, and how often AI answers named it'}>
         <div className="svm-head">
           <span className="svm-brand">PeaksLocal</span>
-          <span className="svm-title">Local SEO Visibility Map</span>
+          {markSample
+            ? <span className="svm-sample-tag">Sample Map</span>
+            : <span className="svm-title">Local SEO Visibility Map</span>}
         </div>
         {platform && <div className="svm-platform">{platform}</div>}
         <div className="svm-body">
@@ -83,6 +87,7 @@ export default function SampleVisibilityMap({ ranks, aiPanel = 'sample', ariaLab
                 <span key={i} className={`svm-dot ${tone}`}>{label}</span>
               ))}
             </div>
+            {markSample && <div className="svm-watermark" aria-hidden="true">SAMPLE</div>}
           </div>
           {aiPanel === 'stats' ? (
             <div className="svm-ai">
