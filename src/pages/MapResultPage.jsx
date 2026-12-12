@@ -284,7 +284,7 @@ export default function MapResultPage() {
                           ariaLabel={`Apple Maps visibility map: found at ${apple.stats.found} of 25 locations, top 3 at ${apple.stats.top3}`}
                           footnote={`PeaksLocal · peakslocal.com/map · Apple Maps snapshot ${new Date(apple.createdAt).toLocaleDateString('en-US', { timeZone: 'America/Denver', dateStyle: 'medium' })} · Spots about 1.2 miles apart`}
                         />
-                        <p>Same search, same 25 locations as your Google Maps results.</p>
+                        <p>Same search and same 25 locations as your Google map. The two can differ because Google and Apple rank businesses their own way. Read each as a snapshot of how you show up there today.</p>
                       </div>
                     ) : (
                       <div className="mr-apple mr-apple-ask" id="apple-view">

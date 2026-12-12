@@ -294,7 +294,7 @@ export default function MapPage() {
                       </div>
                       <label className="map-check map-apple-opt">
                         <input type="checkbox" checked={wantsApple} onChange={(e) => setWantsApple(e.target.checked)} />
-                        <span><strong>Also show my Apple Maps view (free)</strong>See the same 25 locations on Apple Maps, on your results page. It takes up to a minute more.</span>
+                        <span><strong>Also show my Apple Maps view (free)</strong>Google and Apple rank businesses their own way, so don&rsquo;t expect the two maps to match. Together they show how you appear today to customers using either one. Adds up to a minute.</span>
                       </label>
                       <div>
                         <label className="map-label" htmlFor="map-cname">Your name</label>
