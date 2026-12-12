@@ -6,7 +6,7 @@ import SEO from '../components/SEO.jsx';
 import SampleVisibilityMap from '../components/SampleVisibilityMap.jsx';
 import { mapStyles, Turnstile } from './MapPage.jsx';
 import { trackEvent } from '../lib/analytics.js';
-import { TOP3_BANDS, GOOGLE_ONLY_NOTE, topThreeSummary } from '../lib/mapTool/summary.js';
+import { TOP3_BANDS, topThreeSummary } from '../lib/mapTool/summary.js';
 
 const resultStyles = `
   .mr-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 20px; }
@@ -20,7 +20,8 @@ const resultStyles = `
   .mr-table th { text-align: left; font-weight: 500; color: var(--slate); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 6px 8px; border-bottom: 1px solid var(--rule); }
   .mr-table td { padding: 9px 8px; border-bottom: 1px solid var(--rule); color: var(--ink); }
   .mr-table tr.you td { background: var(--green-pale); font-weight: 600; }
-  .mr-ctas { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+  .mr-next { margin-top: 24px; padding-left: 18px; list-style: disc; }
+  .mr-ctas { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
   .mr-more { margin-top: 18px; border: 1px dashed var(--slate); border-radius: 10px; padding: 16px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--mid); text-align: center; }
   .mr-more button { margin-top: 10px; }
   .mr-blue-btn { background: var(--navy-soft); color: #ffffff; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.92rem; padding: 11px 22px; border: none; border-radius: 6px; cursor: pointer; transition: background 0.15s ease; }
@@ -32,6 +33,7 @@ const resultStyles = `
   .mr-watermark, .mr-print-foot { display: none; }
   .mr-apple { scroll-margin-top: 90px; margin-top: 16px; font-family: 'DM Sans', sans-serif; text-align: center; }
   .mr-apple-points { display: table; margin: 10px auto 0; padding-left: 18px; list-style: disc; text-align: left; font-size: 0.85rem; color: var(--mid); line-height: 1.6; }
+  .mr-apple-wait { border: 1px dashed var(--slate); border-radius: 10px; }
   .mr-apple > p { font-size: 0.85rem; color: var(--mid); line-height: 1.5; margin: 8px 0 0; }
   .mr-sum { font-family: 'DM Sans', sans-serif; color: var(--ink); margin: 0 0 20px; break-inside: avoid; }
   .mr-sum-h { font-weight: 700; margin: 0 0 4px; line-height: 1.5; }
@@ -181,7 +183,7 @@ export default function MapResultPage() {
                   <p className="map-lede">Searching <strong>"{report.keyword}"</strong> from 25 spots around {b.address || 'your Google Maps pin (Service-Area Business, so no public address)'}</p>
                   {askedForApple && (
                     <p className="map-lede mr-apple-note" role="status">
-                      {apple?.status === 'done' ? 'Your Apple Maps view is ready. ' : apple || appleError ? 'Your Apple Maps view did not load. ' : 'Your Apple Maps view is loading. '}
+                      {apple?.status === 'done' ? 'Your Apple Maps view is ready. ' : apple || appleError ? 'Your Apple Maps view did not load. ' : 'Your Apple Maps view is being generated. '}
                       <button type="button" className="map-link" onClick={() => document.getElementById('apple-view')?.scrollIntoView({ behavior: 'smooth' })}>See it below</button>
                     </p>
                   )}
@@ -241,9 +243,25 @@ export default function MapResultPage() {
                       </>
                     )}
 
+                    <ul className="mr-list mr-next">
+                      {apple?.status === 'done' ? (
+                        <>
+                          <li>These maps cover Google Maps and Apple Maps</li>
+                          <li>Bing ranks businesses its own way</li>
+                          <li>Our FREE Full Audit reviews your Bing listing</li>
+                        </>
+                      ) : (
+                        <>
+                          <li>This map covers Google Maps only</li>
+                          <li>Apple Maps and Bing rank businesses their own way</li>
+                          <li>Our FREE Full Audit reviews your listings there</li>
+                        </>
+                      )}
+                    </ul>
+
                     <div className="mr-ctas">
                       <Link to="/audit" className="btn-primary" style={{ justifyContent: 'center' }} onClick={() => trackEvent('map_audit_click')}>
-                        Get your free full audit
+                        Get Your FREE Full Audit
                       </Link>
                       <Link to="/contact" className="mr-print-btn" style={{ justifyContent: 'center' }} onClick={() => trackEvent('map_call_click')}>
                         Talk with us about these results
@@ -282,11 +300,6 @@ export default function MapResultPage() {
                         <li>The number is where you rank there (1 is best).</li>
                         <li>Gray means not in the top 20.</li>
                       </ul>
-                      <p style={{ marginTop: 10, fontStyle: 'italic', fontSize: '0.8rem', lineHeight: 1.5 }}>
-                        {apple?.status === 'done'
-                          ? 'The first map is Google Maps and the second is Apple Maps. Bing ranks businesses its own way, and our FREE Full Audit reviews your listings there.'
-                          : GOOGLE_ONLY_NOTE}
-                      </p>
                     </div>
 
                     {apple?.status === 'done' ? (
@@ -315,10 +328,15 @@ export default function MapResultPage() {
                           </p>
                         ) : (
                           <>
-                            <button type="button" className="mr-print-btn" disabled={appleBusy} onClick={wantApple}>
-                              {appleBusy ? 'Checking Apple Maps...' : 'Also want your Apple Maps view?'}
-                            </button>
-                            {appleBusy && <p>This takes a few seconds.</p>}
+                            {appleBusy || (askedForApple && !appleError) ? (
+                              <div className="map-wait mr-apple-wait" role="status">
+                                <div className="map-spinner" aria-hidden="true" />
+                                <strong>Your Apple Maps view is being generated</strong>
+                                It will appear here in a few seconds.
+                              </div>
+                            ) : (
+                              <button type="button" className="mr-print-btn" onClick={wantApple}>Also want your Apple Maps view?</button>
+                            )}
                             {appleError && <p>{appleError}</p>}
                             <Turnstile key={appleTry} onToken={setAppleToken} />
                           </>
