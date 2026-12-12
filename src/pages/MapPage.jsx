@@ -295,9 +295,9 @@ export default function MapPage() {
                       </div>
                       <label className="map-check map-apple-opt">
                         <input type="checkbox" checked={wantsApple} onChange={(e) => setWantsApple(e.target.checked)} />
-                        <span><strong>Also show my Apple Maps view (free)</strong><span className="map-bul">Google and Apple rank differently, so your maps may not match</span>
-                          <span className="map-bul">See where you stand on each today</span>
-                          <span className="map-bul">Adds up to a minute</span></span>
+                        <span><strong>Also show my Apple Maps view (free)</strong><span className="map-bul">iPhone and Siri default to Apple Maps</span>
+                          <span className="map-bul">See how it compares with Google</span>
+                          <span className="map-bul">Adds only a few seconds</span></span>
                       </label>
                       <div>
                         <label className="map-label" htmlFor="map-cname">Your name</label>

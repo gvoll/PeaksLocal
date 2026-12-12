@@ -300,7 +300,7 @@ export default function MapResultPage() {
                             <button type="button" className="mr-print-btn" disabled={appleBusy} onClick={wantApple}>
                               {appleBusy ? 'Checking Apple Maps...' : 'Also want your Apple Maps view?'}
                             </button>
-                            {appleBusy && <p>This takes up to a minute.</p>}
+                            {appleBusy && <p>This takes a few seconds.</p>}
                             {appleError && <p>{appleError}</p>}
                             <Turnstile key={appleTry} onToken={setAppleToken} />
                           </>
