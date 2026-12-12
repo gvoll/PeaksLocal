@@ -5,12 +5,15 @@ import { gridCoords } from './dataforseo.js';
 
 const API = 'https://serpapi.com';
 
+// Tolerate a key pasted with spaces, quotes or its variable name.
+const apiKey = () => String(process.env.SERPAPI_KEY || '').trim().replace(/^SERPAPI_KEY=/, '').replace(/^["']+|["']+$/g, '');
+
 export function appleEnabled() {
-  return process.env.APPLE_MAPS_ENABLED === '1' && Boolean(process.env.SERPAPI_KEY);
+  return String(process.env.APPLE_MAPS_ENABLED || '').trim() === '1' && Boolean(apiKey());
 }
 
 async function get(path, params) {
-  const url = `${API}/${path}?${new URLSearchParams({ ...params, api_key: process.env.SERPAPI_KEY })}`;
+  const url = `${API}/${path}?${new URLSearchParams({ ...params, api_key: apiKey() })}`;
   const res = await fetch(url, { signal: AbortSignal.timeout(20_000) });
   const data = await res.json().catch(() => ({}));
   // Never include the URL in errors: it carries the key.
@@ -40,6 +43,7 @@ export async function appleScan({ keyword, lat, lng, title }) {
   const coords = gridCoords(lat, lng);
   const ranks = new Array(coords.length).fill(null);
   let failed = 0;
+  let lastError = '';
   let next = 0;
   async function worker() {
     while (next < coords.length) {
@@ -54,11 +58,12 @@ export async function appleScan({ keyword, lat, lng, title }) {
         ranks[i] = mine && mine.position <= 20 ? mine.position : null;
       } catch (err) {
         failed += 1;
+        lastError = err.message;
         console.error('Apple scan point error:', err.message);
       }
     }
   }
   await Promise.all(Array.from({ length: 5 }, worker));
   const found = ranks.filter(Boolean);
-  return { ranks, stats: { found: found.length, total: ranks.length, top3: found.filter((r) => r <= 3).length, failed } };
+  return { ranks, lastError, stats: { found: found.length, total: ranks.length, top3: found.filter((r) => r <= 3).length, failed } };
 }

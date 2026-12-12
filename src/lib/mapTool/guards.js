@@ -106,7 +106,7 @@ export async function checkScanAllowed({ email, cid, ipHash, ip = '' }) {
 export async function appleAllowedFor(ipHash, ip = '') {
   if (isAllowlistedIp(ip)) return true;
   const today = denverDay();
-  const used = (await listEvents()).filter((e) => e.type === 'apple_maps_request' && e.detail === ipHash && e.ts && denverDay(new Date(e.ts)) === today).length;
+  const used = (await listEvents()).filter((e) => e.type === 'apple_maps_scan' && e.detail === ipHash && e.ts && denverDay(new Date(e.ts)) === today).length;
   return used < IP_APPLE_PER_DAY;
 }
 
