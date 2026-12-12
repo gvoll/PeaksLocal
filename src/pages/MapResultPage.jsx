@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import Nav from '../components/Nav.jsx';
 import Footer from '../components/Footer.jsx';
 import SEO from '../components/SEO.jsx';
@@ -28,7 +28,7 @@ const resultStyles = `
   .mr-print-btn { display: inline-flex; align-items: center; text-decoration: none; background: #ffffff; color: var(--green); font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.88rem; padding: 9px 16px; border: 1.5px solid var(--green); border-radius: 6px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
   .mr-print-btn:hover { background: var(--green); color: #ffffff; }
   .mr-watermark, .mr-print-foot { display: none; }
-  .mr-apple { margin-top: 16px; font-family: 'DM Sans', sans-serif; text-align: center; }
+  .mr-apple { scroll-margin-top: 90px; margin-top: 16px; font-family: 'DM Sans', sans-serif; text-align: center; }
   .mr-apple > p { font-size: 0.85rem; color: var(--mid); line-height: 1.5; margin: 8px 0 0; }
   .mr-sum { font-family: 'DM Sans', sans-serif; color: var(--ink); margin: 0 0 20px; break-inside: avoid; }
   .mr-sum-h { font-weight: 700; margin: 0 0 4px; line-height: 1.5; }
@@ -43,7 +43,7 @@ const resultStyles = `
   @media print {
     @page { margin: 14mm; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    nav, footer, aside, .pl-hb, .mr-ctas, .mr-more, .mr-apple-ask, .mr-print-row, .svm-ai-cta { display: none !important; }
+    nav, footer, aside, .pl-hb, .mr-apple-note, .mr-ctas, .mr-more, .mr-apple-ask, .mr-print-row, .svm-ai-cta { display: none !important; }
     main { padding-top: 0 !important; padding-bottom: 40px; }
     body { background: #ffffff !important; }
     .map-wrap { padding: 0 !important; }
@@ -70,6 +70,10 @@ export default function MapResultPage() {
   const [appleError, setAppleError] = useState('');
   const [appleToken, setAppleToken] = useState('');
   const [appleTry, setAppleTry] = useState(0);
+  // Set when the visitor ticked the Apple Maps box on the request form.
+  const location = useLocation();
+  const [askedForApple] = useState(() => Boolean(location.state?.apple));
+  const autoRan = useRef(false);
 
   useEffect(() => {
     let alive = true;
@@ -98,8 +102,17 @@ export default function MapResultPage() {
     }).catch(() => {});
   }
 
-  async function wantApple() {
-    trackEvent('map_apple_click');
+  useEffect(() => {
+    if (!askedForApple || autoRan.current || state !== 'ready' || apple) return;
+    if (import.meta.env.VITE_TURNSTILE_SITE_KEY && !appleToken) return;
+    autoRan.current = true;
+    // Drop the flag so a refresh does not ask a second time.
+    window.history.replaceState({ ...window.history.state, usr: null }, '');
+    wantApple(true);
+  }, [askedForApple, state, apple, appleToken]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  async function wantApple(auto) {
+    if (auto !== true) trackEvent('map_apple_click');
     if (import.meta.env.VITE_TURNSTILE_SITE_KEY && !appleToken) {
       setAppleError('Still running a quick security check. Please try again in a moment.');
       return;
@@ -151,6 +164,12 @@ export default function MapResultPage() {
                   <div className="section-eyebrow" style={{ color: 'var(--green)', justifyContent: 'center' }}>YOUR LOCAL SEO VISIBILITY MAP</div>
                   <h1 className="map-h1">{b.title}</h1>
                   <p className="map-lede">Searching <strong>"{report.keyword}"</strong> from 25 spots around {b.address || 'your Google Maps pin (Service-Area Business, so no public address)'}</p>
+                  {askedForApple && (
+                    <p className="map-lede mr-apple-note" role="status">
+                      {apple?.status === 'done' ? 'Your Apple Maps view is ready. ' : apple ? '' : 'Your Apple Maps view is loading, which can take up to a minute. '}
+                      <button type="button" className="map-link" onClick={() => document.getElementById('apple-view')?.scrollIntoView({ behavior: 'smooth' })}>See it below</button>
+                    </p>
+                  )}
                   <div className="mr-print-row">
                     <button type="button" className="mr-print-btn" onClick={() => { trackEvent('map_print'); window.print(); }}>
                       Save or print this map
@@ -256,7 +275,7 @@ export default function MapResultPage() {
                     </div>
 
                     {apple?.status === 'done' ? (
-                      <div className="mr-apple">
+                      <div className="mr-apple" id="apple-view">
                         <SampleVisibilityMap
                           ranks={apple.ranks}
                           platform="Apple Maps"
@@ -268,7 +287,7 @@ export default function MapResultPage() {
                         <p>Same search, same 25 locations as your Google Maps results.</p>
                       </div>
                     ) : (
-                      <div className="mr-apple mr-apple-ask">
+                      <div className="mr-apple mr-apple-ask" id="apple-view">
                         {apple ? (
                           <p>Thanks! We have noted that you want your Apple Maps view and will be in touch.</p>
                         ) : (

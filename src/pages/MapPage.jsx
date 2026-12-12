@@ -42,6 +42,8 @@ export const mapStyles = `
   .map-chip.on { background: var(--green-pale); border-color: var(--green-hi); color: var(--green); }
   .map-check { display: flex; gap: 10px; align-items: flex-start; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: var(--mid); line-height: 1.5; }
   .map-check input { margin-top: 3px; }
+  .map-apple-opt { border: 1.5px solid var(--green-hi); background: var(--green-pale); border-radius: 8px; padding: 12px 14px; cursor: pointer; }
+  .map-apple-opt strong { display: block; color: var(--navy); font-size: 0.95rem; }
   .map-error { background: #fdecea; color: #8a1c1c; border-radius: 6px; padding: 10px 14px; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; line-height: 1.5; }
   .map-note { background: #fff6e0; color: #6b4b00; border-radius: 6px; padding: 10px 14px; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; line-height: 1.5; }
   .map-error a { color: #8a1c1c; font-weight: 600; }
@@ -106,6 +108,7 @@ export default function MapPage() {
   const [keyword, setKeyword] = useState('');
   const [contact, setContact] = useState({ name: '', email: '', phone: '', optIn: false });
   const [token, setToken] = useState('');
+  const [wantsApple, setWantsApple] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
   const [note, setNote] = useState(null);
@@ -150,13 +153,14 @@ export default function MapPage() {
     }
     setBusy(true);
     trackEvent('map_submit');
+    if (wantsApple) trackEvent('map_apple_optin');
     const { ok, data } = await postJson('/api/map-scan', {
       business, keyword, ...contact, fax: lookup.fax, turnstileToken: token, sourcePage: '/map',
     });
     setBusy(false);
     if (ok && data.status === 'done' && data.id) {
       trackEvent('map_scan_done');
-      navigate(`/map/r/${data.id}`);
+      navigate(`/map/r/${data.id}`, wantsApple ? { state: { apple: true } } : undefined);
       return;
     }
     if (ok && data.status === 'queued') {
@@ -188,7 +192,7 @@ export default function MapPage() {
               <div className="section-eyebrow" style={{ color: 'var(--green)', justifyContent: 'center' }}>FREE TOOL</div>
               <h1 className="map-h1">Free Local SEO Visibility Map</h1>
               <p className="map-lede">
-                See where your business ranks on Google Maps from 25 spots around your area, and who shows up above you.
+                See where your business ranks on Google Maps from 25 spots around your area, and who shows up above you. Want Apple Maps too? Add it free when you request your map.
                 Takes about a minute. Free, one map per business every 60 days.
               </p>
             </div>
@@ -288,6 +292,10 @@ export default function MapPage() {
                         )}
                         <p className="map-hint">One search term per map. Skip the city name; the map checks from each spot.</p>
                       </div>
+                      <label className="map-check map-apple-opt">
+                        <input type="checkbox" checked={wantsApple} onChange={(e) => setWantsApple(e.target.checked)} />
+                        <span><strong>Also show my Apple Maps view (free)</strong>See the same 25 locations on Apple Maps, on your results page. It takes up to a minute more.</span>
+                      </label>
                       <div>
                         <label className="map-label" htmlFor="map-cname">Your name</label>
                         <input id="map-cname" className="map-input" required maxLength={120} autoComplete="name"
