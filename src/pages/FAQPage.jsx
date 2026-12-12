@@ -62,6 +62,18 @@ const faqs = [
     a: 'It\'s a free local SEO audit of your business across seven areas: Google Business Profile, Apple Business, Bing Places, website structured data, trust directories, reviews, and social profiles. You get an overall rating, a status for each area, and a short list of what to fix first.',
   },
   {
+    id: 'visibility-map',
+    q: 'What is the free Local SEO Visibility Map?',
+    a: "PeaksLocal's FREE Local SEO Visibility Map* shows where your business ranks on Google Maps when people search your chosen keyword from 25 spots in your area. You can also get a FREE Apple Maps version by checking the box on the form or requesting it from your results page.",
+    bullets: [
+      'Google and Apple heatmaps often differ, because each ranks its own way',
+      'Each map is a snapshot from when it is made; rankings can change by location, device and time',
+      "If you'd like to create more maps based on different search terms, locations or for monthly tracking, select 'I want more maps' on your results page and we will follow up with more details",
+      'For a more detailed look, request a FREE Full Local SEO Audit',
+    ],
+    note: '*One free map per business every 60 days (includes Google and Apple versions)',
+  },
+  {
     id: 'profile-drift',
     q: 'Why do profiles drift over time?',
     a: 'Businesses change addresses, update hours, or add services, but not every platform gets updated automatically. Data aggregators also push old information back into directories. Without active maintenance, your listings drift and your visibility quietly erodes.',
@@ -97,7 +109,7 @@ const glossary = [
   { id: 'trust-signal', term: 'Trust Signal', def: 'Any verified data point that tells a platform your business is real and reliable: a claimed profile, a consistent NAP, a review response, or a schema tag.' },
 ];
 
-function AccordionItem({ id, q, a, isOpen, onToggle }) {
+function AccordionItem({ id, q, a, bullets, note, isOpen, onToggle }) {
   return (
     <div
       id={id}
@@ -145,7 +157,7 @@ function AccordionItem({ id, q, a, isOpen, onToggle }) {
         </span>
       </button>
       <div style={{
-        maxHeight: isOpen ? '400px' : '0',
+        maxHeight: isOpen ? '900px' : '0',
         overflow: 'hidden',
         transition: 'max-height 0.3s ease',
       }}>
@@ -158,6 +170,8 @@ function AccordionItem({ id, q, a, isOpen, onToggle }) {
           maxWidth: '720px',
         }}>
           {a}
+          {bullets && bullets.map((b) => <span key={b} style={{ display: 'list-item', marginLeft: '20px', listStyle: 'disc' }}>{b}</span>)}
+          {note && <span style={{ display: 'block', marginTop: '12px', fontSize: '0.85em', opacity: 0.8 }}>{note}</span>}
         </p>
       </div>
     </div>
@@ -197,7 +211,7 @@ export default function FAQPage() {
           "name": item.q,
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": item.a,
+            "text": item.bullets ? `${item.a} ${item.bullets.join('. ')}.${item.note ? ` ${item.note}` : ''}` : item.a,
           },
         })),
       })} />
@@ -252,6 +266,8 @@ export default function FAQPage() {
                   id={item.id}
                   q={item.q}
                   a={item.a}
+                  bullets={item.bullets}
+                  note={item.note}
                   isOpen={openIndex === i}
                   onToggle={() => toggle(i)}
                 />
