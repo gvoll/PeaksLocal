@@ -244,7 +244,7 @@ export default function MapPage() {
                         {businesses.length ? (
                           <>
                             <p className="map-pick-h">Select your business to continue</p>
-                            <p className="map-hint map-pick-sub">Click the listing that is yours. More than one location? Choose the one to check.</p>
+                            <p className="map-hint map-pick-sub">Click the listing that is yours.<br />More than one location? Choose the one to check.</p>
                             {businesses.map((b) => (
                               <button type="button" key={b.cid} className="map-choice" onClick={() => pickBusiness(b)}>
                                 <div>
