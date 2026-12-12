@@ -22,7 +22,8 @@
     { "source": "/map/r/:id", "destination": "/index.html" }
   ],
   "functions": {
-    "api/map-scan.js": { "maxDuration": 90 }
+    "api/map-scan.js": { "maxDuration": 90 },
+    "api/map-apple.js": { "maxDuration": 60 }
   },
   "headers": [
     {

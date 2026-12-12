@@ -28,6 +28,7 @@ export function buildReport({ id, business, keyword, points }) {
     business: {
       title: business.title, address: business.address, category: business.category,
       rating: business.rating, reviews: business.reviews, claimed: business.claimed, photos: business.photos,
+      lat: business.lat, lng: business.lng,
     },
     ranks,
     stats: { found: found.length, total: ranks.length, avg, top3, failed },

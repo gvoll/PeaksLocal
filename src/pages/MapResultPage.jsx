@@ -7,6 +7,7 @@ import SampleVisibilityMap from '../components/SampleVisibilityMap.jsx';
 import { mapStyles } from './MapPage.jsx';
 import { trackEvent } from '../lib/analytics.js';
 import { TOP3_BANDS, GOOGLE_ONLY_NOTE, topThreeSummary } from '../lib/mapTool/summary.js';
+import { TONE_COLORS, TONE_TEXT, toneForRank, labelForRank } from '../lib/mapTool/tones.js';
 
 const resultStyles = `
   .mr-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 20px; }
@@ -28,6 +29,10 @@ const resultStyles = `
   .mr-print-btn { display: inline-flex; align-items: center; background: #ffffff; color: var(--green); font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.88rem; padding: 9px 16px; border: 1.5px solid var(--green); border-radius: 6px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
   .mr-print-btn:hover { background: var(--green); color: #ffffff; }
   .mr-watermark, .mr-print-foot { display: none; }
+  .mr-apple { margin-top: 16px; font-family: 'DM Sans', sans-serif; text-align: center; }
+  .mr-apple p { font-size: 0.85rem; color: var(--mid); line-height: 1.5; margin: 8px 0 0; }
+  .mr-apple-grid { display: grid; grid-template-columns: repeat(5, 38px); gap: 8px; justify-content: center; margin-top: 12px; }
+  .mr-apple-grid span { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.8rem; }
   .mr-sum { font-family: 'DM Sans', sans-serif; color: var(--ink); margin: 0 0 20px; break-inside: avoid; }
   .mr-sum-h { font-weight: 700; margin: 0 0 4px; line-height: 1.5; }
   .mr-sum-sub { font-size: 0.85rem; color: var(--mid); margin: 0 0 12px; }
@@ -41,7 +46,7 @@ const resultStyles = `
   @media print {
     @page { margin: 14mm; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    nav, footer, aside, .pl-hb, .mr-ctas, .mr-more, .mr-print-row, .svm-ai-cta { display: none !important; }
+    nav, footer, aside, .pl-hb, .mr-ctas, .mr-more, .mr-apple-ask, .mr-print-row, .svm-ai-cta { display: none !important; }
     main { padding-top: 0 !important; padding-bottom: 40px; }
     body { background: #ffffff !important; }
     .map-wrap { padding: 0 !important; }
@@ -63,6 +68,9 @@ export default function MapResultPage() {
   const [report, setReport] = useState(null);
   const [state, setState] = useState('loading');
   const [moreSent, setMoreSent] = useState(false);
+  const [apple, setApple] = useState(null);
+  const [appleBusy, setAppleBusy] = useState(false);
+  const [appleError, setAppleError] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -71,6 +79,7 @@ export default function MapResultPage() {
       .then((data) => {
         if (!alive) return;
         setReport(data);
+        setApple(data.apple || null);
         setState('ready');
         trackEvent('map_result_view');
       })
@@ -88,6 +97,24 @@ export default function MapResultPage() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id }),
     }).catch(() => {});
+  }
+
+  async function wantApple() {
+    trackEvent('map_apple_click');
+    setAppleBusy(true);
+    setAppleError(false);
+    try {
+      const r = await fetch('/api/map-apple', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id }),
+      });
+      if (!r.ok) throw new Error(String(r.status));
+      setApple(await r.json());
+    } catch {
+      setAppleError(true);
+    }
+    setAppleBusy(false);
   }
 
   const b = report?.business;
@@ -214,6 +241,33 @@ export default function MapResultPage() {
                       </ul>
                       <p style={{ marginTop: 10, fontStyle: 'italic', fontSize: '0.8rem', lineHeight: 1.5 }}>{GOOGLE_ONLY_NOTE}</p>
                     </div>
+
+                    {apple?.status === 'done' ? (
+                      <div className="map-card mr-apple">
+                        <h2 className="mr-h2" style={{ marginTop: 0 }}>Your Apple Maps view</h2>
+                        <div className="mr-apple-grid" role="img" aria-label={`Apple Maps: found at ${apple.stats.found} of 25 locations, top 3 at ${apple.stats.top3}`}>
+                          {apple.ranks.map((rank, i) => {
+                            const tone = toneForRank(rank);
+                            return <span key={i} style={{ background: TONE_COLORS[tone], color: TONE_TEXT[tone] || '#fff' }}>{labelForRank(rank)}</span>;
+                          })}
+                        </div>
+                        <p>You appear at {apple.stats.found} of 25 locations, and in the top 3 at {apple.stats.top3 || 'none'}. Same search, same 25 locations as your Google map.</p>
+                      </div>
+                    ) : (
+                      <div className="mr-apple mr-apple-ask">
+                        {apple ? (
+                          <p>Thanks! We have noted that you want your Apple Maps view and will be in touch.</p>
+                        ) : (
+                          <>
+                            <button type="button" className="mr-print-btn" disabled={appleBusy} onClick={wantApple}>
+                              {appleBusy ? 'Checking Apple Maps...' : 'Also want your Apple Maps view?'}
+                            </button>
+                            {appleBusy && <p>This takes up to a minute.</p>}
+                            {appleError && <p>That did not work. Please try again.</p>}
+                          </>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
               </>
