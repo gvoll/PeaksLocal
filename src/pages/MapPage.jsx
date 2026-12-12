@@ -43,6 +43,7 @@ export const mapStyles = `
   .map-check { display: flex; gap: 10px; align-items: flex-start; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: var(--mid); line-height: 1.5; }
   .map-check input { margin-top: 3px; }
   .map-apple-opt { border: 1.5px solid var(--green-hi); background: var(--green-pale); border-radius: 8px; padding: 12px 14px; cursor: pointer; }
+  .map-bul { display: list-item; list-style: disc; margin-left: 18px; }
   .map-apple-opt strong { display: block; color: var(--navy); font-size: 0.95rem; }
   .map-error { background: #fdecea; color: #8a1c1c; border-radius: 6px; padding: 10px 14px; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; line-height: 1.5; }
   .map-note { background: #fff6e0; color: #6b4b00; border-radius: 6px; padding: 10px 14px; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; line-height: 1.5; }
@@ -294,7 +295,9 @@ export default function MapPage() {
                       </div>
                       <label className="map-check map-apple-opt">
                         <input type="checkbox" checked={wantsApple} onChange={(e) => setWantsApple(e.target.checked)} />
-                        <span><strong>Also show my Apple Maps view (free)</strong>Google and Apple rank businesses their own way, so don&rsquo;t expect the two maps to match. Together they show how you appear today to customers using either one. Adds up to a minute.</span>
+                        <span><strong>Also show my Apple Maps view (free)</strong><span className="map-bul">Google and Apple rank differently, so your maps may not match</span>
+                          <span className="map-bul">See where you stand on each today</span>
+                          <span className="map-bul">Adds up to a minute</span></span>
                       </label>
                       <div>
                         <label className="map-label" htmlFor="map-cname">Your name</label>

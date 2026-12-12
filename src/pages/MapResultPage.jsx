@@ -29,6 +29,7 @@ const resultStyles = `
   .mr-print-btn:hover { background: var(--green); color: #ffffff; }
   .mr-watermark, .mr-print-foot { display: none; }
   .mr-apple { scroll-margin-top: 90px; margin-top: 16px; font-family: 'DM Sans', sans-serif; text-align: center; }
+  .mr-apple-points { display: table; margin: 10px auto 0; padding-left: 18px; list-style: disc; text-align: left; font-size: 0.85rem; color: var(--mid); line-height: 1.6; }
   .mr-apple > p { font-size: 0.85rem; color: var(--mid); line-height: 1.5; margin: 8px 0 0; }
   .mr-sum { font-family: 'DM Sans', sans-serif; color: var(--ink); margin: 0 0 20px; break-inside: avoid; }
   .mr-sum-h { font-weight: 700; margin: 0 0 4px; line-height: 1.5; }
@@ -284,7 +285,11 @@ export default function MapResultPage() {
                           ariaLabel={`Apple Maps visibility map: found at ${apple.stats.found} of 25 locations, top 3 at ${apple.stats.top3}`}
                           footnote={`PeaksLocal · peakslocal.com/map · Apple Maps snapshot ${new Date(apple.createdAt).toLocaleDateString('en-US', { timeZone: 'America/Denver', dateStyle: 'medium' })} · Spots about 1.2 miles apart`}
                         />
-                        <p>Same search and same 25 locations as your Google map. The two can differ because Google and Apple rank businesses their own way. Read each as a snapshot of how you show up there today.</p>
+                        <ul className="mr-apple-points">
+                          <li>Same search and 25 locations as your Google map</li>
+                          <li>Differences are normal: each ranks its own way</li>
+                          <li>A snapshot of where you stand today</li>
+                        </ul>
                       </div>
                     ) : (
                       <div className="mr-apple mr-apple-ask" id="apple-view">
