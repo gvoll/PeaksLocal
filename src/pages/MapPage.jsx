@@ -33,7 +33,10 @@ export const mapStyles = `
   .map-hint { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; color: var(--mid); margin-top: 6px; line-height: 1.5; }
   .map-form { display: flex; flex-direction: column; gap: 18px; }
   .map-pick { display: flex; flex-direction: column; gap: 10px; }
-  .map-choice { display: block; text-align: left; border: 1.5px solid var(--rule); border-radius: 8px; padding: 12px 14px; background: var(--white); cursor: pointer; font-family: 'DM Sans', sans-serif; width: 100%; }
+  .map-pick-h { font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--navy); margin: 0; }
+  .map-pick-sub { margin: -4px 0 0; }
+  .map-choice-go { flex: none; background: var(--green); color: #ffffff; font-size: 0.8rem; font-weight: 700; padding: 7px 12px; border-radius: 6px; white-space: nowrap; }
+  .map-choice { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; border: 1.5px solid var(--green-hi); border-radius: 8px; padding: 12px 14px; background: var(--white); cursor: pointer; font-family: 'DM Sans', sans-serif; width: 100%; }
   .map-choice:hover, .map-choice:focus { border-color: var(--green-hi); outline: none; }
   .map-choice strong { display: block; color: var(--navy); font-size: 0.95rem; }
   .map-choice span { display: block; color: var(--mid); font-size: 0.8rem; margin-top: 2px; }
@@ -240,11 +243,15 @@ export default function MapPage() {
                       <div className="map-pick">
                         {businesses.length ? (
                           <>
-                            <p className="map-label" style={{ margin: 0 }}>Which one is yours?</p>
+                            <p className="map-pick-h">Select your business to continue</p>
+                            <p className="map-hint map-pick-sub">Click the listing that is yours. More than one location? Choose the one to check.</p>
                             {businesses.map((b) => (
                               <button type="button" key={b.cid} className="map-choice" onClick={() => pickBusiness(b)}>
-                                <strong>{b.title}</strong>
-                                <span>{b.address || <>{b.city} · <em>Address not shown since Service-Area Business</em></>}{b.category ? ` · ${b.category}` : ''}</span>
+                                <div>
+                                  <strong>{b.title}</strong>
+                                  <span>{b.address || <>{b.city} · <em>Address not shown since Service-Area Business</em></>}{b.category ? ` · ${b.category}` : ''}</span>
+                                </div>
+                                <b className="map-choice-go">Select &rarr;</b>
                               </button>
                             ))}
                           </>
