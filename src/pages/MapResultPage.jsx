@@ -114,6 +114,17 @@ export default function MapResultPage() {
     wantApple(true);
   }, [askedForApple, state, apple, appleToken]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // If the security check never finishes, say so instead of showing "loading" forever.
+  useEffect(() => {
+    if (!askedForApple || state !== 'ready') return undefined;
+    const timer = setTimeout(() => {
+      if (autoRan.current) return;
+      trackEvent('map_apple_failed');
+      setAppleError('Tap the button to load your Apple Maps view.');
+    }, 12000);
+    return () => clearTimeout(timer);
+  }, [askedForApple, state]);
+
   async function wantApple(auto) {
     if (auto !== true) trackEvent('map_apple_click');
     if (import.meta.env.VITE_TURNSTILE_SITE_KEY && !appleToken) {
@@ -133,6 +144,7 @@ export default function MapResultPage() {
       trackEvent(data.status === 'done' ? 'map_apple_shown' : 'map_apple_waitlisted');
       setApple(data);
     } catch {
+      trackEvent('map_apple_failed');
       // A security token works once, so get a fresh one for the next try.
       setAppleToken('');
       setAppleTry((n) => n + 1);
@@ -169,7 +181,7 @@ export default function MapResultPage() {
                   <p className="map-lede">Searching <strong>"{report.keyword}"</strong> from 25 spots around {b.address || 'your Google Maps pin (Service-Area Business, so no public address)'}</p>
                   {askedForApple && (
                     <p className="map-lede mr-apple-note" role="status">
-                      {apple?.status === 'done' ? 'Your Apple Maps view is ready. ' : apple ? '' : 'Your Apple Maps view is loading, which can take up to a minute. '}
+                      {apple?.status === 'done' ? 'Your Apple Maps view is ready. ' : apple || appleError ? 'Your Apple Maps view did not load. ' : 'Your Apple Maps view is loading. '}
                       <button type="button" className="map-link" onClick={() => document.getElementById('apple-view')?.scrollIntoView({ behavior: 'smooth' })}>See it below</button>
                     </p>
                   )}
@@ -296,7 +308,11 @@ export default function MapResultPage() {
                     ) : (
                       <div className="mr-apple mr-apple-ask" id="apple-view">
                         {apple ? (
-                          <p>Thanks! We have noted that you want your Apple Maps view and will be in touch.</p>
+                          <p>
+                            {apple.reason === 'limit'
+                              ? 'Apple Maps views are limited to one a day per device. We have noted your request and will be in touch.'
+                              : 'We could not load your Apple Maps view just now. We have noted your request and will be in touch.'}
+                          </p>
                         ) : (
                           <>
                             <button type="button" className="mr-print-btn" disabled={appleBusy} onClick={wantApple}>

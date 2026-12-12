@@ -8,6 +8,13 @@ import { appleAllowedFor, clientIp, hashIp, verifyTurnstile } from '../src/lib/m
 // Stops the same map running twice at once on one server instance.
 const running = new Set();
 
+function alertFailure(id, title, reason) {
+  return notifyOwner({
+    subject: `Apple Maps NOT run, follow up${title ? `: ${title}` : ''}`,
+    lines: [`Map ID: ${id}`, `Reason: ${reason}`],
+  }).catch((err) => console.error('Apple notify error:', err.message));
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   const id = String(req.body?.id || '');
@@ -18,12 +25,16 @@ export default async function handler(req, res) {
     const report = await getResult(id);
     if (!report) return res.status(404).json({ error: 'Map not found' });
 
-    // Once per map: a saved result or an earlier request is never run again.
+    // One successful view per map. A request that could not run can be tried again.
     const earlier = await getResult(`${id}:apple`);
-    if (earlier) return res.status(200).json(earlier);
+    if (earlier?.status === 'done') return res.status(200).json(earlier);
+    if (earlier?.status === 'running' && Date.now() - Date.parse(earlier.at) < 90_000) {
+      return res.status(429).json({ error: 'Your Apple Maps view is already being checked.' });
+    }
 
     const ip = clientIp(req);
     if (!(await verifyTurnstile(req.body?.turnstileToken, ip))) {
+      await alertFailure(id, report.business.title, 'The Cloudflare security check did not pass.');
       return res.status(400).json({ error: 'The security check did not pass. Please refresh the page and try again.' });
     }
     if (running.has(id)) return res.status(429).json({ error: 'Your Apple Maps view is already being checked.' });
@@ -34,29 +45,45 @@ export default async function handler(req, res) {
     const deviceOk = await appleAllowedFor(ipHash, ip);
     await appendEvent({ type: 'apple_maps_request', mapId: id, detail: ipHash });
     const { title, lat, lng } = report.business;
-    let result = { status: 'noted' };
-
-    const ready = deviceOk && appleEnabled() && typeof lat === 'number' && typeof lng === 'number' && (await appleSearchesLeft()) >= 25;
-    if (ready) {
-      // Mark it first so a double click cannot spend the allowance twice.
-      await saveResult(`${id}:apple`, { status: 'noted' });
-      const scan = await appleScan({ keyword: report.keyword, lat, lng, title });
-      if (scan.stats.failed <= 5) result = { status: 'done', createdAt: new Date().toISOString(), ...scan };
+    let result = { status: 'noted', reason: 'unavailable' };
+    let problem = '';
+    try {
+      if (!deviceOk) {
+        result.reason = 'limit';
+        problem = 'This device already used its Apple view today.';
+      } else if (!appleEnabled()) {
+        problem = 'Apple checks are switched off (APPLE_MAPS_ENABLED or SERPAPI_KEY missing).';
+      } else if (typeof lat !== 'number' || typeof lng !== 'number') {
+        problem = 'This map is too old to have a location saved.';
+      } else if ((await appleSearchesLeft()) < 25) {
+        problem = 'The SerpApi search allowance is used up.';
+      } else {
+        // Mark it first so a double click cannot spend the allowance twice.
+        await saveResult(`${id}:apple`, { status: 'running', at: new Date().toISOString() });
+        await appendEvent({ type: 'apple_maps_scan', mapId: id, detail: ipHash });
+        const { lastError, ...scan } = await appleScan({ keyword: report.keyword, lat, lng, title });
+        if (scan.stats.failed <= 5) result = { status: 'done', createdAt: new Date().toISOString(), ...scan };
+        else problem = `${scan.stats.failed} of 25 searches failed: ${lastError}`;
+      }
+    } catch (err) {
+      console.error('Apple scan error:', err.message);
+      problem = err.message;
     }
     await saveResult(`${id}:apple`, result);
 
     await notifyOwner({
-      subject: `Apple Maps ${result.status === 'done' ? 'view run' : 'request to follow up'}: ${title}`,
+      subject: `Apple Maps ${result.status === 'done' ? 'view run' : 'NOT run, follow up'}: ${title}`,
       lines: [
         `Map ID: ${id}`,
         `Search: "${report.keyword}"`,
-        result.status === 'done' ? `Found: ${result.stats.found} of 25, top 3: ${result.stats.top3}` : 'Not run (checks off, allowance or device limit reached, or the scan failed).',
+        result.status === 'done' ? `Found: ${result.stats.found} of 25, top 3: ${result.stats.top3}` : `Reason: ${problem}`,
       ],
     }).catch((err) => console.error('Apple notify error:', err.message));
 
     return res.status(200).json(result);
   } catch (err) {
     console.error('Map apple error:', err.message);
+    await alertFailure(id, '', err.message);
     return res.status(500).json({ error: 'Something went wrong. Please try again.' });
   } finally {
     if (claimed) running.delete(id);

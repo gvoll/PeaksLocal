@@ -144,6 +144,9 @@ export default async function handler(req, res) {
       `Average position: ${report.stats.avg ?? 'n/a'}`,
       '',
       `Result: ${resultUrl}`,
+      ...(body.wantsApple
+        ? ['', 'Apple Maps box: TICKED. A second email should follow with the Apple result. If none arrives within a few minutes, their browser never sent the request, so follow up.']
+        : []),
     ],
   }).catch((err) => console.error('Map notify error:', err.message));
 

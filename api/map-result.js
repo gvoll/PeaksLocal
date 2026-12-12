@@ -12,7 +12,8 @@ export default async function handler(req, res) {
     res.setHeader('Cache-Control', 'private, max-age=300');
     res.setHeader('X-Robots-Tag', 'noindex');
     const apple = await getResult(`${id}:apple`);
-    return res.status(200).json(apple ? { ...report, apple } : report);
+    // Only a finished view is shown; otherwise the button returns so it can be retried.
+    return res.status(200).json(apple?.status === 'done' ? { ...report, apple } : report);
   } catch (err) {
     console.error('Map result error:', err.message);
     return res.status(500).json({ error: 'Something went wrong. Please try again.' });

@@ -156,7 +156,7 @@ export default function MapPage() {
     trackEvent('map_submit');
     if (wantsApple) trackEvent('map_apple_optin');
     const { ok, data } = await postJson('/api/map-scan', {
-      business, keyword, ...contact, fax: lookup.fax, turnstileToken: token, sourcePage: '/map',
+      business, keyword, ...contact, wantsApple, fax: lookup.fax, turnstileToken: token, sourcePage: '/map',
     });
     setBusy(false);
     if (ok && data.status === 'done' && data.id) {
