@@ -35,6 +35,7 @@ export const mapStyles = `
   .map-pick { display: flex; flex-direction: column; gap: 10px; }
   .map-pick-h { font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--navy); margin: 0; }
   .map-pick-sub { margin: -4px 0 0; }
+  .map-pick-bul { margin: -6px 0 0; padding-left: 18px; list-style: disc; }
   .map-choice-go { flex: none; background: var(--green); color: #ffffff; font-size: 0.8rem; font-weight: 700; padding: 7px 12px; border-radius: 6px; white-space: nowrap; }
   .map-choice { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; border: 1.5px solid var(--green-hi); border-radius: 8px; padding: 12px 14px; background: var(--white); cursor: pointer; font-family: 'DM Sans', sans-serif; width: 100%; }
   .map-choice:hover, .map-choice:focus { border-color: var(--green-hi); outline: none; }
@@ -244,7 +245,10 @@ export default function MapPage() {
                         {businesses.length ? (
                           <>
                             <p className="map-pick-h">Select your business to continue</p>
-                            <p className="map-hint map-pick-sub">Click the listing that is yours.<br />More than one location? Choose the one to check.</p>
+                            <p className="map-hint map-pick-sub">Click the listing that is yours.</p>
+                            <ul className="map-hint map-pick-bul">
+                              <li>Multi-locations? Choose the one you want to check right now</li>
+                            </ul>
                             {businesses.map((b) => (
                               <button type="button" key={b.cid} className="map-choice" onClick={() => pickBusiness(b)}>
                                 <div>
