@@ -118,7 +118,9 @@ export default function MapResultPage() {
   useEffect(() => {
     if (!askedForApple || state !== 'ready') return undefined;
     const timer = setTimeout(() => {
-      if (!autoRan.current) setAppleError('Tap the button to load your Apple Maps view.');
+      if (autoRan.current) return;
+      trackEvent('map_apple_failed');
+      setAppleError('Tap the button to load your Apple Maps view.');
     }, 12000);
     return () => clearTimeout(timer);
   }, [askedForApple, state]);
@@ -142,6 +144,7 @@ export default function MapResultPage() {
       trackEvent(data.status === 'done' ? 'map_apple_shown' : 'map_apple_waitlisted');
       setApple(data);
     } catch {
+      trackEvent('map_apple_failed');
       // A security token works once, so get a fresh one for the next try.
       setAppleToken('');
       setAppleTry((n) => n + 1);

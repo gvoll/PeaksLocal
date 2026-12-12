@@ -8,6 +8,13 @@ import { appleAllowedFor, clientIp, hashIp, verifyTurnstile } from '../src/lib/m
 // Stops the same map running twice at once on one server instance.
 const running = new Set();
 
+function alertFailure(id, title, reason) {
+  return notifyOwner({
+    subject: `Apple Maps NOT run, follow up${title ? `: ${title}` : ''}`,
+    lines: [`Map ID: ${id}`, `Reason: ${reason}`],
+  }).catch((err) => console.error('Apple notify error:', err.message));
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   const id = String(req.body?.id || '');
@@ -27,6 +34,7 @@ export default async function handler(req, res) {
 
     const ip = clientIp(req);
     if (!(await verifyTurnstile(req.body?.turnstileToken, ip))) {
+      await alertFailure(id, report.business.title, 'The Cloudflare security check did not pass.');
       return res.status(400).json({ error: 'The security check did not pass. Please refresh the page and try again.' });
     }
     if (running.has(id)) return res.status(429).json({ error: 'Your Apple Maps view is already being checked.' });
@@ -75,6 +83,7 @@ export default async function handler(req, res) {
     return res.status(200).json(result);
   } catch (err) {
     console.error('Map apple error:', err.message);
+    await alertFailure(id, '', err.message);
     return res.status(500).json({ error: 'Something went wrong. Please try again.' });
   } finally {
     if (claimed) running.delete(id);
