@@ -297,7 +297,7 @@ export default function MapResultPage() {
                           aiPanel="stats"
                           stats={{ found: apple.stats.found, total: 25, top3: apple.stats.top3 }}
                           ariaLabel={`Apple Maps visibility map: found at ${apple.stats.found} of 25 locations, top 3 at ${apple.stats.top3}`}
-                          footnote={`PeaksLocal · peakslocal.com/map · Apple Maps snapshot ${new Date(apple.createdAt).toLocaleDateString('en-US', { timeZone: 'America/Denver', dateStyle: 'medium' })} · Spots about 1.2 miles apart`}
+                          footnote={`PeaksLocal · peakslocal.com/map · Apple Maps snapshot ${new Date(apple.createdAt).toLocaleDateString('en-US', { timeZone: 'America/Denver', dateStyle: 'medium' })} · Spots about 1.2 miles apart${apple.stats.failed ? ` · ${apple.stats.failed} of 25 spots could not be checked` : ''}`}
                         />
                         <ul className="mr-apple-points">
                           <li>Same search and 25 locations as your Google map</li>

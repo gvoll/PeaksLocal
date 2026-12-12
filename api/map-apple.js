@@ -76,7 +76,7 @@ export default async function handler(req, res) {
       lines: [
         `Map ID: ${id}`,
         `Search: "${report.keyword}"`,
-        result.status === 'done' ? `Found: ${result.stats.found} of 25, top 3: ${result.stats.top3}` : `Reason: ${problem}`,
+        result.status === 'done' ? `Found: ${result.stats.found} of 25, top 3: ${result.stats.top3}, could not check: ${result.stats.failed}` : `Reason: ${problem}`,
       ],
     }).catch((err) => console.error('Apple notify error:', err.message));
 
