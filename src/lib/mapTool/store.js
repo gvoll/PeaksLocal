@@ -115,6 +115,10 @@ export async function getResult(id) {
 }
 
 // ---- events ----
+export async function listEvents() {
+  const rows = await readAll(TABS.events, 'F');
+  return rows.map((r) => ({ ts: r[0], type: r[1], mapId: r[2], detail: r[5] }));
+}
 export async function appendEvent({ type, mapId = '', emailId = '', to = '', detail = '' }) {
   return append(TABS.events, [new Date().toISOString(), type, mapId, emailId, to, detail]);
 }

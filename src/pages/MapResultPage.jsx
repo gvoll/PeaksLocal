@@ -4,7 +4,7 @@ import Nav from '../components/Nav.jsx';
 import Footer from '../components/Footer.jsx';
 import SEO from '../components/SEO.jsx';
 import SampleVisibilityMap from '../components/SampleVisibilityMap.jsx';
-import { mapStyles } from './MapPage.jsx';
+import { mapStyles, Turnstile } from './MapPage.jsx';
 import { trackEvent } from '../lib/analytics.js';
 import { TOP3_BANDS, GOOGLE_ONLY_NOTE, topThreeSummary } from '../lib/mapTool/summary.js';
 import { TONE_COLORS, TONE_TEXT, toneForRank, labelForRank } from '../lib/mapTool/tones.js';
@@ -70,7 +70,9 @@ export default function MapResultPage() {
   const [moreSent, setMoreSent] = useState(false);
   const [apple, setApple] = useState(null);
   const [appleBusy, setAppleBusy] = useState(false);
-  const [appleError, setAppleError] = useState(false);
+  const [appleError, setAppleError] = useState('');
+  const [appleToken, setAppleToken] = useState('');
+  const [appleTry, setAppleTry] = useState(0);
 
   useEffect(() => {
     let alive = true;
@@ -101,18 +103,27 @@ export default function MapResultPage() {
 
   async function wantApple() {
     trackEvent('map_apple_click');
+    if (import.meta.env.VITE_TURNSTILE_SITE_KEY && !appleToken) {
+      setAppleError('Still running a quick security check. Please try again in a moment.');
+      return;
+    }
     setAppleBusy(true);
-    setAppleError(false);
+    setAppleError('');
     try {
       const r = await fetch('/api/map-apple', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id }),
+        body: JSON.stringify({ id, turnstileToken: appleToken }),
       });
       if (!r.ok) throw new Error(String(r.status));
-      setApple(await r.json());
+      const data = await r.json();
+      trackEvent(data.status === 'done' ? 'map_apple_shown' : 'map_apple_waitlisted');
+      setApple(data);
     } catch {
-      setAppleError(true);
+      // A security token works once, so get a fresh one for the next try.
+      setAppleToken('');
+      setAppleTry((n) => n + 1);
+      setAppleError('That did not work. Please try again.');
     }
     setAppleBusy(false);
   }
@@ -252,6 +263,7 @@ export default function MapResultPage() {
                           })}
                         </div>
                         <p>You appear at {apple.stats.found} of 25 locations, and in the top 3 at {apple.stats.top3 || 'none'}. Same search, same 25 locations as your Google map.</p>
+                        <p>PeaksLocal · peakslocal.com/map · Apple Maps snapshot {new Date(apple.createdAt).toLocaleDateString('en-US', { timeZone: 'America/Denver', dateStyle: 'medium' })}</p>
                       </div>
                     ) : (
                       <div className="mr-apple mr-apple-ask">
@@ -263,7 +275,8 @@ export default function MapResultPage() {
                               {appleBusy ? 'Checking Apple Maps...' : 'Also want your Apple Maps view?'}
                             </button>
                             {appleBusy && <p>This takes up to a minute.</p>}
-                            {appleError && <p>That did not work. Please try again.</p>}
+                            {appleError && <p>{appleError}</p>}
+                            <Turnstile key={appleTry} onToken={setAppleToken} />
                           </>
                         )}
                       </div>
