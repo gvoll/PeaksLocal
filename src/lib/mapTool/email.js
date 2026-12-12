@@ -42,7 +42,7 @@ function scaleTable({ band, markerPct }) {
   const widths = TOP3_BANDS.map((b) => Math.round(((b.max - b.min + 1) / 26) * 100));
   const bars = TOP3_BANDS.map((b, i) => `<td width="${widths[i]}%" height="12" style="background:${b.color};font-size:1px;line-height:12px;border-right:2px solid #ffffff;">&nbsp;</td>`).join('');
   const ranges = TOP3_BANDS.map((b) => `<td style="${font}color:#4a6080;font-size:11px;padding-top:2px;">${b.min} to ${b.max}</td>`).join('');
-  const legend = (b) => `<td width="50%" style="${font}padding:5px 8px;border:2px solid ${b === band ? b.color : '#ffffff'};border-radius:6px;"><span style="color:${b.color};">&#9632;</span> ${b === band ? `<strong>${b.label}</strong> (yours)` : b.label}</td>`;
+  const legend = (b) => `<td width="50%" style="${font}padding:5px 8px;border:2px solid ${b === band ? b.color : '#ffffff'};border-radius:6px;"><span style="color:${b.color};">&#9632;</span> ${b === band ? `<strong>${b.label}</strong>` : b.label}</td>`;
   const t = 'width="100%" cellpadding="0" cellspacing="0" role="presentation"';
   return `<table ${t}><tr>${marker}</tr></table><table ${t}><tr>${bars}</tr><tr>${ranges}</tr></table><table ${t} style="margin-top:10px;"><tr>${legend(TOP3_BANDS[0])}${legend(TOP3_BANDS[1])}</tr><tr>${legend(TOP3_BANDS[2])}${legend(TOP3_BANDS[3])}</tr></table>`;
 }

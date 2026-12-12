@@ -23,6 +23,8 @@ const resultStyles = `
   .mr-ctas { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
   .mr-more { margin-top: 18px; border: 1px dashed var(--slate); border-radius: 10px; padding: 16px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--mid); text-align: center; }
   .mr-more button { margin-top: 10px; }
+  .mr-blue-btn { background: var(--navy-soft); color: #ffffff; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.92rem; padding: 11px 22px; border: none; border-radius: 6px; cursor: pointer; transition: background 0.15s ease; }
+  .mr-blue-btn:hover { background: var(--navy-mid); }
   .mr-meta { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; color: var(--mid); margin-top: 18px; line-height: 1.5; }
   .mr-print-row { margin-top: 14px; }
   .mr-print-btn { display: inline-flex; align-items: center; text-decoration: none; background: #ffffff; color: var(--green); font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.88rem; padding: 9px 16px; border: 1.5px solid var(--green); border-radius: 6px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
@@ -199,7 +201,7 @@ export default function MapResultPage() {
                       <div className="mr-legend">
                         {TOP3_BANDS.map((band) => (
                           <div key={band.label} style={band === summary.band ? { borderColor: band.color, fontWeight: 700 } : undefined}>
-                            <span style={{ color: band.color }} aria-hidden="true">&#9632;</span> {band.label}{band === summary.band && ' (yours)'}
+                            <span style={{ color: band.color }} aria-hidden="true">&#9632;</span> {band.label}
                           </div>
                         ))}
                       </div>
@@ -242,7 +244,7 @@ export default function MapResultPage() {
                       ) : (
                         <>
                           Want maps for more search terms or locations, or to track this one monthly?
-                          <div><button type="button" className="mr-print-btn" onClick={wantMore}>I want more maps</button></div>
+                          <div><button type="button" className="mr-blue-btn" onClick={wantMore}>I want more maps</button></div>
                         </>
                       )}
                     </div>
