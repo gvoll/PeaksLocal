@@ -7,10 +7,12 @@
 //   TURNSTILE_SECRET_KEY    Cloudflare Turnstile secret; when unset the check is skipped
 
 import { createHash } from 'node:crypto';
-import { listLeads, listLookups } from './store.js';
+import { listEvents, listLeads, listLookups } from './store.js';
 
 export const COST = { lookup: 0.013, map: 0.05 };
 const IP_MAPS_PER_DAY = 5;
+// The free Apple allowance is small, so one live view per device per day.
+const IP_APPLE_PER_DAY = 1;
 export const IP_LOOKUPS_PER_DAY = 30;
 // Warn the visitor once they have used this share of the day's lookups.
 export const LOOKUP_WARN_AT = Math.ceil(IP_LOOKUPS_PER_DAY * 0.75);
@@ -99,6 +101,13 @@ export async function checkScanAllowed({ email, cid, ipHash, ip = '' }) {
   if (!testUser && !isAllowlistedIp(ip) && ipToday >= IP_MAPS_PER_DAY) return { ok: false, reason: 'ip' };
   if (s.usd + COST.map > budget()) return { ok: false, reason: 'over_budget' };
   return { ok: true };
+}
+
+export async function appleAllowedFor(ipHash, ip = '') {
+  if (isAllowlistedIp(ip)) return true;
+  const today = denverDay();
+  const used = (await listEvents()).filter((e) => e.type === 'apple_maps_request' && e.detail === ipHash && e.ts && denverDay(new Date(e.ts)) === today).length;
+  return used < IP_APPLE_PER_DAY;
 }
 
 export async function verifyTurnstile(token, ip) {

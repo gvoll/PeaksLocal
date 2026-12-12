@@ -127,12 +127,22 @@ export default async function handler(req, res) {
   await updateLead(ref, lead).catch((err) => console.error('Map lead update error:', err.message));
 
   await notifyOwner({
-    subject: `New map lead: ${business.title} (${name})`,
+    subject: `New map lead: ${business.title}, found ${lead.Found}`,
     lines: [
-      `${name} <${email}>${phone ? `, ${phone}` : ''}`,
-      `Business: ${business.title}, ${business.address}`,
-      `Search: "${keyword}". Found ${lead.Found}, top 3 at ${report.stats.top3}, avg ${report.stats.avg ?? 'n/a'}`,
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Phone: ${phone || 'not given'}`,
       `Marketing opt-in: ${lead['Marketing opt-in']}`,
+      '',
+      `Business: ${business.title}`,
+      `City: ${business.city || 'unknown'}`,
+      `Address: ${business.address || 'none listed (Service-Area Business)'}`,
+      '',
+      `Search: "${keyword}"`,
+      `Found: ${lead.Found} spots`,
+      `Top 3: ${report.stats.top3}`,
+      `Average position: ${report.stats.avg ?? 'n/a'}`,
+      '',
       `Result: ${resultUrl}`,
     ],
   }).catch((err) => console.error('Map notify error:', err.message));

@@ -64,7 +64,7 @@ export const mapStyles = `
 
 const SAMPLE_NOTE = 'Sample map. Yours shows your real rankings.';
 
-function Turnstile({ onToken }) {
+export function Turnstile({ onToken }) {
   const ref = useRef(null);
   useEffect(() => {
     if (!TURNSTILE_SITE_KEY || !ref.current) return undefined;

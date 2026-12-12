@@ -4,8 +4,9 @@ import Nav from '../components/Nav.jsx';
 import Footer from '../components/Footer.jsx';
 import SEO from '../components/SEO.jsx';
 import SampleVisibilityMap from '../components/SampleVisibilityMap.jsx';
-import { mapStyles } from './MapPage.jsx';
+import { mapStyles, Turnstile } from './MapPage.jsx';
 import { trackEvent } from '../lib/analytics.js';
+import { TOP3_BANDS, GOOGLE_ONLY_NOTE, topThreeSummary } from '../lib/mapTool/summary.js';
 
 const resultStyles = `
   .mr-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 20px; }
@@ -24,13 +25,25 @@ const resultStyles = `
   .mr-more button { margin-top: 10px; }
   .mr-meta { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; color: var(--mid); margin-top: 18px; line-height: 1.5; }
   .mr-print-row { margin-top: 14px; }
-  .mr-print-btn { display: inline-flex; align-items: center; background: #ffffff; color: var(--green); font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.88rem; padding: 9px 16px; border: 1.5px solid var(--green); border-radius: 6px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
+  .mr-print-btn { display: inline-flex; align-items: center; text-decoration: none; background: #ffffff; color: var(--green); font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.88rem; padding: 9px 16px; border: 1.5px solid var(--green); border-radius: 6px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
   .mr-print-btn:hover { background: var(--green); color: #ffffff; }
   .mr-watermark, .mr-print-foot { display: none; }
+  .mr-apple { margin-top: 16px; font-family: 'DM Sans', sans-serif; text-align: center; }
+  .mr-apple > p { font-size: 0.85rem; color: var(--mid); line-height: 1.5; margin: 8px 0 0; }
+  .mr-sum { font-family: 'DM Sans', sans-serif; color: var(--ink); margin: 0 0 20px; break-inside: avoid; }
+  .mr-sum-h { font-weight: 700; margin: 0 0 4px; line-height: 1.5; }
+  .mr-sum-sub { font-size: 0.85rem; color: var(--mid); margin: 0 0 12px; }
+  .mr-you { position: relative; height: 18px; font-size: 0.75rem; font-weight: 700; }
+  .mr-you span { position: absolute; transform: translateX(-6px); white-space: nowrap; }
+  .mr-bar { display: flex; gap: 2px; }
+  .mr-bar div { min-width: 0; font-size: 0.7rem; color: var(--mid); }
+  .mr-bar i { display: block; height: 12px; margin-bottom: 3px; }
+  .mr-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; font-size: 0.8rem; }
+  .mr-legend div { padding: 5px 8px; border: 1.5px solid transparent; border-radius: 6px; }
   @media print {
     @page { margin: 14mm; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    nav, footer, aside, .pl-hb, .mr-ctas, .mr-more, .mr-print-row, .svm-ai-cta { display: none !important; }
+    nav, footer, aside, .pl-hb, .mr-ctas, .mr-more, .mr-apple-ask, .mr-print-row, .svm-ai-cta { display: none !important; }
     main { padding-top: 0 !important; padding-bottom: 40px; }
     body { background: #ffffff !important; }
     .map-wrap { padding: 0 !important; }
@@ -52,6 +65,11 @@ export default function MapResultPage() {
   const [report, setReport] = useState(null);
   const [state, setState] = useState('loading');
   const [moreSent, setMoreSent] = useState(false);
+  const [apple, setApple] = useState(null);
+  const [appleBusy, setAppleBusy] = useState(false);
+  const [appleError, setAppleError] = useState('');
+  const [appleToken, setAppleToken] = useState('');
+  const [appleTry, setAppleTry] = useState(0);
 
   useEffect(() => {
     let alive = true;
@@ -60,6 +78,7 @@ export default function MapResultPage() {
       .then((data) => {
         if (!alive) return;
         setReport(data);
+        setApple(data.apple || null);
         setState('ready');
         trackEvent('map_result_view');
       })
@@ -79,8 +98,36 @@ export default function MapResultPage() {
     }).catch(() => {});
   }
 
+  async function wantApple() {
+    trackEvent('map_apple_click');
+    if (import.meta.env.VITE_TURNSTILE_SITE_KEY && !appleToken) {
+      setAppleError('Still running a quick security check. Please try again in a moment.');
+      return;
+    }
+    setAppleBusy(true);
+    setAppleError('');
+    try {
+      const r = await fetch('/api/map-apple', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, turnstileToken: appleToken }),
+      });
+      if (!r.ok) throw new Error(String(r.status));
+      const data = await r.json();
+      trackEvent(data.status === 'done' ? 'map_apple_shown' : 'map_apple_waitlisted');
+      setApple(data);
+    } catch {
+      // A security token works once, so get a fresh one for the next try.
+      setAppleToken('');
+      setAppleTry((n) => n + 1);
+      setAppleError('That did not work. Please try again.');
+    }
+    setAppleBusy(false);
+  }
+
   const b = report?.business;
   const s = report?.stats;
+  const summary = report ? topThreeSummary(report) : null;
   const taken = report ? new Date(report.createdAt).toLocaleString('en-US', { timeZone: 'America/Denver', dateStyle: 'medium', timeStyle: 'short' }) : '';
 
   return (
@@ -120,10 +167,28 @@ export default function MapResultPage() {
                       <div className="mr-stat"><b>{s.avg ?? 'n/a'}</b><span>average position</span></div>
                     </div>
 
-                    {report.takeaways?.length > 0 && (
+                    <div className="mr-sum">
+                      <p className="mr-sum-h">{summary.sentence}</p>
+                      <p className="mr-sum-sub">{summary.coverage}</p>
+                      <div className="mr-you"><span style={{ left: `${summary.markerPct}%` }}>&#9660; You</span></div>
+                      <div className="mr-bar">
+                        {TOP3_BANDS.map((band) => (
+                          <div key={band.label} style={{ flex: `${band.max - band.min + 1} 1 0` }}><i style={{ background: band.color }} />{band.min} to {band.max}</div>
+                        ))}
+                      </div>
+                      <div className="mr-legend">
+                        {TOP3_BANDS.map((band) => (
+                          <div key={band.label} style={band === summary.band ? { borderColor: band.color, fontWeight: 700 } : undefined}>
+                            <span style={{ color: band.color }} aria-hidden="true">&#9632;</span> {band.label}{band === summary.band && ' (yours)'}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {summary.takeaways.length > 0 && (
                       <>
                         <h2 className="mr-h2">What this means</h2>
-                        <ul className="mr-list">{report.takeaways.map((t) => <li key={t}>{t}</li>)}</ul>
+                        <ul className="mr-list">{summary.takeaways.map((t) => <li key={t}>{t}</li>)}</ul>
                       </>
                     )}
 
@@ -146,7 +211,7 @@ export default function MapResultPage() {
                       <Link to="/audit" className="btn-primary" style={{ justifyContent: 'center' }} onClick={() => trackEvent('map_audit_click')}>
                         Get your free full audit
                       </Link>
-                      <Link to="/contact" className="btn-ghost" style={{ justifyContent: 'center' }} onClick={() => trackEvent('map_call_click')}>
+                      <Link to="/contact" className="mr-print-btn" style={{ justifyContent: 'center' }} onClick={() => trackEvent('map_call_click')}>
                         Talk with us about these results
                       </Link>
                     </div>
@@ -157,7 +222,7 @@ export default function MapResultPage() {
                       ) : (
                         <>
                           Want maps for more search terms or locations, or to track this one monthly?
-                          <div><button type="button" className="btn-ghost" onClick={wantMore}>I want more maps</button></div>
+                          <div><button type="button" className="mr-print-btn" onClick={wantMore}>I want more maps</button></div>
                         </>
                       )}
                     </div>
@@ -170,9 +235,10 @@ export default function MapResultPage() {
                   <div>
                     <SampleVisibilityMap
                       ranks={report.ranks}
+                      platform="Google Maps"
                       aiPanel="locked"
-                      ariaLabel={`Local SEO Visibility Map for ${b.title}: found at ${s.found} of 25 spots, top 3 at ${s.top3}`}
-                      footnote={`PeaksLocal · peakslocal.com/map · Snapshot ${taken} MT · Spots about 1.2 miles apart`}
+                      ariaLabel={`Google Maps visibility map for ${b.title}: found at ${s.found} of 25 spots, top 3 at ${s.top3}`}
+                      footnote={`PeaksLocal · peakslocal.com/map · Google Maps snapshot ${taken} MT · Spots about 1.2 miles apart`}
                       onAuditClick={() => trackEvent('map_audit_click', { from: 'ai_panel' })}
                     />
                     <div className="map-explain">
@@ -182,7 +248,41 @@ export default function MapResultPage() {
                         <li>The number is where you rank there (1 is best).</li>
                         <li>Gray means not in the top 20.</li>
                       </ul>
+                      <p style={{ marginTop: 10, fontStyle: 'italic', fontSize: '0.8rem', lineHeight: 1.5 }}>
+                        {apple?.status === 'done'
+                          ? 'The first map is Google Maps and the second is Apple Maps. Bing ranks businesses its own way, and our FREE Full Audit reviews your listings there.'
+                          : GOOGLE_ONLY_NOTE}
+                      </p>
                     </div>
+
+                    {apple?.status === 'done' ? (
+                      <div className="mr-apple">
+                        <SampleVisibilityMap
+                          ranks={apple.ranks}
+                          platform="Apple Maps"
+                          aiPanel="stats"
+                          stats={{ found: apple.stats.found, total: 25, top3: apple.stats.top3 }}
+                          ariaLabel={`Apple Maps visibility map: found at ${apple.stats.found} of 25 locations, top 3 at ${apple.stats.top3}`}
+                          footnote={`PeaksLocal · peakslocal.com/map · Apple Maps snapshot ${new Date(apple.createdAt).toLocaleDateString('en-US', { timeZone: 'America/Denver', dateStyle: 'medium' })} · Spots about 1.2 miles apart`}
+                        />
+                        <p>Same search, same 25 locations as your Google Maps results.</p>
+                      </div>
+                    ) : (
+                      <div className="mr-apple mr-apple-ask">
+                        {apple ? (
+                          <p>Thanks! We have noted that you want your Apple Maps view and will be in touch.</p>
+                        ) : (
+                          <>
+                            <button type="button" className="mr-print-btn" disabled={appleBusy} onClick={wantApple}>
+                              {appleBusy ? 'Checking Apple Maps...' : 'Also want your Apple Maps view?'}
+                            </button>
+                            {appleBusy && <p>This takes up to a minute.</p>}
+                            {appleError && <p>{appleError}</p>}
+                            <Turnstile key={appleTry} onToken={setAppleToken} />
+                          </>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
               </>
