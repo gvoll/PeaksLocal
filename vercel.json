@@ -17,9 +17,9 @@
     { "source": "/our-team", "destination": "/about", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/blog/:slug", "destination": "/index.html" },
-    { "source": "/blog-preview/:id", "destination": "/index.html" },
-    { "source": "/map/r/:id", "destination": "/index.html" }
+    { "source": "/blog/:slug", "destination": "/app-shell.html" },
+    { "source": "/blog-preview/:id", "destination": "/app-shell.html" },
+    { "source": "/map/r/:id", "destination": "/app-shell.html" }
   ],
   "functions": {
     "api/map-scan.js": { "maxDuration": 90 },
@@ -39,6 +39,14 @@
           "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://*.googletagmanager.com https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.ctfassets.net https://*.google-analytics.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com; connect-src 'self' https://challenges.cloudflare.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.clarity.ms https://cdn.contentful.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
         }
       ]
+    },
+    {
+      "source": "/map/r/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
+    {
+      "source": "/blog-preview/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     },
     {
       "source": "/assets/(.*)",

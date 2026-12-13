@@ -33,8 +33,8 @@ const app = (
   </React.StrictMode>
 );
 
-// In production every route is prerendered to static HTML, so #root already
-// holds the real markup. createRoot() would throw that away and re-render the
+// In production real routes are prerendered to static HTML, so #root already
+// holds the real markup (addresses without a file get the empty app-shell.html). createRoot() would throw that away and re-render the
 // whole tree from scratch, which re-creates the LCP element and pushes LCP out
 // to whenever the JS bundle finishes executing. hydrateRoot() adopts the
 // existing DOM instead. `npm run dev` serves the unprerendered index.html with
