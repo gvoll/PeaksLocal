@@ -181,6 +181,21 @@ async function main() {
   }
   fs.writeFileSync(path.join(DIST, '404.html'), notFoundHtml);
 
+  // Addresses that have no prerendered file (map results, blog previews, posts
+  // published since the last build, mistyped blog links) are rewritten to this
+  // empty shell by vercel.json. Sending them the homepage instead flashed the
+  // homepage, broke hydration (React errors #418/#423) and gave shared map
+  // links the homepage's title and canonical.
+  const text = (content) => ({ toString: () => content });
+  fs.writeFileSync(path.join(DIST, 'app-shell.html'), buildPageHtml(baseTemplate, {
+    title: text('<title>PeaksLocal</title>'),
+    meta: text([
+      '<meta property="og:title" content="PeaksLocal" data-rh="true" />',
+      '<meta property="og:image" content="https://www.peakslocal.com/og-image.jpg" data-rh="true" />',
+    ].join('\n    ')),
+    link: text(''),
+  }, ''));
+
   await vite.close();
 
   const sitemapXml = buildSitemap(routes);

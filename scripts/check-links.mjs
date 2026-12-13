@@ -27,8 +27,8 @@ for (const file of walk(DIST).filter((f) => f.endsWith('index.html'))) {
   const html = fs.readFileSync(file, 'utf8').replace(/<script[\s\S]*?<\/script>/g, '');
   pages.set(route, { html, ids: new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])) });
 }
-const redirects = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'))
-  .redirects.map((r) => r.source));
+const vercel = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+const redirects = new Set(vercel.redirects.map((r) => r.source));
 
 const errors = [];
 const warnings = [];
@@ -46,6 +46,15 @@ function check(href, from, where) {
     return;
   }
   if (hash && !page.ids.has(hash)) report(`has no section "#${hash}" on ${route}`);
+}
+
+// 0. Rewritten addresses must get an empty page. Serving them a built page (the
+// homepage, once) breaks hydration on every visit.
+for (const { source, destination } of vercel.rewrites) {
+  const file = path.join(DIST, destination);
+  if (!fs.existsSync(file) || !fs.readFileSync(file, 'utf8').includes('<div id="root"></div>')) {
+    errors.push(`vercel.json rewrite ${source}: "${destination}" must be a built file with an empty #root`);
+  }
 }
 
 // 1. Links on the built pages.
