@@ -47,7 +47,13 @@ function scaleTable({ band, markerPct }) {
   return `<table ${t}><tr>${marker}</tr></table><table ${t}><tr>${bars}</tr><tr>${ranges}</tr></table><table ${t} style="margin-top:10px;"><tr>${legend(TOP3_BANDS[0])}${legend(TOP3_BANDS[1])}</tr><tr>${legend(TOP3_BANDS[2])}${legend(TOP3_BANDS[3])}</tr></table>`;
 }
 
-export function mapEmail({ report, firstName, resultUrl }) {
+export function mapEmail({ report, firstName, resultUrl, wantsApple = false }) {
+  // Tagged so GA4 can credit visits to the map email.
+  const mapUrl = `${resultUrl}?utm_source=map_email&utm_medium=email&utm_campaign=map_tool`;
+  // The Apple view is made on the results page, after this email has gone.
+  const appleLine = wantsApple
+    ? 'Your Apple Maps view is on your results page. If it has not loaded, tap the Apple Maps button there.'
+    : 'Want your Apple Maps view too? It is free on your results page.';
   const b = report.business;
   const s = report.stats;
   const subject = `Your Local SEO Visibility Map for ${b.title}`;
@@ -67,7 +73,7 @@ export function mapEmail({ report, firstName, resultUrl }) {
 </td></tr>
 <tr><td style="padding:0 32px;"><div style="background:#eef6f0;border-radius:8px;padding:9px 12px;margin:0 0 10px;text-align:center;color:#0f2440;font:800 18px Helvetica,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;">Google Maps</div>${gridTable(report.ranks, new Date(report.createdAt).toLocaleDateString('en-US', { timeZone: 'America/Denver', dateStyle: 'medium' }))}
 <p style="margin:14px 0 4px;color:#1a2b4a;font:600 11px Helvetica,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;">How to read your map</p>
-<ul style="margin:0;padding-left:18px;color:#4a6080;font:13px/1.5 Helvetica,Arial,sans-serif;"><li>Each dot is one spot around your business.</li><li>The number is your position there (1 is best).</li><li>Gray means not in the top 20.</li></ul><p style="margin:10px 0 0;color:#4a6080;font:italic 12px/1.5 Helvetica,Arial,sans-serif;">${GOOGLE_ONLY_NOTE}</p></td></tr>
+<ul style="margin:0;padding-left:18px;color:#4a6080;font:13px/1.5 Helvetica,Arial,sans-serif;"><li>Each dot is one spot around your business.</li><li>The number is your position there (1 is best).</li><li>Gray means not in the top 20.</li></ul><p style="margin:10px 0 0;color:#4a6080;font:italic 12px/1.5 Helvetica,Arial,sans-serif;">${GOOGLE_ONLY_NOTE}</p><p style="margin:10px 0 0;color:#0d1f35;font:13px/1.5 Helvetica,Arial,sans-serif;">${appleLine} <a href="${escapeHtml(mapUrl)}" style="color:#1e6b3c;font-weight:700;">Open your results</a></p></td></tr>
 <tr><td style="padding:20px 32px 0;">
 <table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr>
 <td align="center" style="background:#f0f2f5;border-radius:8px;padding:12px;"><div style="font-size:22px;font-weight:700;color:#0f2440;">${s.found} of ${s.total}</div><div style="font-size:12px;color:#4a6080;">spots where you appear</div></td>
@@ -82,7 +88,7 @@ export function mapEmail({ report, firstName, resultUrl }) {
 ${scaleTable(summary)}</td></tr>
 ${takeaways.length ? `<tr><td style="padding:16px 32px 0;"><div style="border-left:4px solid #1e6b3c;background:#f0f7f2;padding:12px 16px;color:#0d1f35;font-size:14px;line-height:1.55;"><strong>What this means</strong>${takeaways.map((t) => `<p style="margin:6px 0 0;">${escapeHtml(t)}</p>`).join('')}</div></td></tr>` : ''}
 <tr><td style="padding:24px 32px 8px;" align="center">
-<a href="${escapeHtml(resultUrl)}" style="display:inline-block;background:#1e6b3c;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:13px 26px;border-radius:6px;">See your full map and competitors</a>
+<a href="${escapeHtml(mapUrl)}" style="display:inline-block;background:#1e6b3c;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:13px 26px;border-radius:6px;">See your full map and competitors</a>
 </td></tr>
 <tr><td style="padding:20px 32px 0;">
 <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#0f2440;border-radius:10px;"><tr><td style="padding:22px 24px;color:#ffffff;">
@@ -108,8 +114,9 @@ Your Local SEO Visibility Map (Google Maps) for ${b.title} ("${report.keyword}")
 ${summary.sentence} ${summary.coverage}
 Your status: ${summary.band.label}
 ${GOOGLE_ONLY_NOTE}
+${appleLine}
 ${takeaways.length ? `\nWhat this means:\n${takeaways.map((t) => `- ${t}`).join('\n')}\n` : ''}
-See your full map and competitors: ${resultUrl}
+See your full map and competitors: ${mapUrl}
 
 ${AUDIT_HEADLINE}:
 ${AUDIT_BULLETS.map((t) => `- ${t}`).join('\n')}
@@ -121,10 +128,10 @@ Snapshot taken ${new Date(report.createdAt).toLocaleString('en-US', { timeZone: 
 }
 
 // Returns the Resend email id, or throws.
-export async function sendMapEmail({ to, report, firstName, resultUrl }) {
+export async function sendMapEmail({ to, report, firstName, resultUrl, wantsApple }) {
   const key = process.env.RESEND_API_KEY;
   if (!key) throw new Error('RESEND_API_KEY is not set');
-  const { subject, html, text } = mapEmail({ report, firstName, resultUrl });
+  const { subject, html, text } = mapEmail({ report, firstName, resultUrl, wantsApple });
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },

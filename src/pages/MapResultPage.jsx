@@ -65,11 +65,19 @@ function stars(rating) {
   return rating ? `${rating.toFixed(1)} ★` : 'n/a';
 }
 
+// "1169 S Huron St, Denver, CO 80223" gives "Denver, CO".
+function cityState(address) {
+  const parts = String(address || '').split(',').map((x) => x.trim());
+  const state = parts[parts.length - 1]?.match(/^[A-Z]{2}\b/)?.[0];
+  return state && parts.length >= 2 ? `${parts[parts.length - 2]}, ${state}` : '';
+}
+
 export default function MapResultPage() {
   const { id } = useParams();
   const [report, setReport] = useState(null);
   const [state, setState] = useState('loading');
   const [moreSent, setMoreSent] = useState(false);
+  const [moreError, setMoreError] = useState(false);
   const [apple, setApple] = useState(null);
   const [appleBusy, setAppleBusy] = useState(false);
   const [appleError, setAppleError] = useState('');
@@ -100,11 +108,19 @@ export default function MapResultPage() {
   async function wantMore() {
     trackEvent('map_more_maps_click');
     setMoreSent(true);
-    await fetch('/api/map-interest', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id }),
-    }).catch(() => {});
+    setMoreError(false);
+    try {
+      const r = await fetch('/api/map-interest', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id }),
+      });
+      if (!r.ok) throw new Error(String(r.status));
+    } catch {
+      trackEvent('map_more_maps_failed');
+      setMoreSent(false);
+      setMoreError(true);
+    }
   }
 
   useEffect(() => {
@@ -158,6 +174,13 @@ export default function MapResultPage() {
   const b = report?.business;
   const s = report?.stats;
   const summary = report ? topThreeSummary(report) : null;
+  // Passed in page state, not the address bar, so nothing shows up in links or analytics.
+  const auditState = b ? { prefill: {
+    businessName: b.title,
+    address: b.address || '',
+    cityState: cityState(b.address),
+    searchTerm: report.keyword,
+  } } : undefined;
   const taken = report ? new Date(report.createdAt).toLocaleString('en-US', { timeZone: 'America/Denver', dateStyle: 'medium', timeStyle: 'short' }) : '';
 
   return (
@@ -260,8 +283,8 @@ export default function MapResultPage() {
                     </ul>
 
                     <div className="mr-ctas">
-                      <Link to="/audit" className="btn-primary" style={{ justifyContent: 'center' }} onClick={() => trackEvent('map_audit_click')}>
-                        Get Your FREE Full Audit
+                      <Link to="/audit" state={auditState} className="btn-primary" style={{ justifyContent: 'center' }} onClick={() => trackEvent('map_audit_click')}>
+                        Get Your FREE Full Local SEO Audit
                       </Link>
                       <Link to="/contact" className="mr-print-btn" style={{ justifyContent: 'center' }} onClick={() => trackEvent('map_call_click')}>
                         Talk with us about these results
@@ -275,6 +298,7 @@ export default function MapResultPage() {
                         <>
                           Want maps for more search terms or locations, or to track this one monthly?
                           <div><button type="button" className="mr-blue-btn" onClick={wantMore}>I want more maps</button></div>
+                          {moreError && <p role="alert">That did not go through. Please try again.</p>}
                         </>
                       )}
                     </div>
@@ -289,6 +313,7 @@ export default function MapResultPage() {
                       ranks={report.ranks}
                       platform="Google Maps"
                       aiPanel="locked"
+                      auditState={auditState}
                       ariaLabel={`Google Maps visibility map for ${b.title}: found at ${s.found} of 25 spots, top 3 at ${s.top3}`}
                       footnote={`PeaksLocal · peakslocal.com/map · Google Maps snapshot ${taken} MT · Spots about 1.2 miles apart`}
                       onAuditClick={() => trackEvent('map_audit_click', { from: 'ai_panel' })}
