@@ -30,6 +30,10 @@ const resultStyles = `
   .mr-print-row { margin-top: 14px; }
   .mr-print-btn { display: inline-flex; align-items: center; text-decoration: none; background: #ffffff; color: var(--green); font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.88rem; padding: 9px 16px; border: 1.5px solid var(--green); border-radius: 6px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
   .mr-print-btn:hover { background: var(--green); color: #ffffff; }
+  @media (min-width: 861px) { .map-grid.mr-grid { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); } }
+  /* Keeps the map beside the details while they scroll. Only on screens tall
+     enough to show the whole column, and not once a second map is under it. */
+  @media screen and (min-width: 861px) and (min-height: 780px) { .mr-stick { position: sticky; top: 88px; } }
   .mr-watermark, .mr-print-foot { display: none; }
   .mr-apple { scroll-margin-top: 90px; margin-top: 16px; font-family: 'DM Sans', sans-serif; text-align: center; }
   .mr-apple-points { display: table; margin: 10px auto 0; padding-left: 18px; list-style: disc; text-align: left; font-size: 0.85rem; color: var(--mid); line-height: 1.6; }
@@ -53,6 +57,7 @@ const resultStyles = `
     body { background: #ffffff !important; }
     .map-wrap { padding: 0 !important; }
     .map-grid { display: block; }
+    .mr-grid .map-card { margin-top: 14px; }
     .map-card { box-shadow: none; border: none; padding: 0; margin-bottom: 18px; }
     .svm-card { box-shadow: none; break-inside: avoid; }
     .mr-table, .mr-stats { break-inside: avoid; }
@@ -218,7 +223,68 @@ export default function MapResultPage() {
                 </div>
                 <div className="mr-watermark" aria-hidden="true">PeaksLocal · peakslocal.com/map</div>
                 <div className="mr-print-foot">Prepared by PeaksLocal · peakslocal.com/map · Snapshot {taken} MT · Rankings vary by location, device and time.</div>
-                <div className="map-grid">
+                <div className="map-grid mr-grid">
+                  <div className={apple?.status === 'done' ? 'mr-maps' : 'mr-maps mr-stick'}>
+                    <SampleVisibilityMap
+                      ranks={report.ranks}
+                      platform="Google Maps"
+                      aiPanel="locked"
+                      auditState={auditState}
+                      ariaLabel={`Google Maps visibility map for ${b.title}: found at ${s.found} of 25 locations, top 3 at ${s.top3}`}
+                      footnote={`PeaksLocal · peakslocal.com/map · Google Maps snapshot ${taken} MT · Locations about 1.2 miles apart`}
+                      onAuditClick={() => trackEvent('map_audit_click', { from: 'ai_panel' })}
+                    />
+                    <div className="map-explain">
+                      <p className="map-explain-h">How to read your map</p>
+                      <ul>
+                        <li>Each dot is a location near your business.</li>
+                        <li>The number is where you rank there (1 is best).</li>
+                        <li>Gray means not in the top 20.</li>
+                      </ul>
+                    </div>
+
+                    {apple?.status === 'done' ? (
+                      <div className="mr-apple" id="apple-view">
+                        <SampleVisibilityMap
+                          ranks={apple.ranks}
+                          platform="Apple Maps"
+                          aiPanel="stats"
+                          stats={{ found: apple.stats.found, total: 25, top3: apple.stats.top3 }}
+                          ariaLabel={`Apple Maps visibility map: found at ${apple.stats.found} of 25 locations, top 3 at ${apple.stats.top3}`}
+                          footnote={`PeaksLocal · peakslocal.com/map · Apple Maps snapshot ${new Date(apple.createdAt).toLocaleDateString('en-US', { timeZone: 'America/Denver', dateStyle: 'medium' })} · Locations about 1.2 miles apart${apple.stats.failed ? ` · ${apple.stats.failed} of 25 locations could not be checked` : ''}`}
+                        />
+                        <ul className="mr-apple-points">
+                          <li>Same search and 25 locations as your Google map</li>
+                          <li>Differences are normal: each ranks its own way</li>
+                          <li>A snapshot of where you stand today</li>
+                        </ul>
+                      </div>
+                    ) : (
+                      <div className="mr-apple mr-apple-ask" id="apple-view">
+                        {apple ? (
+                          <p>
+                            {apple.reason === 'limit'
+                              ? 'Apple Maps views are limited to one a day per device. We have noted your request and will be in touch.'
+                              : 'We could not load your Apple Maps view just now. We have noted your request and will be in touch.'}
+                          </p>
+                        ) : (
+                          <>
+                            {appleBusy || (askedForApple && !appleError) ? (
+                              <div className="map-wait mr-apple-wait" role="status">
+                                <div className="map-spinner" aria-hidden="true" />
+                                <strong>Your Apple Maps view is being generated</strong>
+                                It will appear here in a few seconds.
+                              </div>
+                            ) : (
+                              <button type="button" className="mr-print-btn" onClick={wantApple}>Also want your Apple Maps view?</button>
+                            )}
+                            {appleError && <p>{appleError}</p>}
+                            <Turnstile key={appleTry} onToken={setAppleToken} />
+                          </>
+                        )}
+                      </div>
+                    )}
+                  </div>
                   <div className="map-card">
                     <div className="mr-stats">
                       <div className="mr-stat"><b>{s.found} of {s.total}</b><span>locations where you appear</span></div>
@@ -307,67 +373,6 @@ export default function MapResultPage() {
                       Snapshot taken {taken} MT. Rankings vary by location, device and time, so treat this as a dated snapshot, not a guarantee.
                       {s.failed > 0 && ` ${s.failed} of 25 locations could not be checked and show as gray.`}
                     </p>
-                  </div>
-                  <div>
-                    <SampleVisibilityMap
-                      ranks={report.ranks}
-                      platform="Google Maps"
-                      aiPanel="locked"
-                      auditState={auditState}
-                      ariaLabel={`Google Maps visibility map for ${b.title}: found at ${s.found} of 25 locations, top 3 at ${s.top3}`}
-                      footnote={`PeaksLocal · peakslocal.com/map · Google Maps snapshot ${taken} MT · Locations about 1.2 miles apart`}
-                      onAuditClick={() => trackEvent('map_audit_click', { from: 'ai_panel' })}
-                    />
-                    <div className="map-explain">
-                      <p className="map-explain-h">How to read your map</p>
-                      <ul>
-                        <li>Each dot is a location near your business.</li>
-                        <li>The number is where you rank there (1 is best).</li>
-                        <li>Gray means not in the top 20.</li>
-                      </ul>
-                    </div>
-
-                    {apple?.status === 'done' ? (
-                      <div className="mr-apple" id="apple-view">
-                        <SampleVisibilityMap
-                          ranks={apple.ranks}
-                          platform="Apple Maps"
-                          aiPanel="stats"
-                          stats={{ found: apple.stats.found, total: 25, top3: apple.stats.top3 }}
-                          ariaLabel={`Apple Maps visibility map: found at ${apple.stats.found} of 25 locations, top 3 at ${apple.stats.top3}`}
-                          footnote={`PeaksLocal · peakslocal.com/map · Apple Maps snapshot ${new Date(apple.createdAt).toLocaleDateString('en-US', { timeZone: 'America/Denver', dateStyle: 'medium' })} · Locations about 1.2 miles apart${apple.stats.failed ? ` · ${apple.stats.failed} of 25 locations could not be checked` : ''}`}
-                        />
-                        <ul className="mr-apple-points">
-                          <li>Same search and 25 locations as your Google map</li>
-                          <li>Differences are normal: each ranks its own way</li>
-                          <li>A snapshot of where you stand today</li>
-                        </ul>
-                      </div>
-                    ) : (
-                      <div className="mr-apple mr-apple-ask" id="apple-view">
-                        {apple ? (
-                          <p>
-                            {apple.reason === 'limit'
-                              ? 'Apple Maps views are limited to one a day per device. We have noted your request and will be in touch.'
-                              : 'We could not load your Apple Maps view just now. We have noted your request and will be in touch.'}
-                          </p>
-                        ) : (
-                          <>
-                            {appleBusy || (askedForApple && !appleError) ? (
-                              <div className="map-wait mr-apple-wait" role="status">
-                                <div className="map-spinner" aria-hidden="true" />
-                                <strong>Your Apple Maps view is being generated</strong>
-                                It will appear here in a few seconds.
-                              </div>
-                            ) : (
-                              <button type="button" className="mr-print-btn" onClick={wantApple}>Also want your Apple Maps view?</button>
-                            )}
-                            {appleError && <p>{appleError}</p>}
-                            <Turnstile key={appleTry} onToken={setAppleToken} />
-                          </>
-                        )}
-                      </div>
-                    )}
                   </div>
                 </div>
               </>
