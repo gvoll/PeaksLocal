@@ -11,7 +11,7 @@ import { TOP3_BANDS, GOOGLE_ONLY_NOTE, topThreeSummary } from './summary.js';
 const REPLY_TO = 'contact@peakslocal.com';
 // Tagged so GA4 can tell which audit requests started from the map email.
 const AUDIT_URL = 'https://www.peakslocal.com/audit?utm_source=map_email&utm_medium=email&utm_campaign=map_tool';
-const AUDIT_HEADLINE = 'Get a comprehensive FREE Full Local SEO Audit of your business';
+const AUDIT_HEADLINE = 'Get a comprehensive FREE Local SEO Audit of your business';
 const AUDIT_BULLETS = [
   'A current snapshot of the local visibility of your business',
   'Local SEO Report Card: your status across 7 key areas',
