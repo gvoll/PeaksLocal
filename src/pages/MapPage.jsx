@@ -15,6 +15,7 @@ export const mapStyles = `
   .map-wrap { background: var(--ash); padding: 56px 0 90px; }
   .map-head { text-align: center; max-width: 720px; margin: 0 auto 36px; }
   .map-h1 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 2.8rem; text-transform: uppercase; color: var(--navy); line-height: 1.05; margin: 8px 0 14px; }
+  .map-free { display: inline-block; background: #ffd35c; border-radius: 6px; padding: 0 12px; line-height: 1.12; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .map-lede { font-family: 'DM Sans', sans-serif; color: var(--mid); font-size: 1.05rem; line-height: 1.6; margin: 0; }
   .map-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 36px; align-items: start; max-width: 1040px; margin: 0 auto; }
   .map-card { background: var(--white); border: 1px solid var(--rule); border-radius: 16px; padding: 32px; box-shadow: 0 8px 40px rgba(15,36,64,0.1); }
@@ -275,8 +276,7 @@ export default function MapPage() {
         <section className="map-wrap">
           <div className="container">
             <div className="map-head">
-              <div className="section-eyebrow" style={{ color: 'var(--green)', justifyContent: 'center' }}>FREE TOOL</div>
-              <h1 className="map-h1">Free Local SEO Visibility Map</h1>
+              <h1 className="map-h1"><span className="map-free">Free</span> Local SEO Visibility Map</h1>
               <p className="map-lede">
                 See where your business ranks on Google Maps from 25 locations around your area, and who shows up above you. Want Apple Maps too? Add it free when you request your map.
                 Takes about a minute. Free, one map per business every 60 days.
