@@ -11,6 +11,7 @@ export const MAP_TOOL_PATH = '/local-seo-visibility-map';
 const styles = `
   .mtc { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; background: var(--white); border: 2px solid var(--green); border-radius: 12px; padding: 28px 24px; }
   .mtc-text { flex: 1 1 300px; min-width: 0; font-family: 'DM Sans', sans-serif; }
+  .mtc-free { display: inline-block; background: #ffd35c; color: var(--navy); border-radius: 4px; padding: 3px 14px; margin-bottom: 12px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.35rem; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.2; }
   .mtc h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.6rem; text-transform: uppercase; color: var(--navy); line-height: 1.1; margin: 0 0 12px; }
   .mtc ul { margin: 0 0 18px; padding-left: 18px; list-style: disc; font-size: 0.95rem; color: var(--mid); line-height: 1.6; }
   .mtc ul ul { margin: 2px 0 4px; list-style: circle; font-size: 0.88rem; }
@@ -23,14 +24,14 @@ export default function MapToolCallout({ heading, placement }) {
     <aside className="mtc" aria-label="Free Local SEO Visibility Map">
       <style dangerouslySetInnerHTML={{ __html: styles }} />
       <div className="mtc-text">
-        <div className="section-eyebrow" style={{ marginBottom: '10px' }}>Free tool</div>
+        <span className="mtc-free">Free</span>
         <h2>{heading}</h2>
         <ul>
           <li>
-            A color-coded heatmap of where you rank from 25 locations around your business
-            <ul><li>A snapshot of your visibility today for your search term</li></ul>
+            A color-coded heatmap of where you rank from 25 locations around your business based on your related search term
+            <ul><li>Note: this is a snapshot of your visibility today as these can evolve based on multiple variables</li></ul>
           </li>
-          <li>Both FREE Google and Apple Maps versions are available</li>
+          <li>Both Google and Apple Maps versions are available - FREE</li>
         </ul>
         <Link to={MAP_TOOL_PATH} className="btn-primary" style={{ textDecoration: 'none', textAlign: 'center' }} onClick={onClick}>
           Get Your FREE Local SEO Visibility Map
