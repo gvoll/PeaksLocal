@@ -6,6 +6,7 @@ import SEO from '../components/SEO.jsx';
 import SampleVisibilityMap from '../components/SampleVisibilityMap.jsx';
 import { trackEvent } from '../lib/analytics.js';
 import { jsonLdProps } from '../lib/jsonLd.js';
+import { sourceSummary } from '../lib/leadSource.js';
 
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || '';
 
@@ -236,7 +237,7 @@ export default function MapPage() {
     trackEvent('map_submit');
     if (wantsApple) trackEvent('map_apple_optin');
     const { ok, data } = await postJson('/api/map-scan', {
-      business, keyword, ...contact, wantsApple, fax: lookup.fax, turnstileToken: token, sourcePage: '/local-seo-visibility-map',
+      business, keyword, ...contact, wantsApple, fax: lookup.fax, turnstileToken: token, sourcePage: sourceSummary(),
     });
     setBusy(false);
     if (ok && data.status === 'done' && data.id) {

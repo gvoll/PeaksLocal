@@ -25,7 +25,8 @@
   ],
   "functions": {
     "api/map-scan.js": { "maxDuration": 90 },
-    "api/map-apple.js": { "maxDuration": 60 }
+    "api/map-apple.js": { "maxDuration": 60 },
+    "api/map-retry.js": { "maxDuration": 90 }
   },
   "headers": [
     {
