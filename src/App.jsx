@@ -78,6 +78,7 @@ function ScrollToTop() {
   const navType = useNavigationType();
   const keyRef = useRef(`${key}|${pathname}`);
   const prevRef = useRef(null);
+  const freshKeyRef = useRef(null);
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
@@ -95,7 +96,13 @@ function ScrollToTop() {
     const urlChanged = !prev || prev.pathname !== pathname || prev.hash !== hash;
     prevRef.current = { pathname, hash };
 
-    if (navType === 'POP') {
+    // The router calls every first page load 'POP'. Only a reload or Back/Forward
+    // should return to the old position; a fresh visit starts at the top.
+    // Remembered by entry, so React re-running this effect changes nothing.
+    if (!prev && window.performance?.getEntriesByType('navigation')[0]?.type === 'navigate') freshKeyRef.current = storeKey;
+    else if (freshKeyRef.current !== storeKey) freshKeyRef.current = null;
+    const freshVisit = freshKeyRef.current === storeKey;
+    if (navType === 'POP' && !freshVisit) {
       const saved = readScrollPosition(storeKey);
       if (saved !== null && !Number.isNaN(saved)) {
         restoreScroll(saved);

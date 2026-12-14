@@ -133,6 +133,18 @@ export default function MapPage() {
   const [note, setNote] = useState(null);
   const [queued, setQueued] = useState(false);
   const startedRef = useRef(false);
+  const cardRef = useRef(null);
+  const shownRef = useRef('1-false');
+
+  // Each step replaces the card's contents while the page stays where it was,
+  // so on a phone the next step can open near its bottom. Bring its top back.
+  useEffect(() => {
+    const view = `${step}-${queued}`;
+    if (shownRef.current === view) return;
+    shownRef.current = view;
+    const top = cardRef.current?.getBoundingClientRect().top;
+    if (top < 80) window.scrollTo({ top: top + window.scrollY - 80, behavior: 'instant' });
+  }, [step, queued]);
 
   const markStarted = () => {
     if (!startedRef.current) {
@@ -217,7 +229,7 @@ export default function MapPage() {
             </div>
 
             <div className="map-grid">
-              <div className="map-card">
+              <div className="map-card" ref={cardRef}>
                 {queued ? (
                   <div className="map-wait">
                     <strong>Thanks, your map request is in.</strong>
@@ -347,7 +359,7 @@ export default function MapPage() {
                       <Turnstile onToken={setToken} />
                       {error && <ErrorBox error={error} />}
                       <button type="submit" className="btn-primary" disabled={busy} style={{ width: '100%', justifyContent: 'center' }}>
-                        Get my free map
+                        Get Your FREE Local SEO Visibility Map
                       </button>
                       <p className="map-hint" style={{ textAlign: 'center' }}>
                         By requesting a map you agree to our <Link to="/privacy" style={{ color: 'var(--green)' }}>privacy policy</Link>.
