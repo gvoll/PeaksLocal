@@ -3,31 +3,37 @@ import { Link } from 'react-router-dom';
 
 const faqLink = { color: 'inherit', textDecoration: 'underline', textDecorationColor: 'rgba(58,173,100,0.5)', textUnderlineOffset: '3px' };
 
+// Each box reads at a glance: one short lead line, then short bullets.
 const problems = [
   {
     num: '01',
-    title: 'Invisible to \'Near Me\' Searches',
-    body: 'When someone searches "best [service] near me," on Google, through Siri, or by asking ChatGPT, the results come from verified business data. If your information is incomplete or inconsistent, AI systems skip you. Silently, every time.',
+    title: 'Missing From \'Near Me\' Searches',
+    lead: 'Customers search "near me." You may not come up.',
+    bullets: [
+      'Google, Siri and ChatGPT rely on business data they can trust',
+      'Incomplete or outdated details can leave you out',
+      'Customers choose who they see',
+    ],
   },
   {
     num: '02',
     title: 'Conflicting Business Information',
-    body: null,
-    renderBody: () => (
-      <>
-        Inconsistent <Link to="/faq#nap-consistency" style={faqLink}>names, addresses, or phone numbers</Link> across online directories can damage your trust rating with search engines. This confusion can cause your business to display incorrect information or not show up in search results at all.
-      </>
-    ),
+    lead: <>Mixed up <Link to="/faq#nap-consistency" style={faqLink}>names, addresses or phone numbers</Link> cost you.</>,
+    bullets: [
+      'Search engines trust your listing less',
+      'Customers get the wrong details',
+      'You can slip in search and map results',
+    ],
   },
   {
     num: '03',
-    title: 'Competitive Advantage',
-    body: null,
-    renderBody: () => (
-      <>
-        If competitors actively manage their <Link to="/faq#what-does-local-seo-include" style={faqLink}>local SEO</Link>, keeping their business information verified and consistent, they can surpass your visibility in search results, on maps, and within AI recommendations.
-      </>
-    ),
+    title: 'Competitors Pull Ahead',
+    lead: <>Businesses that manage their <Link to="/faq#what-does-local-seo-include" style={faqLink}>local SEO</Link> can outrank you:</>,
+    bullets: [
+      'In search results',
+      'On Google and Apple Maps',
+      'In AI recommendations',
+    ],
   },
 ];
 
@@ -38,6 +44,9 @@ const problems = [
 // prerendered CSS and caused an SSR/client hydration mismatch wherever this
 // component renders.
 const problemStyles = `
+        /* All three in one row, or all three stacked. Never two and one. */
+        .problem-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+        @media (max-width: 960px) { .problem-grid { grid-template-columns: minmax(0, 1fr); } }
         .problem-card {
           background: rgba(255,255,255,0.04);
           border: 1px solid rgba(255,255,255,0.08);
@@ -59,6 +68,10 @@ const problemStyles = `
           transform-origin: bottom;
           transition: transform 0.3s ease;
         }
+        .problem-lead { font-family: 'DM Sans', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--white); line-height: 1.45; margin: 0 0 14px; }
+        .problem-list { margin: 0; padding-left: 18px; list-style: disc; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; color: rgba(255,255,255,0.75); line-height: 1.5; }
+        .problem-list li { margin-bottom: 8px; }
+        .problem-list li::marker { color: var(--green-hi); }
         .problem-card:hover::before {
           transform: scaleY(1);
         }
@@ -128,11 +141,7 @@ export default function Problem() {
           </div>
 
           {/* Cards */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-            gap: '20px',
-          }}>
+          <div className="problem-grid">
             {problems.map((p, i) => (
               <div
                 key={p.num}
@@ -161,14 +170,10 @@ export default function Problem() {
                 }}>
                   {p.title}
                 </h3>
-                <p style={{
-                  fontFamily: "'DM Sans', sans-serif",
-                  fontSize: '0.9rem',
-                  color: 'var(--slate)',
-                  lineHeight: 1.7,
-                }}>
-                  {p.renderBody ? p.renderBody() : p.body}
-                </p>
+                <p className="problem-lead">{p.lead}</p>
+                <ul className="problem-list">
+                  {p.bullets.map((b) => <li key={b}>{b}</li>)}
+                </ul>
               </div>
             ))}
           </div>

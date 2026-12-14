@@ -27,12 +27,32 @@ const resultStyles = `
   .mr-blue-btn { background: var(--navy-soft); color: #ffffff; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.92rem; padding: 11px 22px; border: none; border-radius: 6px; cursor: pointer; transition: background 0.15s ease; }
   .mr-blue-btn:hover { background: var(--navy-mid); }
   .mr-meta { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; color: var(--mid); margin-top: 18px; line-height: 1.5; }
-  .mr-print-row { margin-top: 14px; }
   .mr-print-btn { display: inline-flex; align-items: center; text-decoration: none; background: #ffffff; color: var(--green); font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.88rem; padding: 9px 16px; border: 1.5px solid var(--green); border-radius: 6px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
   .mr-print-btn:hover { background: var(--green); color: #ffffff; }
+  @media (min-width: 861px) { .map-grid.mr-grid { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); } }
+  /* Keeps the Google map beside its numbers while they scroll, on screens tall
+     enough to show the whole column. */
+  @media screen and (min-width: 861px) and (min-height: 680px) { .mr-stick { position: sticky; top: 88px; } }
   .mr-watermark, .mr-print-foot { display: none; }
-  .mr-apple { scroll-margin-top: 90px; margin-top: 16px; font-family: 'DM Sans', sans-serif; text-align: center; }
-  .mr-apple-points { display: table; margin: 10px auto 0; padding-left: 18px; list-style: disc; text-align: left; font-size: 0.85rem; color: var(--mid); line-height: 1.6; }
+  .mr-platform { scroll-margin-top: 84px; margin-bottom: 36px; }
+  .mr-platform-h { max-width: 1040px; margin: 0 auto 16px; padding-bottom: 8px; border-bottom: 4px solid var(--green); font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.8rem; text-transform: uppercase; color: var(--navy); }
+  .mr-platform-apple .mr-platform-h { border-bottom-color: var(--navy); }
+  .mr-after { max-width: 640px; margin: 0 auto; }
+  .mr-after .mr-next { margin-top: 0; }
+  .mr-facts { max-width: 480px; margin: 0 auto; padding: 4px 18px; background: #ffffff; border: 1px solid var(--rule); border-radius: 12px; text-align: left; font-family: 'DM Sans', sans-serif; }
+  .mr-facts div { display: flex; gap: 12px; align-items: baseline; padding: 9px 0; }
+  .mr-facts div + div { border-top: 1px solid var(--rule); }
+  .mr-facts dt { flex: 0 0 64px; font-family: 'DM Mono', monospace; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate); }
+  .mr-facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; font-size: 0.95rem; font-weight: 600; color: var(--navy); line-height: 1.45; }
+  .mr-free-tag { margin: 0 0 14px; text-align: center; }
+  .mr-free-tag span { display: inline-block; background: #ffd35c; color: var(--navy); border-radius: 4px; padding: 5px 14px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.25rem; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.2; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .mr-save-mid { text-align: center; margin: -8px 0 28px; }
+  .mr-solid-btn { background: var(--navy); color: #ffffff; border: none; border-radius: 6px; padding: 13px 26px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
+  .mr-solid-btn:hover { background: var(--navy-soft); }
+  .mr-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-top: 16px; }
+  .mr-jump { background: var(--navy); color: #ffffff; border: 1.5px solid var(--navy); border-radius: 999px; padding: 10px 18px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
+  .mr-jump:hover { background: var(--navy-soft); }
+  .mr-apple { font-family: 'DM Sans', sans-serif; text-align: center; }
   .mr-apple-wait { border: 1px dashed var(--slate); border-radius: 10px; }
   .mr-apple > p { font-size: 0.85rem; color: var(--mid); line-height: 1.5; margin: 8px 0 0; }
   .mr-sum { font-family: 'DM Sans', sans-serif; color: var(--ink); margin: 0 0 20px; break-inside: avoid; }
@@ -53,6 +73,16 @@ const resultStyles = `
     body { background: #ffffff !important; }
     .map-wrap { padding: 0 !important; }
     .map-grid { display: block; }
+    .mr-grid .map-card { margin-top: 14px; }
+    .mr-platform { margin-bottom: 0; }
+    .mr-platform-h { break-after: avoid; }
+    .mr-platform-apple { break-before: page; }
+    .mr-after { max-width: none; }
+    .mr-grid .svm-card { max-width: 380px; }
+    .mr-list li { margin-bottom: 2px; }
+    .mr-table td { padding: 5px 8px; }
+    .mr-platform-h { margin-bottom: 10px; }
+    .mr-meta { margin-top: 8px; }
     .map-card { box-shadow: none; border: none; padding: 0; margin-bottom: 18px; }
     .svm-card { box-shadow: none; break-inside: avoid; }
     .mr-table, .mr-stats { break-inside: avoid; }
@@ -60,6 +90,11 @@ const resultStyles = `
     .mr-print-foot { display: block; position: fixed; bottom: 0; left: 0; right: 0; text-align: center; font-family: 'DM Sans', sans-serif; font-size: 11px; color: #4a6080; border-top: 1px solid #d5dde5; padding-top: 6px; background: #ffffff; }
   }
 `;
+
+function averageRank(ranks) {
+  const found = ranks.filter((r) => r != null);
+  return found.length ? Math.round((found.reduce((a, b) => a + b, 0) / found.length) * 10) / 10 : null;
+}
 
 function stars(rating) {
   return rating ? `${rating.toFixed(1)} ★` : 'n/a';
@@ -138,7 +173,7 @@ export default function MapResultPage() {
     const timer = setTimeout(() => {
       if (autoRan.current) return;
       trackEvent('map_apple_failed');
-      setAppleError('Tap the button to load your Apple Maps view.');
+      setAppleError('Tap the button to load your Apple Maps results.');
     }, 12000);
     return () => clearTimeout(timer);
   }, [askedForApple, state]);
@@ -185,7 +220,7 @@ export default function MapResultPage() {
 
   return (
     <>
-      <SEO title="Your Local SEO Visibility Map" description="Your free Local SEO Visibility Map from PeaksLocal." canonical="/map" noindex />
+      <SEO title="Your Local SEO Visibility Map" description="Your free Local SEO Visibility Map from PeaksLocal." canonical="/local-seo-visibility-map" noindex />
       <style dangerouslySetInnerHTML={{ __html: mapStyles + resultStyles }} />
       <Nav />
       <main style={{ paddingTop: '68px' }}>
@@ -195,31 +230,57 @@ export default function MapResultPage() {
             {state === 'missing' && (
               <div className="map-card" style={{ maxWidth: 560, margin: '0 auto', textAlign: 'center' }}>
                 <h1 className="map-h1" style={{ fontSize: '2rem' }}>Map not found</h1>
-                <p className="map-lede">This link may be mistyped. Check the link in your email, or <Link to="/map" style={{ color: 'var(--green)' }}>get a free map</Link>.</p>
+                <p className="map-lede">This link may be mistyped. Check the link in your email, or <Link to="/local-seo-visibility-map" style={{ color: 'var(--green)' }}>get a free map</Link>.</p>
               </div>
             )}
             {state === 'ready' && (
               <>
                 <div className="map-head">
-                  <div className="section-eyebrow" style={{ color: 'var(--green)', justifyContent: 'center' }}>YOUR LOCAL SEO VISIBILITY MAP</div>
                   <h1 className="map-h1">{b.title}</h1>
-                  <p className="map-lede">Searching <strong>"{report.keyword}"</strong> from 25 locations around {b.address || 'your Google Maps pin (Service-Area Business, so no public address)'}</p>
-                  {askedForApple && (
-                    <p className="map-lede mr-apple-note" role="status">
-                      {apple?.status === 'done' ? 'Your Apple Maps view is ready. ' : apple || appleError ? 'Your Apple Maps view did not load. ' : 'Your Apple Maps view is being generated. '}
-                      <button type="button" className="map-link" onClick={() => document.getElementById('apple-view')?.scrollIntoView({ behavior: 'smooth' })}>See it below</button>
-                    </p>
-                  )}
-                  <div className="mr-print-row">
-                    <button type="button" className="mr-print-btn" onClick={() => { trackEvent('map_print'); window.print(); }}>
-                      Save or print this map
+                  <p className="mr-free-tag"><span>FREE Local SEO Visibility Map</span></p>
+                  <dl className="mr-facts">
+                    <div><dt>Search</dt><dd>&ldquo;{report.keyword}&rdquo;</dd></div>
+                    <div><dt>Checked</dt><dd>25 locations</dd></div>
+                    <div><dt>Around</dt><dd>{b.address || 'Your Google Maps pin (Service-Area Business, so no public address)'}</dd></div>
+                  </dl>
+                  <div className="mr-actions">
+                    {(askedForApple || apple) && (
+                      <span className="mr-apple-note" role="status">
+                      <button type="button" className="mr-jump" onClick={() => { trackEvent('map_apple_jump'); document.getElementById('apple-view')?.scrollIntoView({ behavior: 'smooth' }); }}>
+                        Your Apple Maps Results{apple?.status === 'done' ? '' : apple || appleError ? ' (not loaded)' : ' (loading)'} &#8595;
+                      </button>
+                      </span>
+                    )}
+                    <button type="button" className="mr-print-btn mr-print-row" onClick={() => { trackEvent('map_print'); window.print(); }}>
+                      Save or Print {apple?.status === 'done' ? 'Maps' : 'Map'} + Details
                     </button>
                   </div>
                 </div>
                 <div className="mr-watermark" aria-hidden="true">PeaksLocal · peakslocal.com/map</div>
                 <div className="mr-print-foot">Prepared by PeaksLocal · peakslocal.com/map · Snapshot {taken} MT · Rankings vary by location, device and time.</div>
-                <div className="map-grid">
-                  <div className="map-card">
+                <section className="mr-platform" aria-labelledby="google-results">
+                  <h2 className="mr-platform-h" id="google-results">Google Maps results</h2>
+                  <div className="map-grid mr-grid">
+                    <div className="mr-maps mr-stick">
+                    <SampleVisibilityMap
+                      ranks={report.ranks}
+                      platform="Google Maps"
+                      aiPanel="locked"
+                      auditState={auditState}
+                      ariaLabel={`Google Maps visibility map for ${b.title}: found at ${s.found} of 25 locations, top 3 at ${s.top3}`}
+                      footnote={`PeaksLocal · peakslocal.com/map · Google Maps snapshot ${taken} MT · Locations about 1.2 miles apart`}
+                      onAuditClick={() => trackEvent('map_audit_click', { from: 'ai_panel' })}
+                    />
+                    <div className="map-explain">
+                      <p className="map-explain-h">How to read your map</p>
+                      <ul>
+                        <li>Each dot is a location near your business.</li>
+                        <li>The number is where you rank there (1 is best).</li>
+                        <li>Gray means not in the top 20.</li>
+                      </ul>
+                    </div>
+                    </div>
+                    <div className="map-card">
                     <div className="mr-stats">
                       <div className="mr-stat"><b>{s.found} of {s.total}</b><span>locations where you appear</span></div>
                       <div className="mr-stat"><b>{s.top3}</b><span>top 3 locations</span></div>
@@ -265,19 +326,90 @@ export default function MapResultPage() {
                         </table>
                       </>
                     )}
+                    </div>
+                  </div>
+                </section>
 
+                {apple?.status === 'done' ? (
+                  <section className="mr-platform mr-platform-apple" id="apple-view" aria-labelledby="apple-results">
+                    <h2 className="mr-platform-h" id="apple-results">Apple Maps results</h2>
+                    <div className="map-grid mr-grid">
+                      <div className="mr-maps">
+                        <SampleVisibilityMap
+                          ranks={apple.ranks}
+                          platform="Apple Maps"
+                          aiPanel="stats"
+                          stats={{ found: apple.stats.found, total: 25, top3: apple.stats.top3 }}
+                          ariaLabel={`Apple Maps visibility map: found at ${apple.stats.found} of 25 locations, top 3 at ${apple.stats.top3}`}
+                          footnote={`PeaksLocal · peakslocal.com/map · Apple Maps snapshot ${new Date(apple.createdAt).toLocaleDateString('en-US', { timeZone: 'America/Denver', dateStyle: 'medium' })} · Locations about 1.2 miles apart${apple.stats.failed ? ` · ${apple.stats.failed} of 25 locations could not be checked` : ''}`}
+                        />
+                      </div>
+                      <div className="map-card">
+                        <p className="mr-sum-h">Out of the {apple.stats.total} nearby locations we checked, you appear in Apple Maps' top 3 at {apple.stats.top3 || 'none'} of them.</p>
+                        <p className="mr-sum-sub">Same search and locations as your Google map.</p>
+                        <table className="mr-table">
+                          <thead><tr><th>Compare</th><th>Google</th><th>Apple</th></tr></thead>
+                          <tbody>
+                            <tr><td>Locations where you appear</td><td>{s.found} of {s.total}</td><td>{apple.stats.found} of {apple.stats.total}</td></tr>
+                            <tr><td>Top 3 locations</td><td>{s.top3}</td><td>{apple.stats.top3}</td></tr>
+                            <tr><td>Average position</td><td>{s.avg ?? 'n/a'}</td><td>{averageRank(apple.ranks) ?? 'n/a'}</td></tr>
+                          </tbody>
+                        </table>
+                        <ul className="mr-list mr-next">
+                          <li>Differences are normal: each ranks its own way</li>
+                          <li>A snapshot of where you stand today</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </section>
+                ) : (
+                  <section className="mr-platform mr-platform-apple mr-apple-ask" id="apple-view">
+                    {(apple || appleBusy || askedForApple) && <h2 className="mr-platform-h">Apple Maps results</h2>}
+                    <div className="mr-apple">
+                        {apple ? (
+                          <p>
+                            {apple.reason === 'limit'
+                              ? 'Apple Maps results are limited to one a day per device. We have noted your request and will be in touch.'
+                              : 'We could not load your Apple Maps results just now. We have noted your request and will be in touch.'}
+                          </p>
+                        ) : (
+                          <>
+                            {appleBusy || (askedForApple && !appleError) ? (
+                              <div className="map-wait mr-apple-wait" role="status">
+                                <div className="map-spinner" aria-hidden="true" />
+                                <strong>Your Apple Maps results are being generated</strong>
+                                They will appear here in a few seconds.
+                              </div>
+                            ) : (
+                              <button type="button" className="mr-print-btn" onClick={wantApple}>Also Want Your FREE Apple Maps Results?</button>
+                            )}
+                            {appleError && <p>{appleError}</p>}
+                            <Turnstile key={appleTry} onToken={setAppleToken} />
+                          </>
+                        )}
+                    </div>
+                  </section>
+                )}
+
+                <div className="mr-save-mid mr-print-row">
+                  <button type="button" className="mr-solid-btn" onClick={() => { trackEvent('map_print', { from: 'below_maps' }); window.print(); }}>
+                    Save or Print {apple?.status === 'done' ? 'Maps' : 'Map'} + Details
+                  </button>
+                </div>
+
+                <div className="map-card mr-after">
                     <ul className="mr-list mr-next">
                       {apple?.status === 'done' ? (
                         <>
                           <li>These maps cover Google Maps and Apple Maps</li>
                           <li>Bing ranks businesses its own way</li>
-                          <li>Our FREE Full Audit reviews your Bing listing</li>
+                          <li>Our FREE Full Local SEO Audit reviews your Bing listing</li>
                         </>
                       ) : (
                         <>
                           <li>This map covers Google Maps only</li>
                           <li>Apple Maps and Bing rank businesses their own way</li>
-                          <li>Our FREE Full Audit reviews your listings there</li>
+                          <li>Our FREE Full Local SEO Audit reviews your listings there</li>
                         </>
                       )}
                     </ul>
@@ -287,7 +419,7 @@ export default function MapResultPage() {
                         Get Your FREE Full Local SEO Audit
                       </Link>
                       <Link to="/contact" className="mr-print-btn" style={{ justifyContent: 'center' }} onClick={() => trackEvent('map_call_click')}>
-                        Talk with us about these results
+                        Talk With Us About These Results
                       </Link>
                     </div>
 
@@ -296,8 +428,8 @@ export default function MapResultPage() {
                         <>Thanks! We are adding more maps soon and will let you know.</>
                       ) : (
                         <>
-                          Want maps for more search terms or locations, or to track this one monthly?
-                          <div><button type="button" className="mr-blue-btn" onClick={wantMore}>I want more maps</button></div>
+                          Want maps for more search terms or business locations, or to track this one monthly?
+                          <div><button type="button" className="mr-blue-btn" onClick={wantMore}>I Want More Maps</button></div>
                           {moreError && <p role="alert">That did not go through. Please try again.</p>}
                         </>
                       )}
@@ -307,68 +439,6 @@ export default function MapResultPage() {
                       Snapshot taken {taken} MT. Rankings vary by location, device and time, so treat this as a dated snapshot, not a guarantee.
                       {s.failed > 0 && ` ${s.failed} of 25 locations could not be checked and show as gray.`}
                     </p>
-                  </div>
-                  <div>
-                    <SampleVisibilityMap
-                      ranks={report.ranks}
-                      platform="Google Maps"
-                      aiPanel="locked"
-                      auditState={auditState}
-                      ariaLabel={`Google Maps visibility map for ${b.title}: found at ${s.found} of 25 locations, top 3 at ${s.top3}`}
-                      footnote={`PeaksLocal · peakslocal.com/map · Google Maps snapshot ${taken} MT · Locations about 1.2 miles apart`}
-                      onAuditClick={() => trackEvent('map_audit_click', { from: 'ai_panel' })}
-                    />
-                    <div className="map-explain">
-                      <p className="map-explain-h">How to read your map</p>
-                      <ul>
-                        <li>Each dot is a location near your business.</li>
-                        <li>The number is where you rank there (1 is best).</li>
-                        <li>Gray means not in the top 20.</li>
-                      </ul>
-                    </div>
-
-                    {apple?.status === 'done' ? (
-                      <div className="mr-apple" id="apple-view">
-                        <SampleVisibilityMap
-                          ranks={apple.ranks}
-                          platform="Apple Maps"
-                          aiPanel="stats"
-                          stats={{ found: apple.stats.found, total: 25, top3: apple.stats.top3 }}
-                          ariaLabel={`Apple Maps visibility map: found at ${apple.stats.found} of 25 locations, top 3 at ${apple.stats.top3}`}
-                          footnote={`PeaksLocal · peakslocal.com/map · Apple Maps snapshot ${new Date(apple.createdAt).toLocaleDateString('en-US', { timeZone: 'America/Denver', dateStyle: 'medium' })} · Locations about 1.2 miles apart${apple.stats.failed ? ` · ${apple.stats.failed} of 25 locations could not be checked` : ''}`}
-                        />
-                        <ul className="mr-apple-points">
-                          <li>Same search and 25 locations as your Google map</li>
-                          <li>Differences are normal: each ranks its own way</li>
-                          <li>A snapshot of where you stand today</li>
-                        </ul>
-                      </div>
-                    ) : (
-                      <div className="mr-apple mr-apple-ask" id="apple-view">
-                        {apple ? (
-                          <p>
-                            {apple.reason === 'limit'
-                              ? 'Apple Maps views are limited to one a day per device. We have noted your request and will be in touch.'
-                              : 'We could not load your Apple Maps view just now. We have noted your request and will be in touch.'}
-                          </p>
-                        ) : (
-                          <>
-                            {appleBusy || (askedForApple && !appleError) ? (
-                              <div className="map-wait mr-apple-wait" role="status">
-                                <div className="map-spinner" aria-hidden="true" />
-                                <strong>Your Apple Maps view is being generated</strong>
-                                It will appear here in a few seconds.
-                              </div>
-                            ) : (
-                              <button type="button" className="mr-print-btn" onClick={wantApple}>Also want your Apple Maps view?</button>
-                            )}
-                            {appleError && <p>{appleError}</p>}
-                            <Turnstile key={appleTry} onToken={setAppleToken} />
-                          </>
-                        )}
-                      </div>
-                    )}
-                  </div>
                 </div>
               </>
             )}

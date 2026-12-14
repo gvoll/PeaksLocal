@@ -3,6 +3,7 @@ import { Link, useParams, Navigate } from 'react-router-dom';
 import Nav from '../components/Nav.jsx';
 import Footer from '../components/Footer.jsx';
 import SEO from '../components/SEO.jsx';
+import MapToolCallout from '../components/MapToolCallout.jsx';
 import { jsonLdProps } from '../lib/jsonLd.js';
 import { serveCities, getServeCity } from '../data/serveCities.js';
 
@@ -170,6 +171,13 @@ export default function ServeCityPage() {
             {city.landscape.map((parts, i) => (
               <RichText key={i} parts={parts} slug={city.slug} style={bodyTextStyle} />
             ))}
+          </div>
+        </section>
+
+        {/* Free map tool */}
+        <section style={{ background: nextBg(), padding: '48px 0' }}>
+          <div className="container" style={{ maxWidth: '800px' }}>
+            <MapToolCallout heading={`See your ${city.name} visibility heatmap on Google and Apple Maps`} placement={`city_${city.slug}`} />
           </div>
         </section>
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef } from 'react';
-import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation, useNavigationType } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
 import LandingPage from './pages/LandingPage.jsx';
 import PrivacyPolicy from './pages/PrivacyPolicy.jsx';
@@ -66,11 +66,19 @@ function restoreScroll(y) {
 // under the right history entry.
 const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
+// /map was the map page's first address and is still printed on reports.
+// vercel.json forwards it on the live site; this covers local previews.
+function OldMapAddress() {
+  const { search, hash } = useLocation();
+  return <Navigate to={`/local-seo-visibility-map${search}${hash}`} replace />;
+}
+
 function ScrollToTop() {
   const { pathname, hash, key } = useLocation();
   const navType = useNavigationType();
   const keyRef = useRef(`${key}|${pathname}`);
   const prevRef = useRef(null);
+  const freshKeyRef = useRef(null);
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
@@ -88,7 +96,13 @@ function ScrollToTop() {
     const urlChanged = !prev || prev.pathname !== pathname || prev.hash !== hash;
     prevRef.current = { pathname, hash };
 
-    if (navType === 'POP') {
+    // The router calls every first page load 'POP'. Only a reload or Back/Forward
+    // should return to the old position; a fresh visit starts at the top.
+    // Remembered by entry, so React re-running this effect changes nothing.
+    if (!prev && window.performance?.getEntriesByType('navigation')[0]?.type === 'navigate') freshKeyRef.current = storeKey;
+    else if (freshKeyRef.current !== storeKey) freshKeyRef.current = null;
+    const freshVisit = freshKeyRef.current === storeKey;
+    if (navType === 'POP' && !freshVisit) {
       const saved = readScrollPosition(storeKey);
       if (saved !== null && !Number.isNaN(saved)) {
         restoreScroll(saved);
@@ -144,7 +158,8 @@ export default function App() {
         {servicePages.map((p) => (
           <Route key={p.slug} path={`/${p.slug}`} element={<ServiceLandingPage slug={p.slug} />} />
         ))}
-        <Route path="/map" element={<MapPage />} />
+        <Route path="/local-seo-visibility-map" element={<MapPage />} />
+        <Route path="/map" element={<OldMapAddress />} />
         <Route path="/map/r/:id" element={<MapResultPage />} />
         <Route path="/privacy" element={<PrivacyPolicy />} />
         <Route path="/contact" element={<ContactPage />} />

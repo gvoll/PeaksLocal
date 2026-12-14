@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import Nav from '../components/Nav.jsx';
 import Footer from '../components/Footer.jsx';
 import SEO from '../components/SEO.jsx';
 import SampleVisibilityMap from '../components/SampleVisibilityMap.jsx';
 import { trackEvent } from '../lib/analytics.js';
+import { jsonLdProps } from '../lib/jsonLd.js';
 
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || '';
 
@@ -14,6 +15,7 @@ export const mapStyles = `
   .map-wrap { background: var(--ash); padding: 56px 0 90px; }
   .map-head { text-align: center; max-width: 720px; margin: 0 auto 36px; }
   .map-h1 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 2.8rem; text-transform: uppercase; color: var(--navy); line-height: 1.05; margin: 8px 0 14px; }
+  .map-free { display: inline-block; background: #ffd35c; border-radius: 6px; padding: 0 12px; line-height: 1.12; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .map-lede { font-family: 'DM Sans', sans-serif; color: var(--mid); font-size: 1.05rem; line-height: 1.6; margin: 0; }
   .map-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 36px; align-items: start; max-width: 1040px; margin: 0 auto; }
   .map-card { background: var(--white); border: 1px solid var(--rule); border-radius: 16px; padding: 32px; box-shadow: 0 8px 40px rgba(15,36,64,0.1); }
@@ -54,6 +56,16 @@ export const mapStyles = `
   .map-error a { color: #8a1c1c; font-weight: 600; }
   .map-error-contact { margin-top: 6px; }
   .map-link { background: none; border: none; padding: 0; color: var(--green); font-family: 'DM Sans', sans-serif; font-size: 0.85rem; cursor: pointer; text-decoration: underline; }
+  .map-about { max-width: 1040px; margin: 56px auto 0; font-family: 'DM Sans', sans-serif; }
+  .map-about h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.7rem; text-transform: uppercase; color: var(--navy); line-height: 1.1; margin: 0 0 18px; text-align: center; }
+  .map-how { list-style: none; margin: 0 0 48px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .map-how li { background: var(--white); border: 1px solid var(--rule); border-radius: 12px; padding: 18px; font-size: 0.9rem; color: var(--mid); line-height: 1.5; }
+  .map-how b { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--green); color: #ffffff; font-size: 0.85rem; margin-bottom: 10px; }
+  .map-how strong { display: block; color: var(--navy); font-size: 1rem; margin-bottom: 4px; }
+  .map-faq { max-width: 720px; margin: 0 auto; }
+  .map-faq details { background: var(--white); border: 1px solid var(--rule); border-radius: 10px; margin-bottom: 10px; }
+  .map-faq summary { cursor: pointer; padding: 14px 18px; font-weight: 700; font-size: 0.95rem; color: var(--navy); }
+  .map-faq details p { margin: 0; padding: 0 18px 16px; font-size: 0.9rem; color: var(--mid); line-height: 1.6; }
   .map-wait { text-align: center; padding: 30px 10px; font-family: 'DM Sans', sans-serif; color: var(--mid); }
   .map-wait strong { display: block; color: var(--navy); font-size: 1.1rem; margin-bottom: 6px; }
   .map-spinner { width: 38px; height: 38px; border: 4px solid var(--ash-deep); border-top-color: var(--green-hi); border-radius: 50%; margin: 0 auto 16px; animation: map-spin 0.9s linear infinite; }
@@ -67,10 +79,26 @@ export const mapStyles = `
     .map-grid { grid-template-columns: 1fr; }
     .map-h1 { font-size: 2.2rem; }
     .map-card { padding: 24px 18px; }
+    .map-how { grid-template-columns: 1fr; }
   }
 `;
 
 const SAMPLE_NOTE = 'Sample map. Yours shows your real rankings.';
+
+const HOW_STEPS = [
+  ['Find your business', 'Enter your business name and city, then pick your Google listing.'],
+  ['Enter a search term', 'Type what a customer would search, like "plumber" or "coffee shop".'],
+  ['Get your map', 'It appears on screen, usually in under a minute, and we email you a copy.'],
+];
+
+// Shown on the page and sent to search engines as FAQ data, so the two always match.
+const QUESTIONS = [
+  ['What does the local SEO visibility map check?', 'Where your business ranks on Google Maps for one search term, from 25 locations in a grid about 5 miles across, centered on your business. It also shows the competitors ranking around you.'],
+  ['Is it really free?', 'Yes. No credit card. You get one free map per business every 60 days.'],
+  ['Does it include Apple Maps?', 'Yes, if you want it. Check the box on the form or ask for it on your results page. Google and Apple often differ because each ranks businesses its own way.'],
+  ['What if my business has no storefront?', 'It still works. For a Service-Area Business with a hidden address, we check around your Google pin.'],
+  ['Why do rankings change from one location to the next?', 'Distance from the searcher is one of the main local ranking factors, along with how well your listing matches the search and how well known your business is.'],
+];
 
 export function Turnstile({ onToken }) {
   const ref = useRef(null);
@@ -110,7 +138,7 @@ async function postJson(url, body) {
 function ErrorBox({ error }) {
   return (
     <div className="map-error" role="alert">
-      {error.text}{error.audit && <> <Link to="/audit">Request a free full audit</Link>.</>}
+      {error.text}{error.audit && <> <Link to="/audit">Request a FREE Full Local SEO Audit</Link>.</>}
       {error.contact && (
         <div className="map-error-contact">Think this is a mistake? <Link to="/contact" target="_blank" rel="noreferrer">Contact us</Link>.</div>
       )}
@@ -120,7 +148,11 @@ function ErrorBox({ error }) {
 
 export default function MapPage() {
   const navigate = useNavigate();
-  const [step, setStep] = useState(1);
+  // Step 2 is its own history entry, so the browser's Back button returns to
+  // the business list. The entry alone is not enough: after a refresh there is
+  // no picked business, so the form starts over.
+  const location = useLocation();
+  const navType = useNavigationType();
   const [lookup, setLookup] = useState({ name: '', cityState: '', fax: '' });
   const [businesses, setBusinesses] = useState(null);
   const [business, setBusiness] = useState(null);
@@ -133,6 +165,35 @@ export default function MapPage() {
   const [note, setNote] = useState(null);
   const [queued, setQueued] = useState(false);
   const startedRef = useRef(false);
+  const cardRef = useRef(null);
+  const step = location.state?.step === 2 && business ? 2 : 1;
+  const waiting = busy && step === 2;
+  const shownRef = useRef({ view: '1-false-false', step: 1, key: location.key });
+  const here = location.pathname + location.search;
+
+  useEffect(() => {
+    if (location.state?.step === 2 && !business) navigate(here, { replace: true, state: null });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Each step replaces the card's contents while the page stays where it was,
+  // so on a phone the next screen can open near its bottom. Bring its top (or
+  // the error message) into view. Back and Forward keep their old position.
+  useEffect(() => {
+    const view = `${step}-${queued}-${waiting}`;
+    const shown = shownRef.current;
+    if (shown.view === view) return;
+    const byHistory = navType === 'POP' && shown.key !== location.key;
+    shownRef.current = { view, step, key: location.key };
+    if (shown.step !== step) setError(null);
+    if (byHistory) return;
+    const errorBox = !waiting && shown.step === step && cardRef.current?.querySelector('.map-error');
+    if (errorBox) {
+      errorBox.scrollIntoView({ block: 'center', behavior: 'instant' });
+      return;
+    }
+    const top = cardRef.current?.getBoundingClientRect().top;
+    if (top < 80) window.scrollTo({ top: top + window.scrollY - 80, behavior: 'instant' });
+  }, [step, queued, waiting]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const markStarted = () => {
     if (!startedRef.current) {
@@ -159,7 +220,8 @@ export default function MapPage() {
   function pickBusiness(b) {
     setBusiness(b);
     setKeyword((b.category || '').toLowerCase());
-    setStep(2);
+    setQueued(false);
+    navigate(here, { state: { step: 2 } });
     trackEvent('map_business_selected');
   }
 
@@ -174,12 +236,13 @@ export default function MapPage() {
     trackEvent('map_submit');
     if (wantsApple) trackEvent('map_apple_optin');
     const { ok, data } = await postJson('/api/map-scan', {
-      business, keyword, ...contact, wantsApple, fax: lookup.fax, turnstileToken: token, sourcePage: '/map',
+      business, keyword, ...contact, wantsApple, fax: lookup.fax, turnstileToken: token, sourcePage: '/local-seo-visibility-map',
     });
     setBusy(false);
     if (ok && data.status === 'done' && data.id) {
       trackEvent('map_scan_done');
-      navigate(`/map/r/${data.id}`, wantsApple ? { state: { apple: true } } : undefined);
+      // Take over the step 2 entry, so Back from the map is not a dead press.
+      navigate(`/map/r/${data.id}`, { replace: window.history.state?.usr?.step === 2, state: wantsApple ? { apple: true } : null });
       return;
     }
     if (ok && data.status === 'queued') {
@@ -194,22 +257,23 @@ export default function MapPage() {
   return (
     <>
       <SEO
-        title="Free Local SEO Visibility Map"
-        description="See where your business shows up on Google Maps across your area. Enter your business and get a free 5x5 Local SEO Visibility Map with your ranking at 25 locations, plus how you compare to the top competitors."
-        canonical="/map"
-        noindex
-        breadcrumbs={[{ name: 'Free Visibility Map', path: '/map' }]}
+        title="Free Local SEO Visibility Map for Google Maps"
+        description="Free local SEO visibility map: see where your business ranks on Google Maps from 25 nearby locations, and who shows up above you. Apple Maps optional."
+        canonical="/local-seo-visibility-map"
+        breadcrumbs={[{ name: 'Free Local SEO Visibility Map', path: '/local-seo-visibility-map' }]}
       />
-      {/* PRE-LAUNCH HOLD: remove `noindex` above, and `hidden: true` on /map in
-          scripts/prerender.mjs, when the tool is ready to be found in search. */}
       <style dangerouslySetInnerHTML={{ __html: mapStyles }} />
+      <script type="application/ld+json" {...jsonLdProps({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: QUESTIONS.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      })} />
       <Nav />
       <main style={{ paddingTop: '68px' }}>
         <section className="map-wrap">
           <div className="container">
             <div className="map-head">
-              <div className="section-eyebrow" style={{ color: 'var(--green)', justifyContent: 'center' }}>FREE TOOL</div>
-              <h1 className="map-h1">Free Local SEO Visibility Map</h1>
+              <h1 className="map-h1"><span className="map-free">Free</span> Local SEO Visibility Map</h1>
               <p className="map-lede">
                 See where your business ranks on Google Maps from 25 locations around your area, and who shows up above you. Want Apple Maps too? Add it free when you request your map.
                 Takes about a minute. Free, one map per business every 60 days.
@@ -217,8 +281,8 @@ export default function MapPage() {
             </div>
 
             <div className="map-grid">
-              <div className="map-card">
-                {queued ? (
+              <div className="map-card" ref={cardRef}>
+                {queued && step === 2 ? (
                   <div className="map-wait">
                     <strong>Thanks, your map request is in.</strong>
                     Our free maps are busy today. We will email your map within 1 business day.
@@ -251,7 +315,7 @@ export default function MapPage() {
                         {error && <ErrorBox error={error} />}
                         {!error && note && <div className="map-note">{note}</div>}
                         <button type="submit" className="btn-primary" disabled={busy} style={{ width: '100%', justifyContent: 'center' }}>
-                          {busy ? 'Searching...' : 'Find my business'}
+                          {busy ? 'Searching...' : 'Find My Business'}
                         </button>
                       </form>
                     ) : (
@@ -261,13 +325,13 @@ export default function MapPage() {
                             <p className="map-pick-h">Select your business to continue</p>
                             <p className="map-hint map-pick-sub">Click the listing that is yours.</p>
                             <ul className="map-hint map-pick-bul">
-                              <li>Multi-locations? Select the one you want to check right now</li>
+                              <li>Multiple locations? Select the one you want to check now</li>
                             </ul>
                             {businesses.map((b) => (
                               <button type="button" key={b.cid} className="map-choice" onClick={() => pickBusiness(b)}>
                                 <div>
                                   <strong>{b.title}</strong>
-                                  <span>{b.address || <>{b.city} · <em>Address not shown since Service-Area Business</em></>}{b.category ? ` · ${b.category}` : ''}</span>
+                                  <span>{b.address || <>{b.city} · <em>Address hidden (Service-Area Business)</em></>}{b.category ? ` · ${b.category}` : ''}</span>
                                 </div>
                                 <b className="map-choice-go">Select &rarr;</b>
                               </button>
@@ -277,10 +341,10 @@ export default function MapPage() {
                           <p className="map-hint" style={{ fontSize: '0.9rem' }}>We could not find that business on Google. Check the spelling and city, or try the name exactly as it appears on Google Maps.</p>
                         )}
                         <p className="map-hint">
-                          Not listed? <button type="button" className="map-link" onClick={() => setBusinesses(null)}>Search again</button>
+                          Not listed? <button type="button" className="map-link" onClick={() => setBusinesses(null)}>Search Again</button>
                         </p>
                         <div className="map-audit-box">
-                          <div className="map-audit-h">Or we can provide a comprehensive FREE Full Audit of your business:</div>
+                          <div className="map-audit-h">Or we can provide a comprehensive FREE Full Local SEO Audit of your business:</div>
                           <ul>
                             <li>We provide a current snapshot of the local visibility of your business</li>
                             <li>Local SEO Report Card: your status across 7 key areas (<Link to="/audit">see offering for more details</Link>)</li>
@@ -292,7 +356,7 @@ export default function MapPage() {
                             <li>Includes a free 15-minute walkthrough of your results</li>
                             <li>No obligation, no sales pressure</li>
                           </ul>
-                          <Link to="/audit" className="btn-primary" onClick={() => trackEvent('map_audit_click', { where: 'not_listed' })}>Request your FREE Full Audit</Link>
+                          <Link to="/audit" className="btn-primary" onClick={() => trackEvent('map_audit_click', { where: 'not_listed' })}>Request Your FREE Full Local SEO Audit</Link>
                         </div>
                       </div>
                     )}
@@ -303,7 +367,7 @@ export default function MapPage() {
                     <form className="map-form" onSubmit={handleScan}>
                       <div className="map-choice" style={{ cursor: 'default' }}>
                         <strong>{business.title}</strong>
-                        <span>{business.address || 'Service-Area Business: your address is hidden on Google on purpose, so we map around your Google pin.'} <button type="button" className="map-link" onClick={() => { setStep(1); setError(null); }}>Change</button></span>
+                        <span>{business.address || 'Service-Area Business: your address is hidden on Google on purpose, so we map around your Google pin.'} <button type="button" className="map-link" onClick={() => navigate(-1)}>Change</button></span>
                       </div>
                       <div>
                         <label className="map-label" htmlFor="map-keyword">What would a customer search?</label>
@@ -320,7 +384,7 @@ export default function MapPage() {
                       </div>
                       <label className="map-check map-apple-opt">
                         <input type="checkbox" checked={wantsApple} onChange={(e) => setWantsApple(e.target.checked)} />
-                        <span><strong>Also show my Apple Maps view (free)</strong><span className="map-bul">iPhone and Siri default to Apple Maps</span>
+                        <span><strong>Also show my Apple Maps results (free)</strong><span className="map-bul">iPhone and Siri default to Apple Maps</span>
                           <span className="map-bul">See how it compares with Google</span>
                           <span className="map-bul">Adds only a few seconds</span></span>
                       </label>
@@ -347,10 +411,10 @@ export default function MapPage() {
                       <Turnstile onToken={setToken} />
                       {error && <ErrorBox error={error} />}
                       <button type="submit" className="btn-primary" disabled={busy} style={{ width: '100%', justifyContent: 'center' }}>
-                        Get my free map
+                        Get Your FREE Local SEO Visibility Map
                       </button>
                       <p className="map-hint" style={{ textAlign: 'center' }}>
-                        By requesting a map you agree to our <Link to="/privacy" style={{ color: 'var(--green)' }}>privacy policy</Link>.
+                        By requesting a map you agree to our <Link to="/privacy" target="_blank" rel="noreferrer" style={{ color: 'var(--green)' }}>privacy policy</Link>.
                       </p>
                     </form>
                   </>
@@ -369,6 +433,23 @@ export default function MapPage() {
                 </div>
               </div>
             </div>
+
+            {step === 1 && !businesses && (
+              <div className="map-about">
+                <h2>How the free visibility map works</h2>
+                <ol className="map-how">
+                  {HOW_STEPS.map(([title, text], i) => (
+                    <li key={title}><b>{i + 1}</b><strong>{title}</strong>{text}</li>
+                  ))}
+                </ol>
+                <div className="map-faq">
+                  <h2>Common questions</h2>
+                  {QUESTIONS.map(([q, a]) => (
+                    <details key={q}><summary>{q}</summary><p>{a}</p></details>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </section>
       </main>

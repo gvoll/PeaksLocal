@@ -29,7 +29,7 @@ export default async function handler(req, res) {
     const earlier = await getResult(`${id}:apple`);
     if (earlier?.status === 'done') return res.status(200).json(earlier);
     if (earlier?.status === 'running' && Date.now() - Date.parse(earlier.at) < 90_000) {
-      return res.status(429).json({ error: 'Your Apple Maps view is already being checked.' });
+      return res.status(429).json({ error: 'Your Apple Maps results are already being checked.' });
     }
 
     const ip = clientIp(req);
@@ -37,7 +37,7 @@ export default async function handler(req, res) {
       await alertFailure(id, report.business.title, 'The Cloudflare security check did not pass.');
       return res.status(400).json({ error: 'The security check did not pass. Please refresh the page and try again.' });
     }
-    if (running.has(id)) return res.status(429).json({ error: 'Your Apple Maps view is already being checked.' });
+    if (running.has(id)) return res.status(429).json({ error: 'Your Apple Maps results are already being checked.' });
     running.add(id);
     claimed = true;
 
