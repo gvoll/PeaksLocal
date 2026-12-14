@@ -413,20 +413,20 @@ export default function MapResultPage() {
                         <>
                           <li>These maps cover Google Maps and Apple Maps</li>
                           <li>Bing ranks businesses its own way</li>
-                          <li>Our Full FREE Local SEO Audit reviews your Bing listing</li>
+                          <li>Our FREE Full Local SEO Audit reviews your Bing listing</li>
                         </>
                       ) : (
                         <>
                           <li>This map covers Google Maps only</li>
                           <li>Apple Maps and Bing rank businesses their own way</li>
-                          <li>Our Full FREE Local SEO Audit reviews your listings there</li>
+                          <li>Our FREE Full Local SEO Audit reviews your listings there</li>
                         </>
                       )}
                     </ul>
 
                     <div className="mr-ctas">
                       <Link to="/audit" state={auditState} className="btn-primary" style={{ justifyContent: 'center' }} onClick={() => trackEvent('map_audit_click')}>
-                        Get Your Full FREE Local SEO Audit
+                        Get Your FREE Full Local SEO Audit
                       </Link>
                       <Link to="/contact" className="mr-print-btn" style={{ justifyContent: 'center' }} onClick={() => trackEvent('map_call_click')}>
                         Talk With Us About These Results

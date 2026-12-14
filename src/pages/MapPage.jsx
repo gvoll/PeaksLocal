@@ -139,7 +139,7 @@ async function postJson(url, body) {
 function ErrorBox({ error }) {
   return (
     <div className="map-error" role="alert">
-      {error.text}{error.audit && <> <Link to="/audit">Request a Full FREE Local SEO Audit</Link>.</>}
+      {error.text}{error.audit && <> <Link to="/audit">Request a FREE Full Local SEO Audit</Link>.</>}
       {error.contact && (
         <div className="map-error-contact">Think this is a mistake? <Link to="/contact" target="_blank" rel="noreferrer">Contact us</Link>.</div>
       )}
@@ -357,7 +357,7 @@ export default function MapPage() {
                             <li>Includes a free 15-minute walkthrough of your results</li>
                             <li>No obligation, no sales pressure</li>
                           </ul>
-                          <Link to="/audit" className="btn-primary" onClick={() => trackEvent('map_audit_click', { where: 'not_listed' })}>Request Your Full FREE Local SEO Audit</Link>
+                          <Link to="/audit" className="btn-primary" onClick={() => trackEvent('map_audit_click', { where: 'not_listed' })}>Request Your FREE Full Local SEO Audit</Link>
                         </div>
                       </div>
                     )}

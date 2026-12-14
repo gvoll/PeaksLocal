@@ -10,7 +10,7 @@ export const TOP3_BANDS = [
 // Takeaway lines that repeat the top 3 sentence (older saved reports include them).
 const REPEATS_HEADLINE = /^(You hold a top 3|You are in the top 3|You show up in)/;
 
-export const GOOGLE_ONLY_NOTE = 'This map checks Google only. Apple Maps and Bing rank businesses their own way, and our Full FREE Local SEO Audit reviews your listings there.';
+export const GOOGLE_ONLY_NOTE = 'This map checks Google only. Apple Maps and Bing rank businesses their own way, and our FREE Full Local SEO Audit reviews your listings there.';
 
 export function topThreeSummary(report) {
   const { top3, total } = report.stats;
