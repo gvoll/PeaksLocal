@@ -13,6 +13,7 @@ const styles = `
   .mtc-text { flex: 1 1 300px; min-width: 0; font-family: 'DM Sans', sans-serif; }
   .mtc-free { display: inline-block; background: #ffd35c; color: var(--navy); border-radius: 4px; padding: 3px 14px; margin-bottom: 12px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.35rem; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.2; }
   .mtc h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.6rem; text-transform: uppercase; color: var(--navy); line-height: 1.1; margin: 0 0 12px; }
+  .mtc-self { margin: 0 0 14px; font-size: 1.02rem; font-weight: 700; color: var(--navy); line-height: 1.45; }
   .mtc ul { margin: 0 0 18px; padding-left: 18px; list-style: disc; font-size: 0.95rem; color: var(--mid); line-height: 1.6; }
   .mtc ul ul { margin: 2px 0 4px; list-style: circle; font-size: 0.88rem; }
   .mtc-sample { display: block; flex: 0 1 240px; margin: 0 auto; text-decoration: none; }
@@ -26,6 +27,7 @@ export default function MapToolCallout({ heading, placement }) {
       <div className="mtc-text">
         <span className="mtc-free">Free</span>
         <h2>{heading}</h2>
+        <p className="mtc-self">Self-serve: run it yourself in about a minute. No sales call, no credit card.</p>
         <ul>
           <li>
             A color-coded heatmap of where you rank from 25 locations around your business based on your related search term
