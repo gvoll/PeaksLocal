@@ -12,6 +12,8 @@
       "destination": "https://www.peakslocal.com/$1",
       "permanent": true
     },
+    { "source": "/map", "destination": "/local-seo-visibility-map", "permanent": true },
+    { "source": "/map/", "destination": "/local-seo-visibility-map", "permanent": true },
     { "source": "/team", "destination": "/about", "permanent": true },
     { "source": "/about-us", "destination": "/about", "permanent": true },
     { "source": "/our-team", "destination": "/about", "permanent": true }

@@ -185,7 +185,7 @@ export default function MapResultPage() {
 
   return (
     <>
-      <SEO title="Your Local SEO Visibility Map" description="Your free Local SEO Visibility Map from PeaksLocal." canonical="/map" noindex />
+      <SEO title="Your Local SEO Visibility Map" description="Your free Local SEO Visibility Map from PeaksLocal." canonical="/local-seo-visibility-map" noindex />
       <style dangerouslySetInnerHTML={{ __html: mapStyles + resultStyles }} />
       <Nav />
       <main style={{ paddingTop: '68px' }}>
@@ -195,7 +195,7 @@ export default function MapResultPage() {
             {state === 'missing' && (
               <div className="map-card" style={{ maxWidth: 560, margin: '0 auto', textAlign: 'center' }}>
                 <h1 className="map-h1" style={{ fontSize: '2rem' }}>Map not found</h1>
-                <p className="map-lede">This link may be mistyped. Check the link in your email, or <Link to="/map" style={{ color: 'var(--green)' }}>get a free map</Link>.</p>
+                <p className="map-lede">This link may be mistyped. Check the link in your email, or <Link to="/local-seo-visibility-map" style={{ color: 'var(--green)' }}>get a free map</Link>.</p>
               </div>
             )}
             {state === 'ready' && (

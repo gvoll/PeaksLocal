@@ -174,7 +174,7 @@ export default function MapPage() {
     trackEvent('map_submit');
     if (wantsApple) trackEvent('map_apple_optin');
     const { ok, data } = await postJson('/api/map-scan', {
-      business, keyword, ...contact, wantsApple, fax: lookup.fax, turnstileToken: token, sourcePage: '/map',
+      business, keyword, ...contact, wantsApple, fax: lookup.fax, turnstileToken: token, sourcePage: '/local-seo-visibility-map',
     });
     setBusy(false);
     if (ok && data.status === 'done' && data.id) {
@@ -196,9 +196,9 @@ export default function MapPage() {
       <SEO
         title="Free Local SEO Visibility Map"
         description="See where your business shows up on Google Maps across your area. Enter your business and get a free 5x5 Local SEO Visibility Map with your ranking at 25 locations, plus how you compare to the top competitors."
-        canonical="/map"
+        canonical="/local-seo-visibility-map"
         noindex
-        breadcrumbs={[{ name: 'Free Visibility Map', path: '/map' }]}
+        breadcrumbs={[{ name: 'Free Visibility Map', path: '/local-seo-visibility-map' }]}
       />
       {/* PRE-LAUNCH HOLD: remove `noindex` above, and `hidden: true` on /map in
           scripts/prerender.mjs, when the tool is ready to be found in search. */}

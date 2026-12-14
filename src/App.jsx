@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef } from 'react';
-import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation, useNavigationType } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
 import LandingPage from './pages/LandingPage.jsx';
 import PrivacyPolicy from './pages/PrivacyPolicy.jsx';
@@ -65,6 +65,13 @@ function restoreScroll(y) {
 // before the scroll event that a route swap triggers, so that event is saved
 // under the right history entry.
 const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
+// /map was the map page's first address and is still printed on reports.
+// vercel.json forwards it on the live site; this covers local previews.
+function OldMapAddress() {
+  const { search, hash } = useLocation();
+  return <Navigate to={`/local-seo-visibility-map${search}${hash}`} replace />;
+}
 
 function ScrollToTop() {
   const { pathname, hash, key } = useLocation();
@@ -144,7 +151,8 @@ export default function App() {
         {servicePages.map((p) => (
           <Route key={p.slug} path={`/${p.slug}`} element={<ServiceLandingPage slug={p.slug} />} />
         ))}
-        <Route path="/map" element={<MapPage />} />
+        <Route path="/local-seo-visibility-map" element={<MapPage />} />
+        <Route path="/map" element={<OldMapAddress />} />
         <Route path="/map/r/:id" element={<MapResultPage />} />
         <Route path="/privacy" element={<PrivacyPolicy />} />
         <Route path="/contact" element={<ContactPage />} />
