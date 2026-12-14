@@ -8,8 +8,9 @@ import { trackEvent } from '../lib/analytics.js';
 import './HolidayBanner.css';
 
 const ARTICLE_PATH = '/blog/holiday-hours-checklist-google-apple-bing-website';
-// Not shown on the checklist itself, or over the audit form.
-const HIDDEN_PATHS = [ARTICLE_PATH, '/audit'];
+// Not shown on the checklist itself, or over the audit form, the map tool form
+// or a visitor's map report.
+const HIDDEN_PATHS = [ARTICLE_PATH, '/audit', '/local-seo-visibility-map', '/map'];
 // Midnight at the start of January 1, 2027, in the visitor's own time zone.
 const ENDS_AT = new Date(2027, 0, 1).getTime();
 const STORAGE_KEY = 'pl-holiday-banner-hidden-until';
@@ -44,7 +45,7 @@ const PLATFORMS = [
 export default function HolidayBanner() {
   const { pathname } = useLocation();
   const path = pathname.replace(/\/+$/, '') || '/';
-  const blocked = HIDDEN_PATHS.includes(path);
+  const blocked = HIDDEN_PATHS.includes(path) || path.startsWith('/map/r/');
   // Both start false so the prerendered HTML never contains the banner.
   const [ready, setReady] = useState(false);
   const [closed, setClosed] = useState(false);
