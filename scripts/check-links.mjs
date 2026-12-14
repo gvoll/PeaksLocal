@@ -67,6 +67,16 @@ for (const [route, { html }] of pages) {
   }
 }
 
+// The free map card must stay on every city page and Maps blog post.
+let mapCards = 0;
+for (const [route, { html }] of pages) {
+  const title = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '';
+  const needsCard = route.startsWith('/serve/') || (route.startsWith('/blog/') && /\bmaps?\b|\bmap pack\b/i.test(title));
+  if (!needsCard) continue;
+  mapCards += 1;
+  if (!html.includes('aria-label="Free Local SEO Visibility Map"')) errors.push(`page ${route}: free map card is missing`);
+}
+
 // 2. Scroll targets set in JavaScript. All of them scroll within the homepage.
 const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 let jsTargets = 0;
@@ -106,4 +116,4 @@ if (errors.length) {
   [...new Set(errors)].forEach((e) => console.error(`  ${e}`));
   process.exit(1);
 }
-console.log(`[check-links] ${checked} links and targets checked on ${pages.size} pages, none broken${warnings.length ? ` (${warnings.length} blog warnings)` : ''}.`);
+console.log(`[check-links] ${checked} links and targets checked on ${pages.size} pages, none broken, free map card on ${mapCards} pages${warnings.length ? ` (${warnings.length} blog warnings)` : ''}.`);

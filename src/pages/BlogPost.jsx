@@ -7,6 +7,7 @@ import Footer from '../components/Footer.jsx';
 import { getPostBySlug, getPostByEntryId } from '../lib/contentful.js';
 import { getPreload } from '../lib/preload.js';
 import SEO from '../components/SEO.jsx';
+import MapToolCallout from '../components/MapToolCallout.jsx';
 import { jsonLdProps } from '../lib/jsonLd.js';
 import { DEFAULT_CATEGORY, getCategory } from '../lib/categories.js';
 
@@ -27,6 +28,10 @@ function formatDate(dateString) {
     timeZone: 'UTC',
   });
 }
+
+// Posts with "Maps" or "map pack" in the title get the free map card, so new
+// Maps posts pick it up without editing anything in Contentful.
+const MAPS_POST = /\bmaps?\b|\bmap pack\b/i;
 
 function textFromNode(node) {
   if (!node) return '';
@@ -252,6 +257,12 @@ export default function BlogPost() {
                     <p className="blog-post-paragraph">No post content available.</p>
                   )}
                 </section>
+
+                {MAPS_POST.test(post.title) && (
+                  <div style={{ margin: '40px 0' }}>
+                    <MapToolCallout heading="See where your business ranks on Google Maps" placement="blog_maps" />
+                  </div>
+                )}
 
                 {post.externalLink && (
                   <div className="blog-post-external-wrap">
