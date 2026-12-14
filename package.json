@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender.mjs && node scripts/check-links.mjs",
+    "build": "vite build && node scripts/prerender.mjs && node scripts/check-links.mjs && node scripts/check-map-limits.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
