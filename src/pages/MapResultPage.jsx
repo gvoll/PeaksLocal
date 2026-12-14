@@ -44,6 +44,11 @@ const resultStyles = `
   .mr-facts div + div { border-top: 1px solid var(--rule); }
   .mr-facts dt { flex: 0 0 64px; font-family: 'DM Mono', monospace; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate); }
   .mr-facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; font-size: 0.95rem; font-weight: 600; color: var(--navy); line-height: 1.45; }
+  .mr-free-tag { margin: 0 0 14px; text-align: center; }
+  .mr-free-tag span { display: inline-block; background: #ffd35c; color: var(--navy); border-radius: 4px; padding: 5px 14px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.25rem; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.2; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .mr-save-mid { text-align: center; margin: -8px 0 28px; }
+  .mr-solid-btn { background: var(--navy); color: #ffffff; border: none; border-radius: 6px; padding: 13px 26px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
+  .mr-solid-btn:hover { background: var(--navy-soft); }
   .mr-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-top: 16px; }
   .mr-jump { background: var(--navy); color: #ffffff; border: 1.5px solid var(--navy); border-radius: 999px; padding: 10px 18px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
   .mr-jump:hover { background: var(--navy-soft); }
@@ -231,8 +236,8 @@ export default function MapResultPage() {
             {state === 'ready' && (
               <>
                 <div className="map-head">
-                  <div className="section-eyebrow" style={{ color: 'var(--green)', justifyContent: 'center' }}>YOUR FREE LOCAL SEO VISIBILITY MAP</div>
                   <h1 className="map-h1">{b.title}</h1>
+                  <p className="mr-free-tag"><span>FREE Local SEO Visibility Map</span></p>
                   <dl className="mr-facts">
                     <div><dt>Search</dt><dd>&ldquo;{report.keyword}&rdquo;</dd></div>
                     <div><dt>Checked</dt><dd>25 locations</dd></div>
@@ -386,6 +391,12 @@ export default function MapResultPage() {
                   </section>
                 )}
 
+                <div className="mr-save-mid mr-print-row">
+                  <button type="button" className="mr-solid-btn" onClick={() => { trackEvent('map_print', { from: 'below_maps' }); window.print(); }}>
+                    Save or Print {apple?.status === 'done' ? 'Maps' : 'Map'} + Details
+                  </button>
+                </div>
+
                 <div className="map-card mr-after">
                     <ul className="mr-list mr-next">
                       {apple?.status === 'done' ? (
@@ -410,9 +421,6 @@ export default function MapResultPage() {
                       <Link to="/contact" className="mr-print-btn" style={{ justifyContent: 'center' }} onClick={() => trackEvent('map_call_click')}>
                         Talk with us about these results
                       </Link>
-                      <button type="button" className="mr-print-btn" style={{ justifyContent: 'center' }} onClick={() => { trackEvent('map_print', { from: 'bottom' }); window.print(); }}>
-                        Save or Print {apple?.status === 'done' ? 'Maps' : 'Map'} + Details
-                      </button>
                     </div>
 
                     <div className="mr-more">
