@@ -105,6 +105,7 @@ const styles = {
     transition: 'background 0.2s ease, transform 0.15s ease',
     textDecoration: 'none',
     display: 'inline-block',
+    whiteSpace: 'nowrap',
   },
   hamburger: {
     display: 'none',
@@ -153,6 +154,15 @@ const styles = {
 // SSR/client hydration mismatch on every page (Nav renders on all of them).
 const navDropdownStyles = `
   .nav-fmp-mobile { display: none; }
+  /* Just above the phone layout the full menu is tight; close up the gaps. */
+  @media (min-width: 769px) and (max-width: 940px) {
+    .nav-inner { padding: 0 16px !important; gap: 12px !important; }
+    .nav-right { gap: 10px !important; }
+    .nav-links { gap: 14px !important; }
+    .nav-get-started { white-space: nowrap; }
+    .nav-link-item { white-space: nowrap; }
+    .nav-tagline { display: none; }
+  }
   @media (max-width: 768px) {
     .nav-links { display: none !important; }
     .nav-hamburger { display: flex !important; }
@@ -261,6 +271,14 @@ const navDropdownStyles = `
     .nav-pulse::after { animation: none; }
   }
   .nav-get-started:hover { color: var(--white) !important; }
+  .nav-free-menu { left: auto; right: 0; transform: none; width: 272px; }
+  .nav-free-menu .nav-dropdown-item { white-space: normal; display: flex; gap: 10px; align-items: flex-start; padding: 11px 12px; }
+  .nav-free-title { display: block; color: var(--white); font-weight: 600; font-size: 0.92rem; }
+  .nav-free-sub { display: block; font-size: 0.78rem; line-height: 1.4; margin-top: 2px; }
+  /* Narrow phones: span the screen instead of hanging off the button's right edge. */
+  @media (max-width: 400px) {
+    .nav-free-menu { position: fixed; top: 62px; left: 12px; right: 12px; width: auto; }
+  }
 `;
 
 // Menu config. A menu with `to` has a clickable label that links to a real
@@ -298,8 +316,15 @@ const MENUS = [
   },
 ];
 
+// The header's main button offers both free starting points. The audit keeps the
+// 'Free Audit' analytics item so its click history stays comparable.
+const FREE_OFFERS = [
+  { to: '/map', item: 'Visibility Map', icon: '🗺️', title: 'Visibility Map', sub: 'See your Google rankings in minutes' },
+  { to: '/audit', item: 'Free Audit', icon: '📋', title: 'Full Local Audit', sub: 'Report card within 1 business day' },
+];
+
 // One event for every nav click, so menu use can be compared in GA4.
-// menu: 'services' | 'learn' | 'about' | 'cta'; item: 'label' or the item text.
+// menu: 'services' | 'learn' | 'about' | 'cta'; item: 'label' or the item name.
 function trackNav(menu, item, destination, device) {
   trackEvent('nav_click', { menu, item, destination, device });
 }
@@ -313,6 +338,13 @@ export default function Nav() {
   const openMenuRef = useRef(null);
   openMenuRef.current = openMenu;
   const location = useLocation();
+  // PREVIEW ONLY: ?cta=start compares the two labels. Remove before merging.
+  const [ctaLabel, setCtaLabel] = useState('Free Tools');
+  useEffect(() => {
+    const v = new URLSearchParams(window.location.search).get('cta');
+    if (v) sessionStorage.setItem('ctaPreview', v);
+    if (sessionStorage.getItem('ctaPreview') === 'start') setCtaLabel('Start Free');
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -471,20 +503,53 @@ export default function Nav() {
 
             <span className="nav-divider" />
 
-            <Link
-              to="/audit"
-              className="nav-cta nav-cta-persistent"
-              style={styles.ctaBtn}
-              onClick={() => trackNav('cta', 'Free Audit', '/audit', 'all')}
+            <div
+              className="nav-dropdown"
+              ref={(el) => { menuRefs.current.cta = el; }}
+              onMouseEnter={() => { if (hoverCapable()) setOpenMenu('cta'); }}
+              onMouseLeave={() => { if (hoverCapable()) setOpenMenu(null); }}
             >
-              Free Audit
-            </Link>
+              <button
+                type="button"
+                className="nav-cta nav-cta-persistent"
+                style={styles.ctaBtn}
+                aria-expanded={openMenu === 'cta'}
+                aria-haspopup="true"
+                onClick={(e) => {
+                  setMobileOpen(false);
+                  // A mouse click right after hover must not close what hover just opened.
+                  const mouse = e.detail > 0 && hoverCapable();
+                  setOpenMenu(!mouse && openMenu === 'cta' ? null : 'cta');
+                }}
+              >
+                {ctaLabel}
+                <span className="nav-dropdown-chevron" style={{ transform: openMenu === 'cta' ? 'rotate(180deg)' : 'rotate(0deg)' }}>▾</span>
+              </button>
+              {openMenu === 'cta' && (
+                <div className="nav-dropdown-menu nav-free-menu">
+                  {FREE_OFFERS.map((o) => (
+                    <Link
+                      key={o.to}
+                      to={o.to}
+                      className="nav-dropdown-item"
+                      onClick={() => { setOpenMenu(null); trackNav('cta', o.item, o.to, 'all'); }}
+                    >
+                      <span aria-hidden="true">{o.icon}</span>
+                      <span>
+                        <span className="nav-free-title">{o.title}</span>
+                        <span className="nav-free-sub">{o.sub}</span>
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
 
             {/* Hamburger */}
             <button
               className="nav-hamburger"
               style={{ ...styles.hamburger, display: 'none' }}
-              onClick={() => setMobileOpen(!mobileOpen)}
+              onClick={() => { setOpenMenu(null); setMobileOpen(!mobileOpen); }}
               aria-label="Toggle menu"
             >
               <span style={styles.hamburgerLine} />
