@@ -87,6 +87,15 @@ export async function listLeads() {
   return rows.map((r) => Object.fromEntries(LEAD_COLUMNS.map((c, i) => [c, r[i] ?? ''])));
 }
 
+// The lead for a Map ID, plus the ref updateLead needs (row 1 is the header).
+export async function findLead(id) {
+  const leads = await listLeads();
+  const i = leads.findIndex((l) => l['Map ID'] === id);
+  if (i < 0) return null;
+  const ref = backend().kind === 'sheets' ? `'${TABS.leads}'!A${i + 2}:S${i + 2}` : `${TABS.leads}#${i}`;
+  return { lead: leads[i], ref };
+}
+
 // ---- lookups ----
 export async function appendLookup({ ipHash, query, count }) {
   return append(TABS.lookups, [new Date().toISOString(), ipHash, query, String(count)]);

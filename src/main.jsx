@@ -5,6 +5,9 @@ import { HelmetProvider } from 'react-helmet-async';
 import App from './App.jsx';
 import './index.css';
 import { initAnalytics, initClarity } from './lib/analytics.js';
+import { captureSource } from './lib/leadSource.js';
+
+captureSource();
 
 // Deferred off the critical path: gtag.js is ~165KB and was loading eagerly,
 // competing with hydration and first paint for bandwidth and main-thread time

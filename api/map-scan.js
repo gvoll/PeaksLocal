@@ -8,6 +8,7 @@ import { appendLead, updateLead, saveResult } from '../src/lib/mapTool/store.js'
 import { checkScanAllowed, clientIp, hashIp, verifyTurnstile, IP_MAPS_PER_DAY } from '../src/lib/mapTool/guards.js';
 import { buildReport } from '../src/lib/mapTool/report.js';
 import { sendMapEmail, notifyOwner } from '../src/lib/mapTool/email.js';
+import { retryUrl } from '../src/lib/mapTool/retry.js';
 
 const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
@@ -86,10 +87,17 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: 'Something went wrong. Please try again.' });
   }
 
+  // Kept so a delayed or failed map can be run later from the alert email.
+  await saveResult(`${id}:request`, { business, keyword, wantsApple: body.wantsApple === true })
+    .catch((err) => console.error('Map request save error:', err.message));
+  const retry = retryUrl(siteOrigin(req), id);
+  const retryLines = retry ? ['', `Run and send it: ${retry}`] : [];
+  const source = lead['Source page'] || 'unknown';
+
   if (!allowed.ok) {
     await notifyOwner({
       subject: `Map tool: daily cap reached, queued map for ${business.title}`,
-      lines: [`${name} <${email}> requested a map for ${business.title} ("${keyword}").`, 'Daily spend cap reached. Run it within 1 business day.', `Map ID: ${id}`],
+      lines: [`${name} <${email}> requested a map for ${business.title} ("${keyword}").`, 'Daily spend cap reached. Run it within 1 business day.', `Came: ${source}`, `Map ID: ${id}`, ...retryLines],
     }).catch((err) => console.error('Map notify error:', err.message));
     return res.status(200).json({ status: 'queued' });
   }
@@ -106,7 +114,7 @@ export default async function handler(req, res) {
     await updateLead(ref, lead).catch(() => {});
     await notifyOwner({
       subject: `Map tool: scan failed for ${business.title}`,
-      lines: [`${name} <${email}>, "${keyword}"`, `Error: ${err.message}`, `Map ID: ${id}`],
+      lines: [`${name} <${email}>, "${keyword}"`, `Error: ${err.message}`, `Came: ${source}`, `Map ID: ${id}`, ...retryLines],
     }).catch(() => {});
     return res.status(502).json({ error: 'We could not finish your map right now. We saved your request and will email it to you within 1 business day.' });
   }
@@ -144,6 +152,8 @@ export default async function handler(req, res) {
       `Average position: ${report.stats.avg ?? 'n/a'}`,
       '',
       `Result: ${resultUrl}`,
+      `Came: ${source}`,
+      ...(lead['Email sent'].startsWith('failed') ? ['', `THE MAP EMAIL FAILED: ${lead['Email sent']}`, ...retryLines] : []),
       ...(body.wantsApple
         ? ['', 'Apple Maps box: TICKED. A second email should follow with the Apple result. If none arrives within a few minutes, their browser never sent the request, so follow up.']
         : []),
