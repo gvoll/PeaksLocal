@@ -13,6 +13,7 @@ const styles = `
   .mtc-text { flex: 1 1 300px; min-width: 0; font-family: 'DM Sans', sans-serif; }
   .mtc h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.6rem; text-transform: uppercase; color: var(--navy); line-height: 1.1; margin: 0 0 12px; }
   .mtc ul { margin: 0 0 18px; padding-left: 18px; list-style: disc; font-size: 0.95rem; color: var(--mid); line-height: 1.6; }
+  .mtc ul ul { margin: 2px 0 4px; list-style: circle; font-size: 0.88rem; }
   .mtc-sample { display: block; flex: 0 1 240px; margin: 0 auto; text-decoration: none; }
 `;
 
@@ -25,9 +26,11 @@ export default function MapToolCallout({ heading, placement }) {
         <div className="section-eyebrow" style={{ marginBottom: '10px' }}>Free tool</div>
         <h2>{heading}</h2>
         <ul>
-          <li>A color-coded heatmap of where you rank from 25 locations around your business</li>
-          <li>Google Maps, plus Apple Maps if you add it</li>
-          <li>A snapshot of your visibility today</li>
+          <li>
+            A color-coded heatmap of where you rank from 25 locations around your business
+            <ul><li>A snapshot of your visibility today for your search term</li></ul>
+          </li>
+          <li>Both FREE Google and Apple Maps versions are available</li>
         </ul>
         <Link to={MAP_TOOL_PATH} className="btn-primary" style={{ textDecoration: 'none', textAlign: 'center' }} onClick={onClick}>
           Get Your FREE Local SEO Visibility Map
