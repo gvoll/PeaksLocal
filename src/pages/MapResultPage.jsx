@@ -439,8 +439,8 @@ export default function MapResultPage() {
                       ) : (
                         <>
                           <span className="mr-soon">Coming soon</span>
-                          <span className="mr-more-head">More maps. What would help you?</span>
-                          <em>Pick any</em>
+                          <span className="mr-more-head">Want more maps?</span>
+                          Pick what would help you:
                           <fieldset className="mr-wants" aria-label="What would help you">
                             {MORE_CHOICES.map((c) => (
                               <label key={c}>
@@ -449,7 +449,7 @@ export default function MapResultPage() {
                               </label>
                             ))}
                           </fieldset>
-                          <div><button type="button" className="mr-blue-btn" onClick={wantMore}>I Want More Maps</button></div>
+                          <div><button type="button" className="mr-blue-btn" onClick={wantMore}>Request More Maps</button></div>
                           {moreError && <p role="alert">That did not go through. Please try again.</p>}
                         </>
                       )}
