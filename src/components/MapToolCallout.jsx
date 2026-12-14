@@ -18,6 +18,7 @@ const styles = `
   .mtc h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.6rem; text-transform: uppercase; color: var(--navy); line-height: 1.1; margin: 0 0 12px; }
   .mtc-self { margin: 0 0 14px; font-size: 1.02rem; font-weight: 700; color: var(--navy); line-height: 1.45; }
   .mtc ul { margin: 0 0 18px; padding-left: 18px; list-style: disc; font-size: 0.95rem; color: var(--mid); line-height: 1.6; }
+  .mtc ul ul strong { color: var(--navy); }
   .mtc ul ul { margin: 2px 0 4px; list-style: circle; font-size: 0.88rem; }
   .mtc-sample { display: block; flex: 0 1 240px; margin: 0 auto; text-decoration: none; }
 `;
@@ -34,7 +35,7 @@ export default function MapToolCallout({ heading, placement }) {
         <ul>
           <li>
             A color-coded heatmap of where you rank from 25 locations around your business based on your related search term
-            <ul><li>Note: this is a snapshot of your visibility today as these can evolve based on multiple variables</li></ul>
+            <ul><li><em><strong>Note:</strong> this is a snapshot of your visibility today as these can evolve based on multiple variables</em></li></ul>
           </li>
           <li>Both Google and Apple Maps versions are available - FREE</li>
         </ul>
