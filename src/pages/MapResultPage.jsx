@@ -168,7 +168,7 @@ export default function MapResultPage() {
     const timer = setTimeout(() => {
       if (autoRan.current) return;
       trackEvent('map_apple_failed');
-      setAppleError('Tap the button to load your Apple Maps view.');
+      setAppleError('Tap the button to load your Apple Maps results.');
     }, 12000);
     return () => clearTimeout(timer);
   }, [askedForApple, state]);
@@ -231,11 +231,12 @@ export default function MapResultPage() {
             {state === 'ready' && (
               <>
                 <div className="map-head">
-                  <div className="section-eyebrow" style={{ color: 'var(--green)', justifyContent: 'center' }}>YOUR LOCAL SEO VISIBILITY MAP</div>
+                  <div className="section-eyebrow" style={{ color: 'var(--green)', justifyContent: 'center' }}>YOUR FREE LOCAL SEO VISIBILITY MAP</div>
                   <h1 className="map-h1">{b.title}</h1>
                   <dl className="mr-facts">
                     <div><dt>Search</dt><dd>&ldquo;{report.keyword}&rdquo;</dd></div>
-                    <div><dt>Checked</dt><dd>25 locations @ {b.address || 'your Google Maps pin (Service-Area Business, so no public address)'}</dd></div>
+                    <div><dt>Checked</dt><dd>25 locations</dd></div>
+                    <div><dt>Around</dt><dd>{b.address || 'Your Google Maps pin (Service-Area Business, so no public address)'}</dd></div>
                   </dl>
                   <div className="mr-actions">
                     {(askedForApple || apple) && (
@@ -363,19 +364,19 @@ export default function MapResultPage() {
                         {apple ? (
                           <p>
                             {apple.reason === 'limit'
-                              ? 'Apple Maps views are limited to one a day per device. We have noted your request and will be in touch.'
-                              : 'We could not load your Apple Maps view just now. We have noted your request and will be in touch.'}
+                              ? 'Apple Maps results are limited to one a day per device. We have noted your request and will be in touch.'
+                              : 'We could not load your Apple Maps results just now. We have noted your request and will be in touch.'}
                           </p>
                         ) : (
                           <>
                             {appleBusy || (askedForApple && !appleError) ? (
                               <div className="map-wait mr-apple-wait" role="status">
                                 <div className="map-spinner" aria-hidden="true" />
-                                <strong>Your Apple Maps view is being generated</strong>
-                                It will appear here in a few seconds.
+                                <strong>Your Apple Maps results are being generated</strong>
+                                They will appear here in a few seconds.
                               </div>
                             ) : (
-                              <button type="button" className="mr-print-btn" onClick={wantApple}>Also want your Apple Maps view?</button>
+                              <button type="button" className="mr-print-btn" onClick={wantApple}>Also want your FREE Apple Maps results?</button>
                             )}
                             {appleError && <p>{appleError}</p>}
                             <Turnstile key={appleTry} onToken={setAppleToken} />
@@ -391,13 +392,13 @@ export default function MapResultPage() {
                         <>
                           <li>These maps cover Google Maps and Apple Maps</li>
                           <li>Bing ranks businesses its own way</li>
-                          <li>Our FREE Full Audit reviews your Bing listing</li>
+                          <li>Our FREE Full Local SEO Audit reviews your Bing listing</li>
                         </>
                       ) : (
                         <>
                           <li>This map covers Google Maps only</li>
                           <li>Apple Maps and Bing rank businesses their own way</li>
-                          <li>Our FREE Full Audit reviews your listings there</li>
+                          <li>Our FREE Full Local SEO Audit reviews your listings there</li>
                         </>
                       )}
                     </ul>
@@ -409,6 +410,9 @@ export default function MapResultPage() {
                       <Link to="/contact" className="mr-print-btn" style={{ justifyContent: 'center' }} onClick={() => trackEvent('map_call_click')}>
                         Talk with us about these results
                       </Link>
+                      <button type="button" className="mr-print-btn" style={{ justifyContent: 'center' }} onClick={() => { trackEvent('map_print', { from: 'bottom' }); window.print(); }}>
+                        Save or Print {apple?.status === 'done' ? 'Maps' : 'Map'} + Details
+                      </button>
                     </div>
 
                     <div className="mr-more">
@@ -416,7 +420,7 @@ export default function MapResultPage() {
                         <>Thanks! We are adding more maps soon and will let you know.</>
                       ) : (
                         <>
-                          Want maps for more search terms or locations, or to track this one monthly?
+                          Want maps for more search terms or business locations, or to track this one monthly?
                           <div><button type="button" className="mr-blue-btn" onClick={wantMore}>I want more maps</button></div>
                           {moreError && <p role="alert">That did not go through. Please try again.</p>}
                         </>

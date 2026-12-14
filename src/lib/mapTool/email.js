@@ -11,7 +11,7 @@ import { TOP3_BANDS, GOOGLE_ONLY_NOTE, topThreeSummary } from './summary.js';
 const REPLY_TO = 'contact@peakslocal.com';
 // Tagged so GA4 can tell which audit requests started from the map email.
 const AUDIT_URL = 'https://www.peakslocal.com/audit?utm_source=map_email&utm_medium=email&utm_campaign=map_tool';
-const AUDIT_HEADLINE = 'Get a comprehensive FREE Full Audit of your business';
+const AUDIT_HEADLINE = 'Get a comprehensive FREE Full Local SEO Audit of your business';
 const AUDIT_BULLETS = [
   'A current snapshot of the local visibility of your business',
   'Local SEO Report Card: your status across 7 key areas',
@@ -52,8 +52,8 @@ export function mapEmail({ report, firstName, resultUrl, wantsApple = false }) {
   const mapUrl = `${resultUrl}?utm_source=map_email&utm_medium=email&utm_campaign=map_tool`;
   // The Apple view is made on the results page, after this email has gone.
   const appleLine = wantsApple
-    ? 'Your Apple Maps view is on your results page. If it has not loaded, tap the Apple Maps button there.'
-    : 'Want your Apple Maps view too? It is free on your results page.';
+    ? 'Your Apple Maps results are on your results page. If they have not loaded, tap the Apple Maps button there.'
+    : 'Want your Apple Maps results too? They are free on your results page.';
   const b = report.business;
   const s = report.stats;
   const subject = `Your Local SEO Visibility Map for ${b.title}`;
@@ -94,7 +94,7 @@ ${takeaways.length ? `<tr><td style="padding:16px 32px 0;"><div style="border-le
 <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#0f2440;border-radius:10px;"><tr><td style="padding:22px 24px;color:#ffffff;">
 <p style="margin:0 0 12px;font-size:17px;font-weight:700;line-height:1.35;">${AUDIT_HEADLINE}</p>
 <table cellpadding="0" cellspacing="0" role="presentation">${AUDIT_BULLETS.map((t) => `<tr><td valign="top" style="padding:0 8px 6px 0;color:#7cc576;font-size:14px;line-height:1.5;">&#10003;</td><td style="padding:0 0 6px;color:#ffffff;font-size:13px;line-height:1.5;">${t}</td></tr>`).join('')}</table>
-<p style="margin:14px 0 14px;" align="center"><a href="${escapeHtml(AUDIT_URL)}" style="display:inline-block;background:#1e6b3c;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:13px 26px;border-radius:6px;">Get Your FREE Full Audit</a></p>
+<p style="margin:14px 0 14px;" align="center"><a href="${escapeHtml(AUDIT_URL)}" style="display:inline-block;background:#1e6b3c;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:13px 26px;border-radius:6px;">Get Your FREE Full Local SEO Audit</a></p>
 <p style="margin:0;color:#b6c6da;font-size:12px;line-height:1.5;text-align:center;">${AUDIT_NOTE}</p>
 </td></tr></table></td></tr>
 <tr><td style="padding:16px 32px 24px;color:#4a6080;font-size:13px;line-height:1.6;"><p style="margin:0;">Questions? Just reply to this email.</p></td></tr>

@@ -110,7 +110,7 @@ async function postJson(url, body) {
 function ErrorBox({ error }) {
   return (
     <div className="map-error" role="alert">
-      {error.text}{error.audit && <> <Link to="/audit">Request a free full audit</Link>.</>}
+      {error.text}{error.audit && <> <Link to="/audit">Request a FREE Full Local SEO Audit</Link>.</>}
       {error.contact && (
         <div className="map-error-contact">Think this is a mistake? <Link to="/contact" target="_blank" rel="noreferrer">Contact us</Link>.</div>
       )}
@@ -229,11 +229,11 @@ export default function MapPage() {
   return (
     <>
       <SEO
-        title="Free Local SEO Visibility Map"
-        description="See where your business shows up on Google Maps across your area. Enter your business and get a free 5x5 Local SEO Visibility Map with your ranking at 25 locations, plus how you compare to the top competitors."
+        title="Free Local SEO Visibility Map for Google Maps"
+        description="Free local SEO visibility map: see where your business ranks on Google Maps from 25 nearby locations, and who shows up above you. Apple Maps optional."
         canonical="/local-seo-visibility-map"
         noindex
-        breadcrumbs={[{ name: 'Free Visibility Map', path: '/local-seo-visibility-map' }]}
+        breadcrumbs={[{ name: 'Free Local SEO Visibility Map', path: '/local-seo-visibility-map' }]}
       />
       {/* PRE-LAUNCH HOLD: remove `noindex` above, and `hidden: true` on /map in
           scripts/prerender.mjs, when the tool is ready to be found in search. */}
@@ -296,13 +296,13 @@ export default function MapPage() {
                             <p className="map-pick-h">Select your business to continue</p>
                             <p className="map-hint map-pick-sub">Click the listing that is yours.</p>
                             <ul className="map-hint map-pick-bul">
-                              <li>Multi-locations? Select the one you want to check right now</li>
+                              <li>Multiple locations? Select the one you want to check now</li>
                             </ul>
                             {businesses.map((b) => (
                               <button type="button" key={b.cid} className="map-choice" onClick={() => pickBusiness(b)}>
                                 <div>
                                   <strong>{b.title}</strong>
-                                  <span>{b.address || <>{b.city} · <em>Address not shown since Service-Area Business</em></>}{b.category ? ` · ${b.category}` : ''}</span>
+                                  <span>{b.address || <>{b.city} · <em>Address hidden (Service-Area Business)</em></>}{b.category ? ` · ${b.category}` : ''}</span>
                                 </div>
                                 <b className="map-choice-go">Select &rarr;</b>
                               </button>
@@ -315,7 +315,7 @@ export default function MapPage() {
                           Not listed? <button type="button" className="map-link" onClick={() => setBusinesses(null)}>Search again</button>
                         </p>
                         <div className="map-audit-box">
-                          <div className="map-audit-h">Or we can provide a comprehensive FREE Full Audit of your business:</div>
+                          <div className="map-audit-h">Or we can provide a comprehensive FREE Full Local SEO Audit of your business:</div>
                           <ul>
                             <li>We provide a current snapshot of the local visibility of your business</li>
                             <li>Local SEO Report Card: your status across 7 key areas (<Link to="/audit">see offering for more details</Link>)</li>
@@ -327,7 +327,7 @@ export default function MapPage() {
                             <li>Includes a free 15-minute walkthrough of your results</li>
                             <li>No obligation, no sales pressure</li>
                           </ul>
-                          <Link to="/audit" className="btn-primary" onClick={() => trackEvent('map_audit_click', { where: 'not_listed' })}>Request your FREE Full Audit</Link>
+                          <Link to="/audit" className="btn-primary" onClick={() => trackEvent('map_audit_click', { where: 'not_listed' })}>Request your FREE Full Local SEO Audit</Link>
                         </div>
                       </div>
                     )}
@@ -355,7 +355,7 @@ export default function MapPage() {
                       </div>
                       <label className="map-check map-apple-opt">
                         <input type="checkbox" checked={wantsApple} onChange={(e) => setWantsApple(e.target.checked)} />
-                        <span><strong>Also show my Apple Maps view (free)</strong><span className="map-bul">iPhone and Siri default to Apple Maps</span>
+                        <span><strong>Also show my Apple Maps results (free)</strong><span className="map-bul">iPhone and Siri default to Apple Maps</span>
                           <span className="map-bul">See how it compares with Google</span>
                           <span className="map-bul">Adds only a few seconds</span></span>
                       </label>

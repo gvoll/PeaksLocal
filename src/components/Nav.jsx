@@ -319,7 +319,7 @@ const MENUS = [
 // The header's main button offers both free starting points. The audit keeps the
 // 'Free Audit' analytics item so its click history stays comparable.
 const FREE_OFFERS = [
-  { to: '/local-seo-visibility-map', item: 'Visibility Map', icon: '🗺️', title: 'Local SEO Visibility Map', sub: 'See your Google rankings in minutes' },
+  { to: '/local-seo-visibility-map', item: 'Visibility Map', icon: '🗺️', title: 'Local SEO Visibility Map', sub: 'See your Google Maps rankings in minutes' },
   { to: '/audit', item: 'Free Audit', icon: '📋', title: 'Local SEO Audit', sub: 'Report card within 1 business day' },
 ];
 
