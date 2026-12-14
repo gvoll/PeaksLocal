@@ -62,13 +62,30 @@ function normalizePost(item) {
   };
 }
 
-export async function getAllPosts() {
-  const response = await getClient().getEntries({
-    content_type: BLOG_CONTENT_TYPE,
-    order: ['-fields.publishedDate'],
-  });
+// Contentful returns at most 100 entries unless asked for more, so read page by
+// page until every post is in. Stopping at the first page dropped the oldest
+// posts from the site once there were more than 100, which also broke the links
+// to them and failed the build.
+const POSTS_PER_REQUEST = 100;
 
-  return response.items.map(normalizePost);
+export async function getAllPosts() {
+  const items = [];
+  let total = 0;
+
+  do {
+    const response = await getClient().getEntries({
+      content_type: BLOG_CONTENT_TYPE,
+      // sys.id breaks ties between same-day posts, so pages never overlap.
+      order: ['-fields.publishedDate', 'sys.id'],
+      limit: POSTS_PER_REQUEST,
+      skip: items.length,
+    });
+    if (!response.items.length) break;
+    items.push(...response.items);
+    total = response.total;
+  } while (items.length < total);
+
+  return items.map(normalizePost);
 }
 
 export async function getPostBySlug(slug, { preview = false } = {}) {
