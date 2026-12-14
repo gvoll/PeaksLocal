@@ -344,7 +344,7 @@ export default function MapPage() {
                           Not listed? <button type="button" className="map-link" onClick={() => setBusinesses(null)}>Search Again</button>
                         </p>
                         <div className="map-audit-box">
-                          <div className="map-audit-h">Or we can provide a comprehensive FREE Full Local SEO Audit of your business:</div>
+                          <div className="map-audit-h">Or we can provide a comprehensive FREE Local SEO Audit of your business:</div>
                           <ul>
                             <li>We provide a current snapshot of the local visibility of your business</li>
                             <li>Local SEO Report Card: your status across 7 key areas (<Link to="/audit">see offering for more details</Link>)</li>
