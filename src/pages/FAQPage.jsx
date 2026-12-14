@@ -64,7 +64,7 @@ const faqs = [
   {
     id: 'visibility-map',
     q: 'What is the free Local SEO Visibility Map?',
-    a: "PeaksLocal's FREE Local SEO Visibility Map* shows where your business ranks on Google Maps when people search your chosen keyword from 25 spots in your area. You can also get a FREE Apple Maps version by checking the box on the form or requesting it from your results page.",
+    a: "PeaksLocal's FREE Local SEO Visibility Map* shows where your business ranks on Google Maps when people search your chosen keyword from 25 locations in your area. You can also get a FREE Apple Maps version by checking the box on the form or requesting it from your results page.",
     bullets: [
       'Google and Apple heatmaps often differ, because each ranks its own way',
       'Each map is a snapshot from when it is made; rankings can change by location, device and time',
