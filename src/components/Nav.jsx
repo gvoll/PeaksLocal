@@ -271,7 +271,7 @@ const navDropdownStyles = `
     .nav-pulse::after { animation: none; }
   }
   .nav-get-started:hover { color: var(--white) !important; }
-  .nav-free-menu { left: auto; right: 0; transform: none; width: 272px; }
+  .nav-free-menu { left: auto; right: 0; transform: none; width: 290px; }
   .nav-free-menu .nav-dropdown-item { white-space: normal; display: flex; gap: 10px; align-items: flex-start; padding: 11px 12px; }
   .nav-free-title { display: block; color: var(--white); font-weight: 600; font-size: 0.92rem; }
   .nav-free-sub { display: block; font-size: 0.78rem; line-height: 1.4; margin-top: 2px; }
@@ -319,8 +319,8 @@ const MENUS = [
 // The header's main button offers both free starting points. The audit keeps the
 // 'Free Audit' analytics item so its click history stays comparable.
 const FREE_OFFERS = [
-  { to: '/map', item: 'Visibility Map', icon: '🗺️', title: 'Visibility Map', sub: 'See your Google rankings in minutes' },
-  { to: '/audit', item: 'Free Audit', icon: '📋', title: 'Full Local Audit', sub: 'Report card within 1 business day' },
+  { to: '/map', item: 'Visibility Map', icon: '🗺️', title: 'Local SEO Visibility Map', sub: 'See your Google rankings in minutes' },
+  { to: '/audit', item: 'Free Audit', icon: '📋', title: 'Local SEO Audit', sub: 'Report card within 1 business day' },
 ];
 
 // One event for every nav click, so menu use can be compared in GA4.
@@ -338,13 +338,6 @@ export default function Nav() {
   const openMenuRef = useRef(null);
   openMenuRef.current = openMenu;
   const location = useLocation();
-  // PREVIEW ONLY: ?cta=start compares the two labels. Remove before merging.
-  const [ctaLabel, setCtaLabel] = useState('Free Tools');
-  useEffect(() => {
-    const v = new URLSearchParams(window.location.search).get('cta');
-    if (v) sessionStorage.setItem('ctaPreview', v);
-    if (sessionStorage.getItem('ctaPreview') === 'start') setCtaLabel('Start Free');
-  }, []);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -522,7 +515,7 @@ export default function Nav() {
                   setOpenMenu(!mouse && openMenu === 'cta' ? null : 'cta');
                 }}
               >
-                {ctaLabel}
+                Start FREE
                 <span className="nav-dropdown-chevron" style={{ transform: openMenu === 'cta' ? 'rotate(180deg)' : 'rotate(0deg)' }}>▾</span>
               </button>
               {openMenu === 'cta' && (
