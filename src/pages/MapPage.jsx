@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import Nav from '../components/Nav.jsx';
 import Footer from '../components/Footer.jsx';
 import SEO from '../components/SEO.jsx';
@@ -120,7 +120,11 @@ function ErrorBox({ error }) {
 
 export default function MapPage() {
   const navigate = useNavigate();
-  const [step, setStep] = useState(1);
+  // Step 2 is its own history entry, so the browser's Back button returns to
+  // the business list. The entry alone is not enough: after a refresh there is
+  // no picked business, so the form starts over.
+  const location = useLocation();
+  const navType = useNavigationType();
   const [lookup, setLookup] = useState({ name: '', cityState: '', fax: '' });
   const [businesses, setBusinesses] = useState(null);
   const [business, setBusiness] = useState(null);
@@ -134,17 +138,34 @@ export default function MapPage() {
   const [queued, setQueued] = useState(false);
   const startedRef = useRef(false);
   const cardRef = useRef(null);
-  const shownRef = useRef('1-false');
+  const step = location.state?.step === 2 && business ? 2 : 1;
+  const waiting = busy && step === 2;
+  const shownRef = useRef({ view: '1-false-false', step: 1, key: location.key });
+  const here = location.pathname + location.search;
+
+  useEffect(() => {
+    if (location.state?.step === 2 && !business) navigate(here, { replace: true, state: null });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Each step replaces the card's contents while the page stays where it was,
-  // so on a phone the next step can open near its bottom. Bring its top back.
+  // so on a phone the next screen can open near its bottom. Bring its top (or
+  // the error message) into view. Back and Forward keep their old position.
   useEffect(() => {
-    const view = `${step}-${queued}`;
-    if (shownRef.current === view) return;
-    shownRef.current = view;
+    const view = `${step}-${queued}-${waiting}`;
+    const shown = shownRef.current;
+    if (shown.view === view) return;
+    const byHistory = navType === 'POP' && shown.key !== location.key;
+    shownRef.current = { view, step, key: location.key };
+    if (shown.step !== step) setError(null);
+    if (byHistory) return;
+    const errorBox = !waiting && shown.step === step && cardRef.current?.querySelector('.map-error');
+    if (errorBox) {
+      errorBox.scrollIntoView({ block: 'center', behavior: 'instant' });
+      return;
+    }
     const top = cardRef.current?.getBoundingClientRect().top;
     if (top < 80) window.scrollTo({ top: top + window.scrollY - 80, behavior: 'instant' });
-  }, [step, queued]);
+  }, [step, queued, waiting]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const markStarted = () => {
     if (!startedRef.current) {
@@ -171,7 +192,8 @@ export default function MapPage() {
   function pickBusiness(b) {
     setBusiness(b);
     setKeyword((b.category || '').toLowerCase());
-    setStep(2);
+    setQueued(false);
+    navigate(here, { state: { step: 2 } });
     trackEvent('map_business_selected');
   }
 
@@ -191,7 +213,8 @@ export default function MapPage() {
     setBusy(false);
     if (ok && data.status === 'done' && data.id) {
       trackEvent('map_scan_done');
-      navigate(`/map/r/${data.id}`, wantsApple ? { state: { apple: true } } : undefined);
+      // Take over the step 2 entry, so Back from the map is not a dead press.
+      navigate(`/map/r/${data.id}`, { replace: window.history.state?.usr?.step === 2, state: wantsApple ? { apple: true } : null });
       return;
     }
     if (ok && data.status === 'queued') {
@@ -230,7 +253,7 @@ export default function MapPage() {
 
             <div className="map-grid">
               <div className="map-card" ref={cardRef}>
-                {queued ? (
+                {queued && step === 2 ? (
                   <div className="map-wait">
                     <strong>Thanks, your map request is in.</strong>
                     Our free maps are busy today. We will email your map within 1 business day.
@@ -315,7 +338,7 @@ export default function MapPage() {
                     <form className="map-form" onSubmit={handleScan}>
                       <div className="map-choice" style={{ cursor: 'default' }}>
                         <strong>{business.title}</strong>
-                        <span>{business.address || 'Service-Area Business: your address is hidden on Google on purpose, so we map around your Google pin.'} <button type="button" className="map-link" onClick={() => { setStep(1); setError(null); }}>Change</button></span>
+                        <span>{business.address || 'Service-Area Business: your address is hidden on Google on purpose, so we map around your Google pin.'} <button type="button" className="map-link" onClick={() => navigate(-1)}>Change</button></span>
                       </div>
                       <div>
                         <label className="map-label" htmlFor="map-keyword">What would a customer search?</label>
@@ -362,7 +385,7 @@ export default function MapPage() {
                         Get Your FREE Local SEO Visibility Map
                       </button>
                       <p className="map-hint" style={{ textAlign: 'center' }}>
-                        By requesting a map you agree to our <Link to="/privacy" style={{ color: 'var(--green)' }}>privacy policy</Link>.
+                        By requesting a map you agree to our <Link to="/privacy" target="_blank" rel="noreferrer" style={{ color: 'var(--green)' }}>privacy policy</Link>.
                       </p>
                     </form>
                   </>
