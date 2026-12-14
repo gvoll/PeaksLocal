@@ -69,7 +69,7 @@ const faqs = [
       'Google and Apple heatmaps often differ, because each ranks its own way',
       'Each map is a snapshot from when it is made; rankings can change by location, device and time',
       "If you'd like to create more maps based on different search terms, locations or for monthly tracking, select 'I Want More Maps' on your results page and we will follow up with more details",
-      'For a more detailed look, request a FREE Full Local SEO Audit',
+      'For a more detailed look, request a Full FREE Local SEO Audit',
     ],
     note: '*One free map per business every 60 days (includes Google and Apple versions)',
   },

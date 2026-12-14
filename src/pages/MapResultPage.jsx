@@ -24,12 +24,16 @@ const resultStyles = `
   .mr-table tr.you td { background: var(--green-pale); font-weight: 600; }
   .mr-next { margin-top: 24px; padding-left: 18px; list-style: disc; }
   .mr-ctas { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
-  .mr-more { margin-top: 18px; border: 1px dashed var(--slate); border-radius: 10px; padding: 16px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--mid); text-align: center; }
+  .mr-more { margin-top: 22px; background: var(--navy); border-radius: 12px; padding: 20px 16px; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; color: #ffffff; text-align: center; box-shadow: 0 6px 18px rgba(15, 36, 64, 0.22); }
+  .mr-soon { display: table; margin: 0 auto 10px; background: #ffd35c; color: var(--navy); border-radius: 4px; padding: 4px 14px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.3rem; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.2; }
+  .mr-more-head { display: block; font-size: 1.1rem; font-weight: 700; }
   .mr-more button { margin-top: 10px; }
   .mr-blue-btn { background: var(--navy-soft); color: #ffffff; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.92rem; padding: 11px 22px; border: none; border-radius: 6px; cursor: pointer; transition: background 0.15s ease; }
   .mr-blue-btn:hover { background: var(--navy-mid); }
   .mr-wants { border: 0; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-  .mr-wants label { display: flex; align-items: center; gap: 8px; border: 1px solid var(--slate); border-radius: 6px; padding: 9px 12px; cursor: pointer; }
+  .mr-wants label { min-width: 220px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; background: #ffffff; color: var(--navy); font-weight: 600; border-radius: 6px; padding: 9px 12px; cursor: pointer; }
+  .mr-more .mr-blue-btn { background: #ffd35c; color: var(--navy); margin-top: 14px; }
+  .mr-more .mr-blue-btn:hover { background: #ffdf85; }
   .mr-wants input { width: 16px; height: 16px; margin: 0; }
   .mr-meta { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; color: var(--mid); margin-top: 18px; line-height: 1.5; }
   .mr-print-btn { display: inline-flex; align-items: center; text-decoration: none; background: #ffffff; color: var(--green); font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.88rem; padding: 9px 16px; border: 1.5px solid var(--green); border-radius: 6px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
@@ -409,20 +413,20 @@ export default function MapResultPage() {
                         <>
                           <li>These maps cover Google Maps and Apple Maps</li>
                           <li>Bing ranks businesses its own way</li>
-                          <li>Our FREE Full Local SEO Audit reviews your Bing listing</li>
+                          <li>Our Full FREE Local SEO Audit reviews your Bing listing</li>
                         </>
                       ) : (
                         <>
                           <li>This map covers Google Maps only</li>
                           <li>Apple Maps and Bing rank businesses their own way</li>
-                          <li>Our FREE Full Local SEO Audit reviews your listings there</li>
+                          <li>Our Full FREE Local SEO Audit reviews your listings there</li>
                         </>
                       )}
                     </ul>
 
                     <div className="mr-ctas">
                       <Link to="/audit" state={auditState} className="btn-primary" style={{ justifyContent: 'center' }} onClick={() => trackEvent('map_audit_click')}>
-                        Get Your FREE Full Local SEO Audit
+                        Get Your Full FREE Local SEO Audit
                       </Link>
                       <Link to="/contact" className="mr-print-btn" style={{ justifyContent: 'center' }} onClick={() => trackEvent('map_call_click')}>
                         Talk With Us About These Results
@@ -434,7 +438,9 @@ export default function MapResultPage() {
                         <>Thanks! More maps are coming soon and we will let you know.</>
                       ) : (
                         <>
-                          <strong>Coming soon:</strong> more maps. What would help you? <em>(pick any)</em>
+                          <span className="mr-soon">Coming soon</span>
+                          <span className="mr-more-head">More maps. What would help you?</span>
+                          <em>Pick any</em>
                           <fieldset className="mr-wants" aria-label="What would help you">
                             {MORE_CHOICES.map((c) => (
                               <label key={c}>
