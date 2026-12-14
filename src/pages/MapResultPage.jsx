@@ -27,7 +27,6 @@ const resultStyles = `
   .mr-blue-btn { background: var(--navy-soft); color: #ffffff; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.92rem; padding: 11px 22px; border: none; border-radius: 6px; cursor: pointer; transition: background 0.15s ease; }
   .mr-blue-btn:hover { background: var(--navy-mid); }
   .mr-meta { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; color: var(--mid); margin-top: 18px; line-height: 1.5; }
-  .mr-print-row { margin-top: 14px; }
   .mr-print-btn { display: inline-flex; align-items: center; text-decoration: none; background: #ffffff; color: var(--green); font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.88rem; padding: 9px 16px; border: 1.5px solid var(--green); border-radius: 6px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
   .mr-print-btn:hover { background: var(--green); color: #ffffff; }
   @media (min-width: 861px) { .map-grid.mr-grid { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); } }
@@ -40,15 +39,12 @@ const resultStyles = `
   .mr-platform-apple .mr-platform-h { border-bottom-color: var(--navy); }
   .mr-after { max-width: 640px; margin: 0 auto; }
   .mr-after .mr-next { margin-top: 0; }
-  .mr-facts { display: grid; grid-template-columns: 1fr auto; gap: 0 28px; max-width: 560px; margin: 0 auto; padding: 4px 18px; background: #ffffff; border: 1px solid var(--rule); border-radius: 12px; text-align: left; font-family: 'DM Sans', sans-serif; }
-  .mr-facts div { display: flex; gap: 12px; align-items: baseline; padding: 9px 0; min-width: 0; }
-  .mr-facts .mr-facts-wide { grid-column: 1 / -1; border-top: 1px solid var(--rule); }
-  .mr-facts dt { flex: 0 0 64px; font-family: 'DM Mono', monospace; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate); }
-  .mr-facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; font-size: 0.95rem; font-weight: 600; color: var(--navy); line-height: 1.45; }
-  @media screen and (max-width: 520px) { .mr-facts { grid-template-columns: 1fr; } .mr-facts div + div { border-top: 1px solid var(--rule); } }
-  .map-lede.mr-apple-note { margin: 16px auto 0; }
-  .mr-jump { background: #ffffff; color: var(--navy); border: 1.5px solid var(--navy); border-radius: 999px; padding: 8px 16px; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
-  .mr-jump:hover { background: var(--navy); color: #ffffff; }
+  .mr-facts { max-width: 620px; margin: 0 auto; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; line-height: 1.45; color: var(--mid); text-align: center; overflow-wrap: anywhere; }
+  .mr-facts p { margin: 0; }
+  .mr-facts .mr-facts-term { font-weight: 700; font-size: 1.1rem; color: var(--navy); margin-bottom: 2px; }
+  .mr-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-top: 16px; }
+  .mr-jump { background: var(--navy); color: #ffffff; border: 1.5px solid var(--navy); border-radius: 999px; padding: 10px 18px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
+  .mr-jump:hover { background: var(--navy-soft); }
   .mr-apple { font-family: 'DM Sans', sans-serif; text-align: center; }
   .mr-apple-wait { border: 1px dashed var(--slate); border-radius: 10px; }
   .mr-apple > p { font-size: 0.85rem; color: var(--mid); line-height: 1.5; margin: 8px 0 0; }
@@ -235,21 +231,20 @@ export default function MapResultPage() {
                 <div className="map-head">
                   <div className="section-eyebrow" style={{ color: 'var(--green)', justifyContent: 'center' }}>YOUR LOCAL SEO VISIBILITY MAP</div>
                   <h1 className="map-h1">{b.title}</h1>
-                  <dl className="mr-facts">
-                    <div><dt>Search</dt><dd>&ldquo;{report.keyword}&rdquo;</dd></div>
-                    <div><dt>Checked</dt><dd>25 locations</dd></div>
-                    <div className="mr-facts-wide"><dt>Around</dt><dd>{b.address || 'Your Google Maps pin (Service-Area Business, so no public address)'}</dd></div>
-                  </dl>
-                  {(askedForApple || apple) && (
-                    <p className="map-lede mr-apple-note" role="status">
+                  <div className="mr-facts">
+                    <p className="mr-facts-term">&ldquo;{report.keyword}&rdquo;</p>
+                    <p>Checked 25 locations @ {b.address || 'your Google Maps pin (Service-Area Business, so no public address)'}</p>
+                  </div>
+                  <div className="mr-actions">
+                    {(askedForApple || apple) && (
+                      <span className="mr-apple-note" role="status">
                       <button type="button" className="mr-jump" onClick={() => { trackEvent('map_apple_jump'); document.getElementById('apple-view')?.scrollIntoView({ behavior: 'smooth' }); }}>
                         Your Apple Maps Results{apple?.status === 'done' ? '' : apple || appleError ? ' (not loaded)' : ' (loading)'} &#8595;
                       </button>
-                    </p>
-                  )}
-                  <div className="mr-print-row">
-                    <button type="button" className="mr-print-btn" onClick={() => { trackEvent('map_print'); window.print(); }}>
-                      Save or print this map
+                      </span>
+                    )}
+                    <button type="button" className="mr-print-btn mr-print-row" onClick={() => { trackEvent('map_print'); window.print(); }}>
+                      Save or Print {apple?.status === 'done' ? 'Maps' : 'Map'} + Details
                     </button>
                   </div>
                 </div>
