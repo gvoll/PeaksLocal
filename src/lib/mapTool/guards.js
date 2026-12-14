@@ -2,7 +2,8 @@
 //   MAP_DAILY_BUDGET_USD    estimated DataForSEO spend per day (default 5)
 //   MAP_REPEAT_DAYS         one free map per business and per email (default 60)
 //   MAP_IP_SALT             salt for hashing visitor IPs (never store raw IPs)
-//   MAP_ALLOWLIST_EMAILS    comma list of emails that skip the repeat and per-device map limits (testing)
+//   MAP_ALLOWLIST_EMAILS    comma list of emails that skip the repeat and per-device map limits (testing, maps
+//                           run for prospects); their maps don't count against the business either
 //   MAP_ALLOWLIST_IPS       comma list of IPv4/IPv6 addresses that skip the per-device lookup and map limits (testing)
 //   TURNSTILE_SECRET_KEY    Cloudflare Turnstile secret; when unset the check is skipped
 
@@ -94,7 +95,10 @@ export async function checkScanAllowed({ email, cid, ipHash, ip = '' }) {
   const testUser = allow.includes(email.toLowerCase());
   if (!testUser) {
     if (recent.some((l) => l.Email.toLowerCase() === email.toLowerCase())) return { ok: false, reason: 'repeat_email' };
-    if (recent.some((l) => l['Google CID'] === cid)) return { ok: false, reason: 'repeat_business' };
+    // Maps run by an exempt email (the owner running one for a prospect) don't use up
+    // the business's free map.
+    const theirs = recent.filter((l) => !allow.includes(l.Email.toLowerCase()));
+    if (theirs.some((l) => l['Google CID'] === cid)) return { ok: false, reason: 'repeat_business' };
   }
   const today = denverDay();
   const ipToday = s.leads.filter((l) => l['IP hash'] === ipHash && l.Timestamp && denverDay(new Date(l.Timestamp)) === today).length;
