@@ -203,7 +203,7 @@ export default function MapResultPage() {
                 <div className="map-head">
                   <div className="section-eyebrow" style={{ color: 'var(--green)', justifyContent: 'center' }}>YOUR LOCAL SEO VISIBILITY MAP</div>
                   <h1 className="map-h1">{b.title}</h1>
-                  <p className="map-lede">Searching <strong>"{report.keyword}"</strong> from 25 spots around {b.address || 'your Google Maps pin (Service-Area Business, so no public address)'}</p>
+                  <p className="map-lede">Searching <strong>"{report.keyword}"</strong> from 25 locations around {b.address || 'your Google Maps pin (Service-Area Business, so no public address)'}</p>
                   {askedForApple && (
                     <p className="map-lede mr-apple-note" role="status">
                       {apple?.status === 'done' ? 'Your Apple Maps view is ready. ' : apple || appleError ? 'Your Apple Maps view did not load. ' : 'Your Apple Maps view is being generated. '}
@@ -221,8 +221,8 @@ export default function MapResultPage() {
                 <div className="map-grid">
                   <div className="map-card">
                     <div className="mr-stats">
-                      <div className="mr-stat"><b>{s.found} of {s.total}</b><span>spots where you appear</span></div>
-                      <div className="mr-stat"><b>{s.top3}</b><span>top 3 spots</span></div>
+                      <div className="mr-stat"><b>{s.found} of {s.total}</b><span>locations where you appear</span></div>
+                      <div className="mr-stat"><b>{s.top3}</b><span>top 3 locations</span></div>
                       <div className="mr-stat"><b>{s.avg ?? 'n/a'}</b><span>average position</span></div>
                     </div>
 
@@ -255,7 +255,7 @@ export default function MapResultPage() {
                       <>
                         <h2 className="mr-h2">You vs. the top 3 nearby</h2>
                         <table className="mr-table">
-                          <thead><tr><th>Business</th><th>Rating</th><th>Reviews</th><th>Top 3 spots</th></tr></thead>
+                          <thead><tr><th>Business</th><th>Rating</th><th>Reviews</th><th>Top 3 locations</th></tr></thead>
                           <tbody>
                             <tr className="you"><td>{b.title} (you)</td><td>{stars(b.rating)}</td><td>{b.reviews ?? 0}</td><td>{s.top3}</td></tr>
                             {report.competitors.map((c) => (
@@ -305,7 +305,7 @@ export default function MapResultPage() {
 
                     <p className="mr-meta">
                       Snapshot taken {taken} MT. Rankings vary by location, device and time, so treat this as a dated snapshot, not a guarantee.
-                      {s.failed > 0 && ` ${s.failed} of 25 spots could not be checked and show as gray.`}
+                      {s.failed > 0 && ` ${s.failed} of 25 locations could not be checked and show as gray.`}
                     </p>
                   </div>
                   <div>
@@ -314,14 +314,14 @@ export default function MapResultPage() {
                       platform="Google Maps"
                       aiPanel="locked"
                       auditState={auditState}
-                      ariaLabel={`Google Maps visibility map for ${b.title}: found at ${s.found} of 25 spots, top 3 at ${s.top3}`}
-                      footnote={`PeaksLocal · peakslocal.com/map · Google Maps snapshot ${taken} MT · Spots about 1.2 miles apart`}
+                      ariaLabel={`Google Maps visibility map for ${b.title}: found at ${s.found} of 25 locations, top 3 at ${s.top3}`}
+                      footnote={`PeaksLocal · peakslocal.com/map · Google Maps snapshot ${taken} MT · Locations about 1.2 miles apart`}
                       onAuditClick={() => trackEvent('map_audit_click', { from: 'ai_panel' })}
                     />
                     <div className="map-explain">
                       <p className="map-explain-h">How to read your map</p>
                       <ul>
-                        <li>Each dot is a spot around your business.</li>
+                        <li>Each dot is a location near your business.</li>
                         <li>The number is where you rank there (1 is best).</li>
                         <li>Gray means not in the top 20.</li>
                       </ul>
@@ -335,7 +335,7 @@ export default function MapResultPage() {
                           aiPanel="stats"
                           stats={{ found: apple.stats.found, total: 25, top3: apple.stats.top3 }}
                           ariaLabel={`Apple Maps visibility map: found at ${apple.stats.found} of 25 locations, top 3 at ${apple.stats.top3}`}
-                          footnote={`PeaksLocal · peakslocal.com/map · Apple Maps snapshot ${new Date(apple.createdAt).toLocaleDateString('en-US', { timeZone: 'America/Denver', dateStyle: 'medium' })} · Spots about 1.2 miles apart${apple.stats.failed ? ` · ${apple.stats.failed} of 25 spots could not be checked` : ''}`}
+                          footnote={`PeaksLocal · peakslocal.com/map · Apple Maps snapshot ${new Date(apple.createdAt).toLocaleDateString('en-US', { timeZone: 'America/Denver', dateStyle: 'medium' })} · Locations about 1.2 miles apart${apple.stats.failed ? ` · ${apple.stats.failed} of 25 locations could not be checked` : ''}`}
                         />
                         <ul className="mr-apple-points">
                           <li>Same search and 25 locations as your Google map</li>

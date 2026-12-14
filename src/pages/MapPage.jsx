@@ -181,7 +181,7 @@ export default function MapPage() {
     <>
       <SEO
         title="Free Local SEO Visibility Map"
-        description="See where your business shows up on Google Maps across your area. Enter your business and get a free 5x5 Local SEO Visibility Map with your ranking at 25 spots, plus how you compare to the top competitors."
+        description="See where your business shows up on Google Maps across your area. Enter your business and get a free 5x5 Local SEO Visibility Map with your ranking at 25 locations, plus how you compare to the top competitors."
         canonical="/map"
         noindex
         breadcrumbs={[{ name: 'Free Visibility Map', path: '/map' }]}
@@ -197,7 +197,7 @@ export default function MapPage() {
               <div className="section-eyebrow" style={{ color: 'var(--green)', justifyContent: 'center' }}>FREE TOOL</div>
               <h1 className="map-h1">Free Local SEO Visibility Map</h1>
               <p className="map-lede">
-                See where your business ranks on Google Maps from 25 spots around your area, and who shows up above you. Want Apple Maps too? Add it free when you request your map.
+                See where your business ranks on Google Maps from 25 locations around your area, and who shows up above you. Want Apple Maps too? Add it free when you request your map.
                 Takes about a minute. Free, one map per business every 60 days.
               </p>
             </div>
@@ -212,7 +212,7 @@ export default function MapPage() {
                 ) : busy && step === 2 ? (
                   <div className="map-wait" role="status">
                     <div className="map-spinner" aria-hidden="true" />
-                    <strong>Checking 25 spots around {business?.title}...</strong>
+                    <strong>Checking 25 locations around {business?.title}...</strong>
                     This usually takes 15 to 30 seconds. Please keep this page open.
                   </div>
                 ) : step === 1 ? (
@@ -302,7 +302,7 @@ export default function MapPage() {
                             ))}
                           </div>
                         )}
-                        <p className="map-hint">One search term per map. Skip the city name; the map checks from each spot.</p>
+                        <p className="map-hint">One search term per map. Skip the city name; the map checks from each location.</p>
                       </div>
                       <label className="map-check map-apple-opt">
                         <input type="checkbox" checked={wantsApple} onChange={(e) => setWantsApple(e.target.checked)} />
@@ -348,7 +348,7 @@ export default function MapPage() {
                 <div className="map-explain">
                   <p className="map-explain-h">How to read your map</p>
                   <ul>
-                    <li>Each dot is a spot around your business.</li>
+                    <li>Each dot is a location near your business.</li>
                     <li>The number is where you rank there for your search (1 is best).</li>
                     <li>Gray means not in the top 20.</li>
                   </ul>

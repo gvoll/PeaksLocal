@@ -139,7 +139,7 @@ export default async function handler(req, res) {
       `Address: ${business.address || 'none listed (Service-Area Business)'}`,
       '',
       `Search: "${keyword}"`,
-      `Found: ${lead.Found} spots`,
+      `Found: ${lead.Found} locations`,
       `Top 3: ${report.stats.top3}`,
       `Average position: ${report.stats.avg ?? 'n/a'}`,
       '',
