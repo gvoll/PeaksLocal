@@ -260,11 +260,8 @@ export default function MapPage() {
         title="Free Local SEO Visibility Map for Google Maps"
         description="Free local SEO visibility map: see where your business ranks on Google Maps from 25 nearby locations, and who shows up above you. Apple Maps optional."
         canonical="/local-seo-visibility-map"
-        noindex
         breadcrumbs={[{ name: 'Free Local SEO Visibility Map', path: '/local-seo-visibility-map' }]}
       />
-      {/* PRE-LAUNCH HOLD: remove `noindex` above, and `hidden: true` on /map in
-          scripts/prerender.mjs, when the tool is ready to be found in search. */}
       <style dangerouslySetInnerHTML={{ __html: mapStyles }} />
       <script type="application/ld+json" {...jsonLdProps({
         '@context': 'https://schema.org',

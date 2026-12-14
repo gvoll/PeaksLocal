@@ -44,6 +44,9 @@ const problems = [
 // prerendered CSS and caused an SSR/client hydration mismatch wherever this
 // component renders.
 const problemStyles = `
+        /* All three in one row, or all three stacked. Never two and one. */
+        .problem-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+        @media (max-width: 960px) { .problem-grid { grid-template-columns: minmax(0, 1fr); } }
         .problem-card {
           background: rgba(255,255,255,0.04);
           border: 1px solid rgba(255,255,255,0.08);
@@ -138,11 +141,7 @@ export default function Problem() {
           </div>
 
           {/* Cards */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-            gap: '20px',
-          }}>
+          <div className="problem-grid">
             {problems.map((p, i) => (
               <div
                 key={p.num}

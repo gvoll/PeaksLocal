@@ -77,6 +77,11 @@ for (const [route, { html }] of pages) {
   if (!html.includes('aria-label="Free Local SEO Visibility Map"')) errors.push(`page ${route}: free map card is missing`);
 }
 
+// The launched map tool must stay open to search engines and in the sitemap.
+const mapPage = pages.get('/local-seo-visibility-map')?.html ?? '';
+if (!mapPage || /<meta[^>]*name="robots"[^>]*noindex/.test(mapPage)) errors.push('map tool page is missing or marked noindex');
+if (!fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8').includes('/local-seo-visibility-map<')) errors.push('map tool page is missing from the sitemap');
+
 // 2. Scroll targets set in JavaScript. All of them scroll within the homepage.
 const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 let jsTargets = 0;
