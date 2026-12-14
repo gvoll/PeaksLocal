@@ -39,9 +39,12 @@ const resultStyles = `
   .mr-platform-apple .mr-platform-h { border-bottom-color: var(--navy); }
   .mr-after { max-width: 640px; margin: 0 auto; }
   .mr-after .mr-next { margin-top: 0; }
-  .mr-facts { max-width: 620px; margin: 0 auto; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; line-height: 1.45; color: var(--mid); text-align: center; overflow-wrap: anywhere; }
-  .mr-facts p { margin: 0; }
-  .mr-facts .mr-facts-term { font-weight: 700; font-size: 1.1rem; color: var(--navy); margin-bottom: 2px; }
+  .mr-facts { display: grid; grid-template-columns: 1fr auto; gap: 0 28px; max-width: 560px; margin: 0 auto; padding: 4px 18px; background: #ffffff; border: 1px solid var(--rule); border-radius: 12px; text-align: left; font-family: 'DM Sans', sans-serif; }
+  .mr-facts div { display: flex; gap: 12px; align-items: baseline; padding: 9px 0; min-width: 0; }
+  .mr-facts .mr-facts-wide { grid-column: 1 / -1; border-top: 1px solid var(--rule); }
+  .mr-facts dt { flex: 0 0 64px; font-family: 'DM Mono', monospace; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate); }
+  .mr-facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; font-size: 0.95rem; font-weight: 600; color: var(--navy); line-height: 1.45; }
+  @media screen and (max-width: 520px) { .mr-facts { grid-template-columns: 1fr; } .mr-facts div + div { border-top: 1px solid var(--rule); } }
   .mr-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-top: 16px; }
   .mr-jump { background: var(--navy); color: #ffffff; border: 1.5px solid var(--navy); border-radius: 999px; padding: 10px 18px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
   .mr-jump:hover { background: var(--navy-soft); }
@@ -231,10 +234,11 @@ export default function MapResultPage() {
                 <div className="map-head">
                   <div className="section-eyebrow" style={{ color: 'var(--green)', justifyContent: 'center' }}>YOUR LOCAL SEO VISIBILITY MAP</div>
                   <h1 className="map-h1">{b.title}</h1>
-                  <div className="mr-facts">
-                    <p className="mr-facts-term">&ldquo;{report.keyword}&rdquo;</p>
-                    <p>Checked 25 locations @ {b.address || 'your Google Maps pin (Service-Area Business, so no public address)'}</p>
-                  </div>
+                  <dl className="mr-facts">
+                    <div><dt>Search</dt><dd>&ldquo;{report.keyword}&rdquo;</dd></div>
+                    <div><dt>Checked</dt><dd>25 locations</dd></div>
+                    <div className="mr-facts-wide"><dt>Around</dt><dd>{b.address || 'Your Google Maps pin (Service-Area Business, so no public address)'}</dd></div>
+                  </dl>
                   <div className="mr-actions">
                     {(askedForApple || apple) && (
                       <span className="mr-apple-note" role="status">
