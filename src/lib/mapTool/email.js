@@ -60,7 +60,7 @@ export function mapEmail({ report, firstName, resultUrl, wantsApple = false }) {
   const hi = firstName ? `Hi ${escapeHtml(firstName)},` : 'Hi,';
   const summary = topThreeSummary(report);
   const takeaways = summary.takeaways.slice(0, 2);
-  const preheader = `You appear at ${s.found} of ${s.total} spots, ${s.top3} in the top 3. See what that means.`;
+  const preheader = `You appear at ${s.found} of ${s.total} locations, ${s.top3} in the top 3. See what that means.`;
   const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="margin:0;padding:0;background:#f4f6f8;font-family:Helvetica,Arial,sans-serif;">
 <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#f4f6f8;">${preheader}</div>
@@ -69,16 +69,16 @@ export function mapEmail({ report, firstName, resultUrl, wantsApple = false }) {
 <tr><td style="background:#0f2440;padding:24px 32px;"><p style="margin:0;color:#ffffff;font-size:18px;font-weight:700;">PeaksLocal</p><p style="margin:4px 0 0;color:#8aa0b8;font-size:12px;letter-spacing:1px;text-transform:uppercase;">Local SEO Visibility Map</p></td></tr>
 <tr><td style="padding:28px 32px 8px;color:#0d1f35;font-size:15px;line-height:1.6;">
 <p style="margin:0 0 12px;">${hi}</p>
-<p style="margin:0 0 16px;">Here is where <strong>${escapeHtml(b.title)}</strong> shows up on <strong>Google Maps</strong> when people search <strong>"${escapeHtml(report.keyword)}"</strong> from 25 spots around your location.</p>
+<p style="margin:0 0 16px;">Here is where <strong>${escapeHtml(b.title)}</strong> shows up on <strong>Google Maps</strong> when people search <strong>"${escapeHtml(report.keyword)}"</strong> from 25 locations around your business.</p>
 </td></tr>
 <tr><td style="padding:0 32px;"><div style="background:#eef6f0;border-radius:8px;padding:9px 12px;margin:0 0 10px;text-align:center;color:#0f2440;font:800 18px Helvetica,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;">Google Maps</div>${gridTable(report.ranks, new Date(report.createdAt).toLocaleDateString('en-US', { timeZone: 'America/Denver', dateStyle: 'medium' }))}
 <p style="margin:14px 0 4px;color:#1a2b4a;font:600 11px Helvetica,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;">How to read your map</p>
-<ul style="margin:0;padding-left:18px;color:#4a6080;font:13px/1.5 Helvetica,Arial,sans-serif;"><li>Each dot is one spot around your business.</li><li>The number is your position there (1 is best).</li><li>Gray means not in the top 20.</li></ul><p style="margin:10px 0 0;color:#4a6080;font:italic 12px/1.5 Helvetica,Arial,sans-serif;">${GOOGLE_ONLY_NOTE}</p><p style="margin:10px 0 0;color:#0d1f35;font:13px/1.5 Helvetica,Arial,sans-serif;">${appleLine} <a href="${escapeHtml(mapUrl)}" style="color:#1e6b3c;font-weight:700;">Open your results</a></p></td></tr>
+<ul style="margin:0;padding-left:18px;color:#4a6080;font:13px/1.5 Helvetica,Arial,sans-serif;"><li>Each dot is one location near your business.</li><li>The number is your position there (1 is best).</li><li>Gray means not in the top 20.</li></ul><p style="margin:10px 0 0;color:#4a6080;font:italic 12px/1.5 Helvetica,Arial,sans-serif;">${GOOGLE_ONLY_NOTE}</p><p style="margin:10px 0 0;color:#0d1f35;font:13px/1.5 Helvetica,Arial,sans-serif;">${appleLine} <a href="${escapeHtml(mapUrl)}" style="color:#1e6b3c;font-weight:700;">Open your results</a></p></td></tr>
 <tr><td style="padding:20px 32px 0;">
 <table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr>
-<td align="center" style="background:#f0f2f5;border-radius:8px;padding:12px;"><div style="font-size:22px;font-weight:700;color:#0f2440;">${s.found} of ${s.total}</div><div style="font-size:12px;color:#4a6080;">spots where you appear</div></td>
+<td align="center" style="background:#f0f2f5;border-radius:8px;padding:12px;"><div style="font-size:22px;font-weight:700;color:#0f2440;">${s.found} of ${s.total}</div><div style="font-size:12px;color:#4a6080;">locations where you appear</div></td>
 <td style="width:8px;"></td>
-<td align="center" style="background:#f0f2f5;border-radius:8px;padding:12px;"><div style="font-size:22px;font-weight:700;color:#0f2440;">${s.top3}</div><div style="font-size:12px;color:#4a6080;">top 3 spots</div></td>
+<td align="center" style="background:#f0f2f5;border-radius:8px;padding:12px;"><div style="font-size:22px;font-weight:700;color:#0f2440;">${s.top3}</div><div style="font-size:12px;color:#4a6080;">top 3 locations</div></td>
 <td style="width:8px;"></td>
 <td align="center" style="background:#f0f2f5;border-radius:8px;padding:12px;"><div style="font-size:22px;font-weight:700;color:#0f2440;">${s.avg ?? 'n/a'}</div><div style="font-size:12px;color:#4a6080;">average position</div></td>
 </tr></table></td></tr>
@@ -106,8 +106,8 @@ You received this because you requested a free map at peakslocal.com. PeaksLocal
   const text = `${firstName ? `Hi ${firstName},` : 'Hi,'}
 
 Your Local SEO Visibility Map (Google Maps) for ${b.title} ("${report.keyword}"):
-- You appear at ${s.found} of ${s.total} spots
-- Top 3 spots: ${s.top3}
+- You appear at ${s.found} of ${s.total} locations
+- Top 3 locations: ${s.top3}
 - Average position: ${s.avg ?? 'n/a'}
 
 

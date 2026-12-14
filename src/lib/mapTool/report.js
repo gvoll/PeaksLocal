@@ -55,9 +55,9 @@ function innerHeavy(ranks) {
 function takeaways({ business, found, total, top3, competitors, innerHeavy }) {
   const out = [];
   if (found === 0) {
-    out.push(`You did not appear in the top 20 at any of the ${total} spots we checked. Customers nearby who search this term are not seeing you.`);
+    out.push(`You did not appear in the top 20 at any of the ${total} locations we checked. Customers nearby who search this term are not seeing you.`);
   } else if (top3 >= Math.ceil(total * 0.6)) {
-    out.push(`You hold a top 3 spot in ${top3} of ${total} locations. That is strong local visibility for this search.`);
+    out.push(`You rank in the top 3 at ${top3} of ${total} locations. That is strong local visibility for this search.`);
   } else if (top3 === 0) {
     out.push(`You show up in ${found} of ${total} locations, but never in the top 3, where most customers click.`);
   } else {
