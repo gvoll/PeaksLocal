@@ -11,7 +11,10 @@ export const MAP_TOOL_PATH = '/local-seo-visibility-map';
 const styles = `
   .mtc { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; background: var(--white); border: 2px solid var(--green); border-radius: 12px; padding: 28px 24px; }
   .mtc-text { flex: 1 1 300px; min-width: 0; font-family: 'DM Sans', sans-serif; }
-  .mtc-free { display: inline-block; background: #ffd35c; color: var(--navy); border-radius: 4px; padding: 3px 14px; margin-bottom: 12px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.35rem; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.2; }
+  .mtc-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .mtc-free, .mtc-serve { display: inline-block; border-radius: 4px; padding: 3px 14px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.35rem; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.2; }
+  .mtc-free { background: #ffd35c; color: var(--navy); }
+  .mtc-serve { background: var(--navy); color: #ffffff; }
   .mtc h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.6rem; text-transform: uppercase; color: var(--navy); line-height: 1.1; margin: 0 0 12px; }
   .mtc-self { margin: 0 0 14px; font-size: 1.02rem; font-weight: 700; color: var(--navy); line-height: 1.45; }
   .mtc ul { margin: 0 0 18px; padding-left: 18px; list-style: disc; font-size: 0.95rem; color: var(--mid); line-height: 1.6; }
@@ -25,9 +28,9 @@ export default function MapToolCallout({ heading, placement }) {
     <aside className="mtc" aria-label="Free Local SEO Visibility Map">
       <style dangerouslySetInnerHTML={{ __html: styles }} />
       <div className="mtc-text">
-        <span className="mtc-free">Free</span>
+        <div className="mtc-tags"><span className="mtc-free">Free</span><span className="mtc-serve">Self-Serve</span></div>
         <h2>{heading}</h2>
-        <p className="mtc-self">Self-serve: run it yourself in about a minute. No sales call, no credit card.</p>
+        <p className="mtc-self">Run it yourself in about a minute. No sales call, no credit card.</p>
         <ul>
           <li>
             A color-coded heatmap of where you rank from 25 locations around your business based on your related search term
