@@ -5,6 +5,7 @@ import Footer from '../components/Footer.jsx';
 import SEO from '../components/SEO.jsx';
 import SampleVisibilityMap from '../components/SampleVisibilityMap.jsx';
 import { trackEvent } from '../lib/analytics.js';
+import { jsonLdProps } from '../lib/jsonLd.js';
 
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || '';
 
@@ -54,6 +55,16 @@ export const mapStyles = `
   .map-error a { color: #8a1c1c; font-weight: 600; }
   .map-error-contact { margin-top: 6px; }
   .map-link { background: none; border: none; padding: 0; color: var(--green); font-family: 'DM Sans', sans-serif; font-size: 0.85rem; cursor: pointer; text-decoration: underline; }
+  .map-about { max-width: 1040px; margin: 56px auto 0; font-family: 'DM Sans', sans-serif; }
+  .map-about h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.7rem; text-transform: uppercase; color: var(--navy); line-height: 1.1; margin: 0 0 18px; text-align: center; }
+  .map-how { list-style: none; margin: 0 0 48px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .map-how li { background: var(--white); border: 1px solid var(--rule); border-radius: 12px; padding: 18px; font-size: 0.9rem; color: var(--mid); line-height: 1.5; }
+  .map-how b { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--green); color: #ffffff; font-size: 0.85rem; margin-bottom: 10px; }
+  .map-how strong { display: block; color: var(--navy); font-size: 1rem; margin-bottom: 4px; }
+  .map-faq { max-width: 720px; margin: 0 auto; }
+  .map-faq details { background: var(--white); border: 1px solid var(--rule); border-radius: 10px; margin-bottom: 10px; }
+  .map-faq summary { cursor: pointer; padding: 14px 18px; font-weight: 700; font-size: 0.95rem; color: var(--navy); }
+  .map-faq details p { margin: 0; padding: 0 18px 16px; font-size: 0.9rem; color: var(--mid); line-height: 1.6; }
   .map-wait { text-align: center; padding: 30px 10px; font-family: 'DM Sans', sans-serif; color: var(--mid); }
   .map-wait strong { display: block; color: var(--navy); font-size: 1.1rem; margin-bottom: 6px; }
   .map-spinner { width: 38px; height: 38px; border: 4px solid var(--ash-deep); border-top-color: var(--green-hi); border-radius: 50%; margin: 0 auto 16px; animation: map-spin 0.9s linear infinite; }
@@ -67,10 +78,26 @@ export const mapStyles = `
     .map-grid { grid-template-columns: 1fr; }
     .map-h1 { font-size: 2.2rem; }
     .map-card { padding: 24px 18px; }
+    .map-how { grid-template-columns: 1fr; }
   }
 `;
 
 const SAMPLE_NOTE = 'Sample map. Yours shows your real rankings.';
+
+const HOW_STEPS = [
+  ['Find your business', 'Enter your business name and city, then pick your Google listing.'],
+  ['Enter a search term', 'Type what a customer would search, like "plumber" or "coffee shop".'],
+  ['Get your map', 'It appears on screen, usually in under a minute, and we email you a copy.'],
+];
+
+// Shown on the page and sent to search engines as FAQ data, so the two always match.
+const QUESTIONS = [
+  ['What does the local SEO visibility map check?', 'Where your business ranks on Google Maps for one search term, from 25 locations in a grid about 5 miles across, centered on your business. It also shows the competitors ranking around you.'],
+  ['Is it really free?', 'Yes. No credit card. You get one free map per business every 60 days.'],
+  ['Does it include Apple Maps?', 'Yes, if you want it. Check the box on the form or ask for it on your results page. Google and Apple often differ because each ranks businesses its own way.'],
+  ['What if my business has no storefront?', 'It still works. For a Service-Area Business with a hidden address, we check around your Google pin.'],
+  ['Why do rankings change from one location to the next?', 'Distance from the searcher is one of the main local ranking factors, along with how well your listing matches the search and how well known your business is.'],
+];
 
 export function Turnstile({ onToken }) {
   const ref = useRef(null);
@@ -238,6 +265,11 @@ export default function MapPage() {
       {/* PRE-LAUNCH HOLD: remove `noindex` above, and `hidden: true` on /map in
           scripts/prerender.mjs, when the tool is ready to be found in search. */}
       <style dangerouslySetInnerHTML={{ __html: mapStyles }} />
+      <script type="application/ld+json" {...jsonLdProps({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: QUESTIONS.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      })} />
       <Nav />
       <main style={{ paddingTop: '68px' }}>
         <section className="map-wrap">
@@ -404,6 +436,23 @@ export default function MapPage() {
                 </div>
               </div>
             </div>
+
+            {step === 1 && !businesses && (
+              <div className="map-about">
+                <h2>How the free visibility map works</h2>
+                <ol className="map-how">
+                  {HOW_STEPS.map(([title, text], i) => (
+                    <li key={title}><b>{i + 1}</b><strong>{title}</strong>{text}</li>
+                  ))}
+                </ol>
+                <div className="map-faq">
+                  <h2>Common questions</h2>
+                  {QUESTIONS.map(([q, a]) => (
+                    <details key={q}><summary>{q}</summary><p>{a}</p></details>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </section>
       </main>
