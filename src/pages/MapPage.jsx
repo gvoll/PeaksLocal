@@ -52,6 +52,7 @@ export const mapStyles = `
   .map-error { background: #fdecea; color: #8a1c1c; border-radius: 6px; padding: 10px 14px; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; line-height: 1.5; }
   .map-note { background: #fff6e0; color: #6b4b00; border-radius: 6px; padding: 10px 14px; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; line-height: 1.5; }
   .map-error a { color: #8a1c1c; font-weight: 600; }
+  .map-error-contact { margin-top: 6px; }
   .map-link { background: none; border: none; padding: 0; color: var(--green); font-family: 'DM Sans', sans-serif; font-size: 0.85rem; cursor: pointer; text-decoration: underline; }
   .map-wait { text-align: center; padding: 30px 10px; font-family: 'DM Sans', sans-serif; color: var(--mid); }
   .map-wait strong { display: block; color: var(--navy); font-size: 1.1rem; margin-bottom: 6px; }
@@ -104,6 +105,19 @@ async function postJson(url, body) {
   return { ok: res.ok, status: res.status, data };
 }
 
+// A blocked visitor may be a real owner (shared connection, a map someone else
+// ran), so limit messages offer a way to reach us. New tab keeps what they typed.
+function ErrorBox({ error }) {
+  return (
+    <div className="map-error" role="alert">
+      {error.text}{error.audit && <> <Link to="/audit">Request a free full audit</Link>.</>}
+      {error.contact && (
+        <div className="map-error-contact">Think this is a mistake? <Link to="/contact" target="_blank" rel="noreferrer">Contact us</Link>.</div>
+      )}
+    </div>
+  );
+}
+
 export default function MapPage() {
   const navigate = useNavigate();
   const [step, setStep] = useState(1);
@@ -134,7 +148,7 @@ export default function MapPage() {
     const { ok, data } = await postJson('/api/map-lookup', lookup);
     setBusy(false);
     if (!ok) {
-      setError({ text: data.error || 'Something went wrong. Please try again.', audit: ['busy', 'ip'].includes(data.reason) });
+      setError({ text: data.error || 'Something went wrong. Please try again.', audit: ['busy', 'ip'].includes(data.reason), contact: data.reason === 'ip' });
       return;
     }
     setNote(data.warning || null);
@@ -172,7 +186,7 @@ export default function MapPage() {
       setQueued(true);
       return;
     }
-    setError({ text: data.error || 'Something went wrong. Please try again.', audit: ['repeat_email', 'repeat_business'].includes(data.reason) });
+    setError({ text: data.error || 'Something went wrong. Please try again.', audit: ['repeat_email', 'repeat_business'].includes(data.reason), contact: ['repeat_email', 'repeat_business', 'ip'].includes(data.reason) });
   }
 
   const suggestions = business ? [...new Set((business.categories || []).map((c) => c.toLowerCase()))] : [];
@@ -234,7 +248,7 @@ export default function MapPage() {
                           <input id="map-city" className="map-input" required maxLength={80} value={lookup.cityState}
                             onChange={(e) => setLookup({ ...lookup, cityState: e.target.value })} placeholder="Denver, CO" />
                         </div>
-                        {error && <div className="map-error">{error.text}{error.audit && <> <Link to="/audit">Request a free audit</Link>.</>}</div>}
+                        {error && <ErrorBox error={error} />}
                         {!error && note && <div className="map-note">{note}</div>}
                         <button type="submit" className="btn-primary" disabled={busy} style={{ width: '100%', justifyContent: 'center' }}>
                           {busy ? 'Searching...' : 'Find my business'}
@@ -331,7 +345,7 @@ export default function MapPage() {
                         <span>Send me occasional local SEO tips and updates from PeaksLocal. Unsubscribe anytime.</span>
                       </label>
                       <Turnstile onToken={setToken} />
-                      {error && <div className="map-error">{error.text}{error.audit && <> <Link to="/audit">Request a free audit</Link>.</>}</div>}
+                      {error && <ErrorBox error={error} />}
                       <button type="submit" className="btn-primary" disabled={busy} style={{ width: '100%', justifyContent: 'center' }}>
                         Get my free map
                       </button>

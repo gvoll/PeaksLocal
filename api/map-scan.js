@@ -5,7 +5,7 @@ import { isValidEmail } from '../src/lib/emailSafety.js';
 import { isDisposableEmail } from '../src/lib/mapTool/disposable.js';
 import { scanGrid } from '../src/lib/mapTool/dataforseo.js';
 import { appendLead, updateLead, saveResult } from '../src/lib/mapTool/store.js';
-import { checkScanAllowed, clientIp, hashIp, verifyTurnstile } from '../src/lib/mapTool/guards.js';
+import { checkScanAllowed, clientIp, hashIp, verifyTurnstile, IP_MAPS_PER_DAY } from '../src/lib/mapTool/guards.js';
 import { buildReport } from '../src/lib/mapTool/report.js';
 import { sendMapEmail, notifyOwner } from '../src/lib/mapTool/email.js';
 
@@ -19,9 +19,9 @@ function siteOrigin(req) {
 }
 
 const LIMIT_MESSAGES = {
-  repeat_email: 'This email already received a free map recently. Want a deeper look? Request a free full audit.',
-  repeat_business: 'This business already received a free map recently. Want a deeper look? Request a free full audit.',
-  ip: 'Too many maps requested from this device today. Please try again tomorrow.',
+  repeat_email: 'This email already received a free map recently. Want a deeper look?',
+  repeat_business: 'This business already received a free map recently. Want a deeper look?',
+  ip: `You have reached today's limit of ${IP_MAPS_PER_DAY} maps from this internet connection. It resets at midnight Mountain Time.`,
 };
 
 export default async function handler(req, res) {

@@ -21,8 +21,8 @@ export default async function handler(req, res) {
     if (!allowed.ok) {
       return res.status(429).json({
         error: allowed.reason === 'busy'
-          ? 'The map tool has hit its limit for today. Please try again tomorrow, or request a free full audit instead.'
-          : 'You have reached today\'s search limit for this device. It resets at midnight Mountain Time, or request a free audit and we will look it up for you.',
+          ? 'The map tool has hit its limit for today. Please try again tomorrow.'
+          : 'You have reached today\'s search limit for this internet connection. It resets at midnight Mountain Time.',
         reason: allowed.reason,
       });
     }
@@ -31,7 +31,7 @@ export default async function handler(req, res) {
     const usedNow = (allowed.used || 0) + 1;
     const remaining = Math.max(0, IP_LOOKUPS_PER_DAY - usedNow);
     const warning = usedNow >= LOOKUP_WARN_AT
-      ? `Heads up: ${remaining} search${remaining === 1 ? '' : 'es'} left on this device today. The limit resets at midnight Mountain Time.`
+      ? `Heads up: ${remaining} search${remaining === 1 ? '' : 'es'} left on this internet connection today. The limit resets at midnight Mountain Time.`
       : null;
     return res.status(200).json({ businesses, remaining, warning });
   } catch (err) {
