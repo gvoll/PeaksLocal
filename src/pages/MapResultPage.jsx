@@ -8,6 +8,8 @@ import { mapStyles, Turnstile } from './MapPage.jsx';
 import { trackEvent } from '../lib/analytics.js';
 import { TOP3_BANDS, topThreeSummary } from '../lib/mapTool/summary.js';
 
+const MORE_CHOICES = ['More search terms', 'More locations', 'Monthly tracking'];
+
 const resultStyles = `
   .mr-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 20px; }
   .mr-stat { background: var(--ash); border-radius: 8px; padding: 12px; text-align: center; font-family: 'DM Sans', sans-serif; }
@@ -26,6 +28,9 @@ const resultStyles = `
   .mr-more button { margin-top: 10px; }
   .mr-blue-btn { background: var(--navy-soft); color: #ffffff; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.92rem; padding: 11px 22px; border: none; border-radius: 6px; cursor: pointer; transition: background 0.15s ease; }
   .mr-blue-btn:hover { background: var(--navy-mid); }
+  .mr-wants { border: 0; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .mr-wants label { display: flex; align-items: center; gap: 8px; border: 1px solid var(--slate); border-radius: 6px; padding: 9px 12px; cursor: pointer; }
+  .mr-wants input { width: 16px; height: 16px; margin: 0; }
   .mr-meta { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; color: var(--mid); margin-top: 18px; line-height: 1.5; }
   .mr-print-btn { display: inline-flex; align-items: center; text-decoration: none; background: #ffffff; color: var(--green); font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.88rem; padding: 9px 16px; border: 1.5px solid var(--green); border-radius: 6px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
   .mr-print-btn:hover { background: var(--green); color: #ffffff; }
@@ -113,6 +118,7 @@ export default function MapResultPage() {
   const [state, setState] = useState('loading');
   const [moreSent, setMoreSent] = useState(false);
   const [moreError, setMoreError] = useState(false);
+  const [wants, setWants] = useState([]);
   const [apple, setApple] = useState(null);
   const [appleBusy, setAppleBusy] = useState(false);
   const [appleError, setAppleError] = useState('');
@@ -148,7 +154,7 @@ export default function MapResultPage() {
       const r = await fetch('/api/map-interest', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id }),
+        body: JSON.stringify({ id, choice: MORE_CHOICES.filter((c) => wants.includes(c)).join(', ') }),
       });
       if (!r.ok) throw new Error(String(r.status));
     } catch {
@@ -425,10 +431,18 @@ export default function MapResultPage() {
 
                     <div className="mr-more">
                       {moreSent ? (
-                        <>Thanks! We are adding more maps soon and will let you know.</>
+                        <>Thanks! More maps are coming soon and we will let you know.</>
                       ) : (
                         <>
-                          Want maps for more search terms or business locations, or to track this one monthly?
+                          <strong>Coming soon:</strong> more maps. What would help you? <em>(pick any)</em>
+                          <fieldset className="mr-wants" aria-label="What would help you">
+                            {MORE_CHOICES.map((c) => (
+                              <label key={c}>
+                                <input type="checkbox" checked={wants.includes(c)} onChange={() => setWants((w) => (w.includes(c) ? w.filter((x) => x !== c) : [...w, c]))} />
+                                {c}
+                              </label>
+                            ))}
+                          </fieldset>
                           <div><button type="button" className="mr-blue-btn" onClick={wantMore}>I Want More Maps</button></div>
                           {moreError && <p role="alert">That did not go through. Please try again.</p>}
                         </>
