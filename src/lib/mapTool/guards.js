@@ -11,7 +11,7 @@ import { createHash } from 'node:crypto';
 import { listEvents, listLeads, listLookups } from './store.js';
 
 export const COST = { lookup: 0.013, map: 0.05 };
-const IP_MAPS_PER_DAY = 5;
+export const IP_MAPS_PER_DAY = 5;
 // The free Apple allowance is small, so one live view per device per day.
 const IP_APPLE_PER_DAY = 1;
 export const IP_LOOKUPS_PER_DAY = 30;
