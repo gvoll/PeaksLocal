@@ -9,6 +9,7 @@ import System from '../components/System.jsx';
 import Services from '../components/Services.jsx';
 import WhoWeHelp, { PartnerSection } from '../components/WhoWeHelp.jsx';
 import SampleReportSection from '../components/SampleReportSection.jsx';
+import MapToolCallout from '../components/MapToolCallout.jsx';
 import Footer from '../components/Footer.jsx';
 import SEO from '../components/SEO.jsx';
 
@@ -39,6 +40,11 @@ export default function LandingPage() {
         <PlatformStrip />
         <AudienceNav />
         <Problem />
+        <section style={{ background: 'var(--ash)', padding: '48px 0' }}>
+          <div className="container" style={{ maxWidth: '800px' }}>
+            <MapToolCallout heading="See your visibility heatmap on Google and Apple Maps" placement="home" />
+          </div>
+        </section>
         <Pipeline variant="teaser" />
         <System variant="teaser" />
         <Services variant="teaser" />

@@ -41,6 +41,7 @@ const styles = `
   .svm-ai-n small { font-size: 1.1rem; font-weight: 700; color: var(--mid); }
   .svm-ai-t { font-size: 0.78rem; line-height: 1.35; }
   .svm-ai-m { font-size: 0.64rem; color: var(--mid); margin-top: 6px; }
+  .svm-card.compact .svm-map { flex-basis: 100%; }
   .svm-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 0 16px 12px; font-size: 0.7rem; color: var(--mid); }
   .svm-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
   .svm-ai.locked { background: #f0f2f5; border: 1px dashed var(--slate); }
@@ -58,12 +59,12 @@ const styles = `
 // With no props this renders the homepage sample. With ranks (25 numbers or
 // null, row by row) it renders a real map from the free map tool, and
 // aiPanel="locked" turns the AI snapshot into the full-audit hook.
-export default function SampleVisibilityMap({ ranks, aiPanel = 'sample', ariaLabel, footnote, onAuditClick, platform, stats, markSample = false, auditState }) {
+export default function SampleVisibilityMap({ ranks, aiPanel = 'sample', ariaLabel, footnote, onAuditClick, platform, stats, markSample = false, auditState, compact = false }) {
   const cells = ranks ? ranks.map((r) => [toneForRank(r), labelForRank(r)]) : dots;
   return (
     <figure style={{ margin: 0 }}>
       <style dangerouslySetInnerHTML={{ __html: styles }} />
-      <div className="svm-card" role="img" aria-label={ariaLabel || 'Sample Local SEO Visibility Map for a fictional business: a five by five grid showing where it ranks in local search, and how often AI answers named it'}>
+      <div className={compact ? 'svm-card compact' : 'svm-card'} role="img" aria-label={ariaLabel || 'Sample Local SEO Visibility Map for a fictional business: a five by five grid showing where it ranks in local search, and how often AI answers named it'}>
         <div className="svm-head">
           <span className="svm-brand">PeaksLocal</span>
           {markSample
@@ -89,7 +90,7 @@ export default function SampleVisibilityMap({ ranks, aiPanel = 'sample', ariaLab
             </div>
             {markSample && <div className="svm-watermark" aria-hidden="true">SAMPLE</div>}
           </div>
-          {aiPanel === 'stats' ? (
+          {compact ? null : aiPanel === 'stats' ? (
             <div className="svm-ai">
               <span className="svm-ai-k">{platform}</span>
               <div className="svm-ai-n">{stats.found}<small> of {stats.total}</small></div>
@@ -120,7 +121,7 @@ export default function SampleVisibilityMap({ ranks, aiPanel = 'sample', ariaLab
           <span><i style={{ background: '#e8742a' }} />11 or lower</span>
           <span><i style={{ background: '#aab1bc' }} />Not found</span>
         </div>
-        <div className="svm-foot">{footnote || 'A dated snapshot, not a score. AI answers vary from run to run.'}</div>
+        {!compact && <div className="svm-foot">{footnote || 'A dated snapshot, not a score. AI answers vary from run to run.'}</div>}
       </div>
     </figure>
   );

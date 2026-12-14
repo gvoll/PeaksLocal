@@ -318,7 +318,7 @@ export default function MapPage() {
                         {error && <ErrorBox error={error} />}
                         {!error && note && <div className="map-note">{note}</div>}
                         <button type="submit" className="btn-primary" disabled={busy} style={{ width: '100%', justifyContent: 'center' }}>
-                          {busy ? 'Searching...' : 'Find my business'}
+                          {busy ? 'Searching...' : 'Find My Business'}
                         </button>
                       </form>
                     ) : (
@@ -344,7 +344,7 @@ export default function MapPage() {
                           <p className="map-hint" style={{ fontSize: '0.9rem' }}>We could not find that business on Google. Check the spelling and city, or try the name exactly as it appears on Google Maps.</p>
                         )}
                         <p className="map-hint">
-                          Not listed? <button type="button" className="map-link" onClick={() => setBusinesses(null)}>Search again</button>
+                          Not listed? <button type="button" className="map-link" onClick={() => setBusinesses(null)}>Search Again</button>
                         </p>
                         <div className="map-audit-box">
                           <div className="map-audit-h">Or we can provide a comprehensive FREE Full Local SEO Audit of your business:</div>
@@ -359,7 +359,7 @@ export default function MapPage() {
                             <li>Includes a free 15-minute walkthrough of your results</li>
                             <li>No obligation, no sales pressure</li>
                           </ul>
-                          <Link to="/audit" className="btn-primary" onClick={() => trackEvent('map_audit_click', { where: 'not_listed' })}>Request your FREE Full Local SEO Audit</Link>
+                          <Link to="/audit" className="btn-primary" onClick={() => trackEvent('map_audit_click', { where: 'not_listed' })}>Request Your FREE Full Local SEO Audit</Link>
                         </div>
                       </div>
                     )}

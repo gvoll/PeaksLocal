@@ -381,7 +381,7 @@ export default function MapResultPage() {
                                 They will appear here in a few seconds.
                               </div>
                             ) : (
-                              <button type="button" className="mr-print-btn" onClick={wantApple}>Also want your FREE Apple Maps results?</button>
+                              <button type="button" className="mr-print-btn" onClick={wantApple}>Also Want Your FREE Apple Maps Results?</button>
                             )}
                             {appleError && <p>{appleError}</p>}
                             <Turnstile key={appleTry} onToken={setAppleToken} />
@@ -419,7 +419,7 @@ export default function MapResultPage() {
                         Get Your FREE Full Local SEO Audit
                       </Link>
                       <Link to="/contact" className="mr-print-btn" style={{ justifyContent: 'center' }} onClick={() => trackEvent('map_call_click')}>
-                        Talk with us about these results
+                        Talk With Us About These Results
                       </Link>
                     </div>
 
@@ -429,7 +429,7 @@ export default function MapResultPage() {
                       ) : (
                         <>
                           Want maps for more search terms or business locations, or to track this one monthly?
-                          <div><button type="button" className="mr-blue-btn" onClick={wantMore}>I want more maps</button></div>
+                          <div><button type="button" className="mr-blue-btn" onClick={wantMore}>I Want More Maps</button></div>
                           {moreError && <p role="alert">That did not go through. Please try again.</p>}
                         </>
                       )}

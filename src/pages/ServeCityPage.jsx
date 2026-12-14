@@ -177,7 +177,7 @@ export default function ServeCityPage() {
         {/* Free map tool */}
         <section style={{ background: nextBg(), padding: '48px 0' }}>
           <div className="container" style={{ maxWidth: '800px' }}>
-            <MapToolCallout heading={`See where your ${city.name} business ranks on Google Maps`} placement={`city_${city.slug}`} />
+            <MapToolCallout heading={`See your ${city.name} visibility heatmap on Google and Apple Maps`} placement={`city_${city.slug}`} />
           </div>
         </section>
 

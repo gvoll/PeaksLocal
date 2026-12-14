@@ -88,7 +88,7 @@ export function mapEmail({ report, firstName, resultUrl, wantsApple = false }) {
 ${scaleTable(summary)}</td></tr>
 ${takeaways.length ? `<tr><td style="padding:16px 32px 0;"><div style="border-left:4px solid #1e6b3c;background:#f0f7f2;padding:12px 16px;color:#0d1f35;font-size:14px;line-height:1.55;"><strong>What this means</strong>${takeaways.map((t) => `<p style="margin:6px 0 0;">${escapeHtml(t)}</p>`).join('')}</div></td></tr>` : ''}
 <tr><td style="padding:24px 32px 8px;" align="center">
-<a href="${escapeHtml(mapUrl)}" style="display:inline-block;background:#1e6b3c;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:13px 26px;border-radius:6px;">See your full map and competitors</a>
+<a href="${escapeHtml(mapUrl)}" style="display:inline-block;background:#1e6b3c;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:13px 26px;border-radius:6px;">See Your Full Map and Competitors</a>
 </td></tr>
 <tr><td style="padding:20px 32px 0;">
 <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#0f2440;border-radius:10px;"><tr><td style="padding:22px 24px;color:#ffffff;">

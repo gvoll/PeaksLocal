@@ -260,7 +260,7 @@ export default function BlogPost() {
 
                 {MAPS_POST.test(post.title) && (
                   <div style={{ margin: '40px 0' }}>
-                    <MapToolCallout heading="See where your business ranks on Google Maps" placement="blog_maps" />
+                    <MapToolCallout heading="See your visibility heatmap on Google and Apple Maps" placement="blog_maps" />
                   </div>
                 )}
 
