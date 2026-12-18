@@ -6,7 +6,7 @@ import { isDisposableEmail } from '../src/lib/mapTool/disposable.js';
 import { scanGrid } from '../src/lib/mapTool/dataforseo.js';
 import { appendLead, updateLead, saveResult } from '../src/lib/mapTool/store.js';
 import { checkScanAllowed, clientIp, hashIp, verifyTurnstile, IP_MAPS_PER_DAY } from '../src/lib/mapTool/guards.js';
-import { buildReport } from '../src/lib/mapTool/report.js';
+import { buildReport, scanProblem } from '../src/lib/mapTool/report.js';
 import { sendMapEmail, notifyOwner } from '../src/lib/mapTool/email.js';
 import { retryUrl } from '../src/lib/mapTool/retry.js';
 
@@ -106,7 +106,8 @@ export default async function handler(req, res) {
   try {
     const { points } = await scanGrid({ keyword, lat: business.lat, lng: business.lng, cid: business.cid });
     report = buildReport({ id, business, keyword, points });
-    if (report.stats.failed > 5) throw new Error(`${report.stats.failed} of 25 points failed`);
+    const problem = scanProblem(report.stats);
+    if (problem) throw new Error(problem);
     await saveResult(id, report);
   } catch (err) {
     console.error('Map scan error:', err.message);

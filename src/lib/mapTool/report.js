@@ -1,11 +1,22 @@
 // Turns raw scan points into the result shown on the page and in the email.
 
+// A scan is bad when more than 5 points errored, or when more than half came back with
+// no results at all. The second case is a silent change on the data side (Google or
+// DataForSEO returning nothing without an error), which would otherwise show visitors a
+// map that says "not found" almost everywhere. Returns '' when the scan is fine.
+export function scanProblem(stats) {
+  if (stats.failed > 5) return `${stats.failed} of 25 points failed`;
+  if ((stats.empty || 0) > 12) return `${stats.empty} of 25 points returned no results at all (possible change in Google or DataForSEO data)`;
+  return '';
+}
+
 export function buildReport({ id, business, keyword, points }) {
   const ranks = points.map((p) => (p && p.rank) || null);
   const found = ranks.filter(Boolean);
   const avg = found.length ? Math.round((found.reduce((a, b) => a + b, 0) / found.length) * 10) / 10 : null;
   const top3 = found.filter((r) => r <= 3).length;
   const failed = points.filter((p) => !p || p.error).length;
+  const empty = points.filter((p) => p && !p.error && p.empty).length;
 
   // Competitors: businesses that most often hold a top 3 spot, excluding this business.
   const tally = new Map();
@@ -31,7 +42,7 @@ export function buildReport({ id, business, keyword, points }) {
       lat: business.lat, lng: business.lng,
     },
     ranks,
-    stats: { found: found.length, total: ranks.length, avg, top3, failed },
+    stats: { found: found.length, total: ranks.length, avg, top3, failed, empty },
     competitors,
     takeaways: takeaways({ business, found: found.length, total: ranks.length, top3, competitors, innerHeavy: top3 >= 3 && innerHeavy(ranks) }),
   };

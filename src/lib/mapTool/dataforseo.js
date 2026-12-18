@@ -138,6 +138,8 @@ export async function scanGrid({ keyword, lat, lng, cid }) {
         const mine = items.find((it) => String(it.cid) === String(cid));
         points[i] = {
           rank: mine ? mine.rank_group : null,
+          // No results at all is not the same as "business not found"; report.js counts these.
+          ...(items.length === 0 ? { empty: true } : {}),
           top: items.slice(0, 3).map((it) => ({
             cid: String(it.cid || ''),
             title: it.title || '',
