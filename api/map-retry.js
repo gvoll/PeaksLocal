@@ -4,7 +4,7 @@
 import { escapeHtml } from '../src/lib/emailSafety.js';
 import { scanGrid } from '../src/lib/mapTool/dataforseo.js';
 import { getResult, saveResult, listLeads, findLead, updateLead } from '../src/lib/mapTool/store.js';
-import { buildReport } from '../src/lib/mapTool/report.js';
+import { buildReport, scanProblem } from '../src/lib/mapTool/report.js';
 import { sendMapEmail } from '../src/lib/mapTool/email.js';
 import { validSignature } from '../src/lib/mapTool/retry.js';
 
@@ -64,7 +64,8 @@ export default async function handler(req, res) {
       if (!report) {
         const { points } = await scanGrid({ keyword: request.keyword, lat: request.business.lat, lng: request.business.lng, cid: request.business.cid });
         report = buildReport({ id, business: request.business, keyword: request.keyword, points });
-        if (report.stats.failed > 5) throw new Error(`${report.stats.failed} of 25 points failed`);
+        const problem = scanProblem(report.stats);
+        if (problem) throw new Error(problem);
         await saveResult(id, report);
       }
       lead.Status = 'scanned';
