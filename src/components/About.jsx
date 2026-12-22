@@ -66,7 +66,7 @@ export default function About() {
           </h1>
 
           <p className="about-mindset-body reveal reveal-delay-1">
-            PeaksLocal is a Denver local search visibility firm that brings program management discipline to how your business shows up across search, maps, and AI.
+            PeaksLocal is a specialized local SEO company in Denver, led by a local SEO consultant with a program management background. We bring that discipline to how your business shows up across search, maps, and AI.
           </p>
 
           <p className="about-mindset-body reveal reveal-delay-2">

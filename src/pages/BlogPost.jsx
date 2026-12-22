@@ -84,15 +84,40 @@ function resolveHref(uri) {
 // Older posts carry previous names in their footer text. Showing the current
 // wording here fixes every post without re-publishing them, which would reset
 // each post's sitemap lastmod date. Footer CTA: "FREE Local SEO Audit";
-// footer blurb: "a specialized local SEO firm" (12-2026 rename).
+// footer blurb: "a specialized local SEO company" (12-2026).
 const RENAMED_TERMS = [
   ['Digital Identity Report Card', 'Local SEO Audit'],
   ['Digital Visibility Report Card', 'Local SEO Audit'],
-  [' is a specialized online identity firm ', ' is a specialized local SEO firm '],
+  [' is a specialized online identity firm ', ' is a specialized local SEO company '],
+  [' is a specialized local SEO firm ', ' is a specialized local SEO company '],
 ];
 
 function currentWording(text) {
   return RENAMED_TERMS.reduce((out, [oldName, newName]) => out.split(oldName).join(newName), text);
+}
+
+// Older posts store an earlier closing box. It is swapped on display, like the
+// renamed terms above, so no post has to be re-published.
+const OLD_CTA_OPENING = 'Curious about your current online visibility status?';
+
+function BlogCta() {
+  const link = (path, text) => (
+    <a href={`https://www.peakslocal.com${path}`} target="_blank" rel="noreferrer" className="blog-post-link">
+      <strong>{text}</strong>
+    </a>
+  );
+  return (
+    <blockquote className="blog-post-quote">
+      <p className="blog-post-paragraph">
+        <em>
+          <strong>How does your business rank on Google and Apple Maps?</strong>
+          <br />
+          Use PeaksLocal&rsquo;s {link('/free-tools', 'FREE Local SEO Tools')}: get a quick check of your rankings from 25 nearby
+          locations in about a minute, or a full local SEO audit showing your strengths, gaps and where to focus first.
+        </em>
+      </p>
+    </blockquote>
+  );
 }
 
 const richTextOptions = {
@@ -115,7 +140,10 @@ const richTextOptions = {
     [BLOCKS.UL_LIST]: (node, children) => <ul className="blog-post-list">{children}</ul>,
     [BLOCKS.OL_LIST]: (node, children) => <ol className="blog-post-list">{children}</ol>,
     [BLOCKS.LIST_ITEM]: (node, children) => <li className="blog-post-list-item">{children}</li>,
-    [BLOCKS.QUOTE]: (node, children) => <blockquote className="blog-post-quote">{children}</blockquote>,
+    [BLOCKS.QUOTE]: (node, children) =>
+      textFromNode(node).trim().startsWith(OLD_CTA_OPENING)
+        ? <BlogCta />
+        : <blockquote className="blog-post-quote">{children}</blockquote>,
     [BLOCKS.HR]: () => <hr className="blog-post-hr" />,
     [INLINES.HYPERLINK]: (node, children) => (
       <a href={resolveHref(node.data.uri)} target="_blank" rel="noreferrer" className="blog-post-link">
