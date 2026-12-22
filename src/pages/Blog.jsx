@@ -292,7 +292,7 @@ export default function Blog() {
               lineHeight: 1.75,
               marginBottom: '28px',
             }}>
-              Our free audit provides a personalized Local SEO Report Card showing exactly where you're strong, where you have gaps, and what to fix first.
+              Our free audit provides a personalized Local SEO Report Card showing exactly where you're strong, where you have gaps, and where to focus first.
             </p>
             <Link to="/audit" className="btn-primary" style={{ textDecoration: 'none' }}>
               Get My Free Local SEO Audit

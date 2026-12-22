@@ -61,7 +61,7 @@ export default function FreeToolsPage() {
               <div className="ft-text">
                 <span className="ft-tag">★ Recommended start</span>
                 <h2>Free Local SEO Audit</h2>
-                <p>A Local SEO Report Card covering 7 key areas, including Google, Apple and Bing, plus a visibility map and a snapshot of how often AI names you, so you can see your strengths and gaps.</p>
+                <p>A Local SEO Report Card covering 7 key areas, including Google, Apple and Bing, plus a visibility map and a snapshot of how often AI names you, so you can see your strengths, gaps and where to focus first.</p>
                 <p className="ft-when">Emailed to you within 1 business day</p>
                 <Link to="/audit" className="btn-primary" onClick={() => trackEvent('audit_cta_click', { placement: 'free_tools' })}>
                   Get Your Free Local SEO Audit

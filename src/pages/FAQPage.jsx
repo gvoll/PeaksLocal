@@ -59,7 +59,7 @@ const faqs = [
   {
     id: 'report-card',
     q: 'What is the free Local SEO Report Card?',
-    a: 'It\'s a free local SEO audit of your business across seven areas: Google Business Profile, Apple Business, Bing Places, website structured data, trust directories, reviews, and social profiles. You get an overall rating, a status for each area, and a short list of what to fix first.',
+    a: 'It\'s a free local SEO audit of your business across seven areas: Google Business Profile, Apple Business, Bing Places, website structured data, trust directories, reviews, and social profiles. You get an overall rating, a status for each area, and where to focus first.',
   },
   {
     id: 'visibility-map',
