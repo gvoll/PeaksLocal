@@ -20,7 +20,7 @@ export const servicePages = [
     subline: 'Local SEO for Google, Apple Maps, Bing, and AI search, built on accurate, consistent business info.',
     intro: [
       [{ text: "When someone in Denver searches for a plumber, a dentist, or a lawyer, Google shows three businesses on a map before it shows a single website. ChatGPT and Google's AI answers narrow it down even further. Local SEO is the work of getting your business into those few spots, and keeping it there." }],
-      [{ text: 'PeaksLocal is a Denver local SEO firm that starts where most agencies skip: the business data every platform reads before it decides who to show. Get that right everywhere, and rankings, map visibility, and AI recommendations have something solid to stand on.' }],
+      [{ text: 'PeaksLocal is a specialized local SEO company in Denver that starts where most agencies skip: the business data every platform reads before it decides who to show. Get that right everywhere, and rankings, map visibility, and AI recommendations have something solid to stand on.' }],
     ],
     sections: [
       {

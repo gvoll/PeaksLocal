@@ -708,7 +708,7 @@ input, textarea {
   border-radius: 20px;
   padding: 6px 14px;
   text-decoration: none;
-  white-space: nowrap;
+  max-width: 100%;
 }
 
 .blog-post-jump-nav-link:hover {

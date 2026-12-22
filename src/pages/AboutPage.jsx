@@ -59,7 +59,7 @@ export default function AboutPage() {
     <>
       <SEO
         title="About PeaksLocal & Founder Greg Voll"
-        description="Meet Greg Voll, founder of PeaksLocal, a Denver local search visibility firm built on 20+ years of systems and program management experience."
+        description="Meet Greg Voll, local SEO consultant and founder of PeaksLocal, a specialized Denver local SEO company."
         canonical="/about"
         breadcrumbs={[{ name: 'About', path: '/about' }]}
       />
