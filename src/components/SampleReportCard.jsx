@@ -23,7 +23,7 @@ const styles = `
   .src-card { background: var(--white); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow-card); font-family: 'DM Sans', sans-serif; color: var(--ink); max-width: 440px; margin: 0 auto; }
   .src-head { background: var(--navy); color: var(--white); padding: 12px 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
   .src-brand { font-weight: 500; font-size: 0.9rem; }
-  .src-title { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); text-align: right; }
+  .src-tag { background: #ffd35c; color: var(--navy); border-radius: 4px; padding: 3px 10px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1rem; letter-spacing: 0.04em; text-transform: uppercase; }
   .src-biz { padding: 12px 16px 10px; border-bottom: 1px solid var(--rule); }
   .src-biz-name { font-weight: 500; font-size: 0.95rem; }
   .src-score { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
@@ -55,7 +55,7 @@ export default function SampleReportCard({ caption = 'Sample report. Yours is bu
       <div className="src-card" role="img" aria-label="Sample Local SEO Report Card for a fictional business, showing a status for each of seven areas">
         <div className="src-head">
           <span className="src-brand">PeaksLocal</span>
-          <span className="src-title">Local SEO Report Card</span>
+          <span className="src-tag">Sample Report</span>
         </div>
         <div className="src-biz">
           <div className="src-biz-name">Summit Plumbing Co.</div>
