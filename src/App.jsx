@@ -5,6 +5,7 @@ import LandingPage from './pages/LandingPage.jsx';
 import PrivacyPolicy from './pages/PrivacyPolicy.jsx';
 import AuditPage from './pages/AuditPage.jsx';
 import ContactPage from './pages/ContactPage.jsx';
+import FreeToolsPage from './pages/FreeToolsPage.jsx';
 import FAQPage from './pages/FAQPage.jsx';
 import Blog from './pages/Blog.jsx';
 import BlogPost from './pages/BlogPost.jsx';
@@ -162,6 +163,7 @@ export default function App() {
         <Route path="/map" element={<OldMapAddress />} />
         <Route path="/map/r/:id" element={<MapResultPage />} />
         <Route path="/privacy" element={<PrivacyPolicy />} />
+        <Route path="/free-tools" element={<FreeToolsPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

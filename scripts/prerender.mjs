@@ -61,6 +61,7 @@ const STATIC_ROUTES = [
   { routePath: '/review-funnels', priority: '0.8', changefreq: 'monthly' },
   { routePath: '/partners', priority: '0.8', changefreq: 'monthly' },
   { routePath: '/serve', priority: '0.8', changefreq: 'monthly' },
+  { routePath: '/free-tools', priority: '0.8', changefreq: 'monthly' },
   { routePath: '/contact', priority: '0.7', changefreq: 'monthly' },
   { routePath: '/privacy', priority: '0.3', changefreq: 'yearly' },
 ];

@@ -10,7 +10,7 @@ import './HolidayBanner.css';
 const ARTICLE_PATH = '/blog/holiday-hours-checklist-google-apple-bing-website';
 // Not shown on the checklist itself, or over the audit, contact or map tool forms,
 // or a visitor's map report.
-const HIDDEN_PATHS = [ARTICLE_PATH, '/audit', '/contact', '/local-seo-visibility-map', '/map'];
+const HIDDEN_PATHS = [ARTICLE_PATH, '/audit', '/contact', '/local-seo-visibility-map', '/map', '/free-tools'];
 // Midnight at the start of January 1, 2027, in the visitor's own time zone.
 const ENDS_AT = new Date(2027, 0, 1).getTime();
 const STORAGE_KEY = 'pl-holiday-banner-hidden-until';
