@@ -70,7 +70,7 @@ export const serveCities = [
           [
             { text: "We're based in Denver and meet local clients in person. If you want to know where you stand first, the " },
             { text: 'free local SEO audit', to: '/audit' },
-            { text: ' checks your business across seven areas and tells you what to fix first.' },
+            { text: ' checks your business across seven areas and shows your strengths, visibility gaps and where to focus first.' },
           ],
         ],
       },

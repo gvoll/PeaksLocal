@@ -318,12 +318,12 @@ export default function AuditForm({ headingLevel = 'h2' }) {
                 margin: '0 auto 22px',
               }}
             >
-              Get a snapshot of how your business currently shows up on Google, Maps, Bing, and AI search, and what to fix first.
+              Get a snapshot of how your business currently shows up on Google, Maps, Bing, and AI search, your strengths and gaps, and where to focus first.
             </p>
             <ul className="audit-bullets reveal reveal-delay-3">
               {[
                 'Your Local SEO Score, plus a map of where customers can find you',
-                'A prioritized list of what to fix first',
+                'Where your business should focus first, based on your ratings',
                 'Report by email within one business day',
                 'No obligation, no sales pressure',
               ].map((text) => (
@@ -745,7 +745,7 @@ export default function AuditForm({ headingLevel = 'h2' }) {
               <div className="audit-steps">
                 {[
                   { title: 'We review your presence.', body: 'Google, Apple Maps, Bing, and AI search.' },
-                  { title: 'You get your Local SEO Score.', body: 'Your visibility on each platform: strengths, gaps, and what to fix first.' },
+                  { title: 'You get your Local SEO Score.', body: 'Your visibility on each platform: strengths, gaps, and where to focus first.' },
                   { title: 'We walk you through it.', body: 'A quick call or email. No contracts, no pitch.' },
                 ].map((item, i) => (
                   <div key={item.title} className="audit-step">

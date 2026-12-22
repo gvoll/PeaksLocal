@@ -67,7 +67,7 @@ export const servicePages = [
           [
             { text: 'It starts with a ' },
             { text: 'free local SEO audit', to: '/audit' },
-            { text: ': we check your business across seven areas (Google Business Profile, Apple Business, Bing Places, website structured data, trust directories, reviews, and social profiles) and tell you what to fix first. No commitment.' },
+            { text: ': we check your business across seven areas (Google Business Profile, Apple Business, Bing Places, website structured data, trust directories, reviews, and social profiles) and show your strengths, visibility gaps and where to focus first. No commitment.' },
           ],
           [
             { text: 'If you want us to handle it, Local SEO Setup fixes what the score found. Local SEO Management then runs monthly. Want to see exactly where you rank across Denver before deciding? The ' },
