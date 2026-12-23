@@ -140,6 +140,7 @@ export default function About() {
         margin: '0 auto', 
         display: 'flex', 
         flexDirection: 'row', // Aligns the boxes horizontally on the same line
+        flexWrap: 'wrap', // Cards drop to the next line when three will not fit (phones, tablets)
         gap: '20px', // Puts space between the boxes
         justifyContent: 'center' // Keeps them tightly centered if the screen is huge
       }}
@@ -157,8 +158,8 @@ export default function About() {
                   gap: '16px',
                   alignItems: 'flex-start',
                   transition: 'background 0.2s',
-                  flex: '1 1 0px',
-                  minWidth: '280px'
+                  flex: '1 1 280px',
+                  minWidth: 'min(280px, 100%)'
                 }}
               >
                 <div style={{
