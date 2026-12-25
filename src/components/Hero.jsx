@@ -170,7 +170,7 @@ export default function Hero() {
                   className="btn-primary"
                   style={{ fontSize: '1rem', padding: '15px 28px', textDecoration: 'none' }}
                 >
-                  Get My Free Local SEO Audit
+                  Get My FREE Local SEO Audit
                 </Link>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   {[

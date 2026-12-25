@@ -9,7 +9,7 @@ export default function AuditPage() {
     <>
       <SEO
         title="Free Local SEO Audit"
-        description="Get a free local SEO audit and Local SEO Score for your business. See how you show up on Google, Apple Maps, Bing and AI search, and where to focus first."
+        description="Free local SEO audit for Denver and U.S. businesses. Check your Google Business Profile, Apple Maps, Bing and AI search, and see where to focus first."
         canonical="/audit"
         breadcrumbs={[{ name: 'Free Audit', path: '/audit' }]}
       />

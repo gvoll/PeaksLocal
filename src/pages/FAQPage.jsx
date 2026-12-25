@@ -376,7 +376,7 @@ export default function FAQPage() {
                 Contact Us
               </Link>
               <Link to="/audit" className="btn-ghost" style={{ textDecoration: 'none' }}>
-                Get My Free Local SEO Audit
+                Get My FREE Local SEO Audit
               </Link>
             </div>
           </div>

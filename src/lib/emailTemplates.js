@@ -156,7 +156,7 @@ export const deepDiveInquiryEmail = {
       Haven't had your free local SEO audit yet? It's the best starting point.
     </p>
     <div class="cta-wrap">
-      <a href="${AUDIT_FORM_URL}" class="cta-btn">Request Your Free Local SEO Audit</a>
+      <a href="${AUDIT_FORM_URL}" class="cta-btn">Request Your FREE Local SEO Audit</a>
     </div>
     ${signature}
   </div>
@@ -205,7 +205,7 @@ export const contactFormEmail = {
       Not sure where your business stands? See exactly where you're showing up &mdash; and where you're not.
     </p>
     <div class="cta-wrap">
-      <a href="${AUDIT_FORM_URL}" class="cta-btn">Request Your Free Local SEO Audit</a>
+      <a href="${AUDIT_FORM_URL}" class="cta-btn">Request Your FREE Local SEO Audit</a>
     </div>
     ${signature}
   </div>

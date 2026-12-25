@@ -546,7 +546,7 @@ export default function ContactForm() {
                     className="btn-primary"
                     style={{ fontSize: '1rem', padding: '15px 28px', whiteSpace: 'nowrap' }}
                   >
-                    Get My Free Local SEO Audit
+                    Get My FREE Local SEO Audit
                   </Link>
                 </div>
               </div>

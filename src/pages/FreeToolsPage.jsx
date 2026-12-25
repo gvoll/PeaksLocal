@@ -64,7 +64,7 @@ export default function FreeToolsPage() {
                 <p>A Local SEO Report Card covering 7 key areas, including Google, Apple and Bing, plus a visibility map and a snapshot of how often AI names you, so you can see your strengths, gaps and where to focus first.</p>
                 <p className="ft-when">Emailed to you within 1 business day</p>
                 <Link to="/audit" className="btn-primary" onClick={() => trackEvent('audit_cta_click', { placement: 'free_tools' })}>
-                  Get Your Free Local SEO Audit
+                  Get Your FREE Local SEO Audit
                 </Link>
                 <p className="ft-note">After your audit, get a free Apple Maps view with our map tool, where you can also request more maps.</p>
               </div>
@@ -81,7 +81,7 @@ export default function FreeToolsPage() {
                 <p>Check your Google Maps ranking from 25 locations around your business. Add Apple Maps free too, as the two often differ.</p>
                 <p className="ft-when">Run it yourself in about a minute</p>
                 <Link to={MAP_TOOL_PATH} className="btn-primary" onClick={() => trackEvent('map_cta_click', { placement: 'free_tools' })}>
-                  Run Your Free Map
+                  Run Your FREE Map
                 </Link>
                 <p className="ft-note">One free map per business every 60 days.</p>
                 <p className="ft-note">Coming soon: paid maps for more search terms, more locations and monthly tracking. Interested? Choose <strong>Request More Maps</strong> on your results page and we will let you know.</p>
