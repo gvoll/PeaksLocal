@@ -258,7 +258,7 @@ export default function MapPage() {
   return (
     <>
       <SEO
-        title="Free Local SEO Visibility Map for Google Maps"
+        title="Free Google Maps Rank Checker (Local SEO Map)"
         description="Free local SEO visibility map: see where your business ranks on Google Maps from 25 nearby locations, and who shows up above you. Apple Maps optional."
         canonical="/local-seo-visibility-map"
         breadcrumbs={[{ name: 'Free Local SEO Visibility Map', path: '/local-seo-visibility-map' }]}
@@ -276,7 +276,7 @@ export default function MapPage() {
             <div className="map-head">
               <h1 className="map-h1"><span className="map-free">Free</span> Local SEO Visibility Map</h1>
               <p className="map-lede">
-                See where your business ranks on Google Maps from 25 locations around your area, and who shows up above you. Want Apple Maps too? Add it free when you request your map.
+                A free local rank checker: see where your business ranks on Google Maps from 25 locations around your area, and who shows up above you. Want Apple Maps too? Add it free when you request your map.
                 Takes about a minute. Free, one map per business every 60 days.
               </p>
             </div>

@@ -287,7 +287,7 @@ export default function AuditForm({ headingLevel = 'h2' }) {
                 justifyContent: 'center',
               }}
             >
-              FREE LOCAL SEO AUDIT
+              {headingLevel === 'h1' ? 'GET YOUR LOCAL SEO SCORE' : 'FREE LOCAL SEO AUDIT'}
             </div>
             <MainHeading
               className="reveal reveal-delay-1"
@@ -302,7 +302,7 @@ export default function AuditForm({ headingLevel = 'h2' }) {
                 letterSpacing: '-0.01em',
               }}
             >
-              Check Your Local SEO Score
+              {headingLevel === 'h1' ? 'Free Local SEO Audit' : 'Check Your Local SEO Score'}
             </MainHeading>
           </div>
 
