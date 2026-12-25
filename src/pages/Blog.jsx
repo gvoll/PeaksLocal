@@ -295,7 +295,7 @@ export default function Blog() {
               Our free audit provides a personalized Local SEO Report Card showing exactly where you're strong, where you have gaps, and where to focus first.
             </p>
             <Link to="/audit" className="btn-primary" style={{ textDecoration: 'none' }}>
-              Get My Free Local SEO Audit
+              Get My FREE Local SEO Audit
             </Link>
           </div>
         </section>

@@ -1080,7 +1080,7 @@ export default function ReviewFunnelsPage() {
             </p>
             <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
               <Link to="/audit" className="btn-primary" style={{ textDecoration: 'none' }}>
-                Get My Free Local SEO Audit
+                Get My FREE Local SEO Audit
               </Link>
               <Link to="/contact" className="btn-ghost" style={{ textDecoration: 'none' }}>
                 Talk to Us →

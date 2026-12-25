@@ -38,7 +38,7 @@ export default function SampleReportSection() {
               letterSpacing: '-0.01em',
             }}
           >
-            Check Your Visibility Today<span style={{ color: 'var(--green)' }}>...Free!</span>
+            Check Your Visibility Today<span style={{ color: 'var(--green)' }}>...FREE!</span>
           </h2>
           <p
             className="reveal reveal-delay-2"

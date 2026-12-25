@@ -651,7 +651,7 @@ export default function AuditForm({ headingLevel = 'h2' }) {
                   }}
                   disabled={loading}
                 >
-                  {loading ? 'Submitting…' : 'Get My Free Local SEO Audit'}
+                  {loading ? 'Submitting…' : 'Get My FREE Local SEO Audit'}
                 </button>
 
                 {/* Trust line */}
