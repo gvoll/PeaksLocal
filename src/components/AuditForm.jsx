@@ -334,7 +334,7 @@ export default function AuditForm({ headingLevel = 'h2' }) {
               ))}
             </ul>
             <a href="#audit-form" className="audit-jump-btn reveal reveal-delay-3">
-              Start your free audit <span aria-hidden="true">&darr;</span>
+              Start your FREE audit <span aria-hidden="true">&darr;</span>
             </a>
           </div>
 

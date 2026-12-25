@@ -52,7 +52,7 @@ export default function SampleReportSection() {
 
         <div className="reveal reveal-delay-3" style={{ textAlign: 'center', marginTop: '44px' }}>
           <Link to="/audit" className="btn-primary" style={{ textDecoration: 'none' }}>
-            Get your free audit <span aria-hidden="true">&rarr;</span>
+            Get your FREE audit <span aria-hidden="true">&rarr;</span>
           </Link>
           <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.85rem', color: 'var(--mid)', margin: '12px 0 0' }}>
             Quick and simple to request. Your report arrives by email within one business day.
