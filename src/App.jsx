@@ -22,7 +22,7 @@ import ServiceLandingPage from './pages/ServiceLandingPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import MapPage from './pages/MapPage.jsx';
 import MapResultPage from './pages/MapResultPage.jsx';
-import { trackPageView } from './lib/analytics.js';
+import { trackPageView, trackPdfClick } from './lib/analytics.js';
 import { servicePages } from './data/servicePages.js';
 import HolidayBanner from './components/HolidayBanner.jsx';
 
@@ -136,6 +136,15 @@ export default function App() {
     const path = `${location.pathname}${location.search}`;
     trackPageView(path);
   }, [location.pathname, location.search]);
+
+  React.useEffect(() => {
+    document.addEventListener('click', trackPdfClick);
+    document.addEventListener('auxclick', trackPdfClick);
+    return () => {
+      document.removeEventListener('click', trackPdfClick);
+      document.removeEventListener('auxclick', trackPdfClick);
+    };
+  }, []);
 
   return (
     <>

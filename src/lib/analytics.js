@@ -48,6 +48,20 @@ export function trackEvent(eventName, params = {}) {
   ReactGA.event(eventName, params);
 }
 
+// PDFs are served from another host, so a click is the only download signal we
+// get. Named pdf_download so it cannot double up with GA4's own file_download.
+export function trackPdfClick(event) {
+  if (event.type === 'auxclick' && event.button !== 1) return;
+  const link = event.target.closest?.('a[href]');
+  if (!link) return;
+  const path = link.href.split(/[?#]/)[0];
+  if (!path.toLowerCase().endsWith('.pdf')) return;
+  trackEvent('pdf_download', {
+    file_name: decodeURIComponent(path.split('/').pop()),
+    source_page: window.location.pathname,
+  });
+}
+
 let isClarityInitialized = false;
 
 export function initClarity(projectId) {
